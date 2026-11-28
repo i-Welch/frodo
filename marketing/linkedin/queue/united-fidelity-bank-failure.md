@@ -1,26 +1,23 @@
 ---
 slug: united-fidelity-bank-failure
-title: United Fidelity Failed on a Negative Margin and 89% Multifamily
-description: United Fidelity Bank's noncurrent loans went from $16.7 million to $2.16 billion in one quarter. 89% of its loans were multifamily, its net interest income was negative every year from 2023, and the FDIC expects a $1.83 billion loss, the costliest failure since 2023.
+title: United Fidelity's $2.1 Billion of Bad Loans Were Current
+description: United Fidelity's own call report says $2.14 billion of multifamily loans were current before going on nonaccrual the quarter before it failed. Other banks' 10-Qs show a similar gap: Flagstar rates 25% of its multifamily book substandard or worse, 8% nonaccrual.
 url: https://reportraven.tech/blog/united-fidelity-bank-failure
 ---
-On June 30, United Fidelity Bank reported $16.7 million of noncurrent loans. 0.49% of its book.
+On June 30, United Fidelity Bank reported $121,000 of noncurrent multifamily loans on a $3.09 billion multifamily book. Nothing 30 to 89 days past due. Nothing modified.
 
-On September 30 the number was $2.16 billion. 70.6%.
+On September 30, $2.16 billion of its loans were noncurrent. 70.6% of the book.
 
-On November 27 the OCC closed it. First Citizens of Raleigh took the deposits and the branches. The FDIC expects the Deposit Insurance Fund to lose $1.83 billion, about 31% of the bank's $5.9 billion in assets.
+The bank's own call report explains it in a footnote: $2.14 billion of multifamily loans went on nonaccrual in the quarter, and "these loans were current prior to being placed on nonaccrual status."
 
-That is the largest failure since First Republic in 2023, and more than twice what Republic First cost the fund in 2024.
+On November 27 the OCC closed it. The FDIC expects a $1.83 billion loss, the costliest failure since First Republic in 2023.
 
-The warning signs were in the call reports for years:
+So we asked the obvious next question: how much multifamily stress at other banks is not in the delinquency numbers?
 
-89% of loans secured by multifamily property.
-Multifamily loans alone at 428% of tier 1 capital plus reserves, against the 300% screen regulators use for all CRE.
-Negative net interest income every year from 2023. The bank paid more for its money than its loans earned and lived on fee income, which fell every year.
-An OCC consent order in 2023 and a Fed written agreement with the holding companies in 2024.
+Across 3,470 banks, multifamily loans are 1.44% noncurrent. The call report cannot tell you more than that. The 10-Qs can. At Flagstar, 25.3% of the multifamily book is rated substandard or worse; 8.19% is on nonaccrual. At Banc of California, classified multifamily is about 22 times nonaccrual.
 
-The failure took one quarter. The setup took three years.
+United Fidelity was different in kind: 89% multifamily, a negative margin for three years, and deep ties to an affiliated developer. But its delinquency numbers looked fine until the quarter it failed.
 
-If one loan type is most of your book, how often does your board see it repriced, loan by loan?
+Does your board see special mention and substandard trends by loan type every quarter, or only past dues?
 
-#CommunityBanking #BankFailure #CRE #FDIC #Banking
+#CommunityBanking #BankFailure #CRE #Multifamily #Banking

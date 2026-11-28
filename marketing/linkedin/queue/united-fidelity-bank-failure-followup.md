@@ -1,22 +1,22 @@
 ---
 slug: united-fidelity-bank-failure-followup
-title: United Fidelity Failed on a Negative Margin and 89% Multifamily
-description: United Fidelity Bank's noncurrent loans went from $16.7 million to $2.16 billion in one quarter. 89% of its loans were multifamily, its net interest income was negative every year from 2023, and the FDIC expects a $1.83 billion loss, the costliest failure since 2023.
+title: United Fidelity's $2.1 Billion of Bad Loans Were Current
+description: United Fidelity's own call report says $2.14 billion of multifamily loans were current before going on nonaccrual the quarter before it failed. Other banks' 10-Qs show a similar gap: Flagstar rates 25% of its multifamily book substandard or worse, 8% nonaccrual.
 url: https://reportraven.tech/blog/united-fidelity-bank-failure
 notBefore: 2026-12-07
 ---
-How does a bank stay profitable while paying more interest than it earns?
+Three ways a stressed multifamily loan stays out of the delinquency numbers, all from Q3 2026 10-Qs, none of them against the rules:
 
-United Fidelity Bank did it for two years. Net interest income turned negative in 2023 and stayed negative: minus $18.4 million in 2023, minus $49.5 million in 2024, minus $40.2 million in 2025.
+1. Term extensions. Banc of California extended $137.5 million of multifamily loans for borrowers in financial difficulty this year; all were current at September 30. At Flagstar, 44% of the multifamily loans modified in the past 12 months were 90+ days past due by September 30.
 
-Fee income covered the gap. $210.8 million in 2022, then $163.9 million, $150.2 million and $118.8 million.
+2. Roll-off. Modified loans leave the disclosure tables after 12 months of performance. Peapack-Gladstone reported ten multifamily loans, $52.8 million, that "no longer meet the reporting criteria."
 
-Net income followed it down: $153.2 million, $46.3 million, $9.9 million, then a loss.
+3. Sales. ConnectOne moved $753.7 million of multifamily loans to held for sale and sold $690.2 million of them for $621.7 million, about 90 cents on the dollar.
 
-By September 2026, 70.6% of its loans were noncurrent. The OCC closed it on November 27.
+We also counted recorded extension agreements in New York City's property records, loan by loan. They are rare at every lender. The highest rate belonged to Signature Bank, before it failed.
 
-Fee income can cover a negative margin for a while. As that income shrinks, the bank has to make money on its loans again, and this bank was 89% multifamily.
+The signal is in the risk ratings, not the past dues.
 
-Does your ALCO report show what happens to earnings if your largest fee line falls by a quarter?
+How many of your multifamily loans were extended or renewed this year?
 
-#CommunityBanking #BankFailure #NetInterestMargin #ALM #Banking
+#CommunityBanking #CRE #Multifamily #CreditRisk #Banking

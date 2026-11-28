@@ -17,10 +17,10 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: 'united-fidelity-bank-failure',
-    title: 'United Fidelity Failed on a Negative Margin and 89% Multifamily',
+    title: "United Fidelity's $2.1 Billion of Bad Loans Were Current",
     description:
-      "United Fidelity Bank's noncurrent loans went from $16.7 million to $2.16 billion in one quarter. 89% of its loans were multifamily, its net interest income was negative every year from 2023, and the FDIC expects a $1.83 billion loss, the costliest failure since 2023.",
-    readTime: '6 min read',
+      "United Fidelity's own call report says $2.14 billion of multifamily loans were current before going on nonaccrual the quarter before it failed. Other banks' 10-Qs show a similar gap: Flagstar rates 25% of its multifamily book substandard or worse, 8% nonaccrual.",
+    readTime: '7 min read',
     date: 'November 2026',
     category: 'bank',
   },
