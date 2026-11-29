@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { postingSlotOpen, publishWindowOpen, supersedingPullRequest } from '../../../automation/publish-schedule';
+import {
+  easternDate,
+  postSchedule,
+  postingSlotOpen,
+  publishOnFromBody,
+  publishWindowOpen,
+  scheduledDate,
+  supersedingPullRequest,
+} from '../../../automation/publish-schedule';
 
 // Times are UTC. Nov 4, 2026 is a Wednesday in EST (UTC-5); Oct 28 is in EDT (UTC-4).
 describe('publishWindowOpen', () => {
@@ -8,13 +16,14 @@ describe('publishWindowOpen', () => {
     expect(publishWindowOpen(new Date('2026-10-28T14:05:00Z'))).toBeUndefined();
   });
 
-  it('lets the 11am run catch a missed 10am run', () => {
+  it('lets later runs catch a missed or delayed one until 4pm', () => {
     expect(publishWindowOpen(new Date('2026-11-04T16:05:00Z'))).toBeUndefined();
+    expect(publishWindowOpen(new Date('2026-11-04T20:05:00Z'))).toBeUndefined();
   });
 
   it('stays closed at other hours', () => {
-    expect(publishWindowOpen(new Date('2026-11-04T14:05:00Z'))).toBe('outside the 10am ET publish window');
-    expect(publishWindowOpen(new Date('2026-11-04T17:05:00Z'))).toBe('outside the 10am ET publish window');
+    expect(publishWindowOpen(new Date('2026-11-04T14:05:00Z'))).toBe('outside the 10am-4pm ET publish window');
+    expect(publishWindowOpen(new Date('2026-11-04T21:05:00Z'))).toBe('outside the 10am-4pm ET publish window');
   });
 
   it('stays closed on weekends', () => {
@@ -51,5 +60,30 @@ describe('supersedingPullRequest', () => {
     const visibility = { number: 42, headRefName: 'visibility/2026-11-16', createdAt: '2026-11-16T13:00:00Z' };
     const laterVisibility = { number: 50, headRefName: 'visibility/2026-11-23', createdAt: '2026-11-23T13:34:56Z' };
     expect(supersedingPullRequest(visibility, [laterVisibility, newer])).toBeUndefined();
+  });
+});
+
+describe('scheduledDate', () => {
+  it('holds a PR until the date of the article it publishes', () => {
+    const post = postSchedule('---\ntitle: "X"\npublishedOn: 2026-11-30\nstatus: published\n---\nBody');
+    expect(post).toEqual({ status: 'published', date: '2026-11-30' });
+    expect(scheduledDate('', [post])).toBe('2026-11-30');
+  });
+
+  it('uses listedOn for a re-released article', () => {
+    expect(postSchedule('---\npublishedOn: 2026-06-01\nlistedOn: 2026-12-03\nstatus: "published"\n---\n').date).toBe('2026-12-03');
+  });
+
+  it('takes the later of a Publish-On line and the article dates', () => {
+    expect(publishOnFromBody('Notes\n**Publish-On:** 2026-12-01\n')).toBe('2026-12-01');
+    expect(publishOnFromBody('Publish-On: 2026-12-02')).toBe('2026-12-02');
+    expect(publishOnFromBody('no date here')).toBeUndefined();
+    expect(scheduledDate('Publish-On: 2026-12-01', [{ date: '2026-11-30' }])).toBe('2026-12-01');
+    expect(scheduledDate(undefined, [])).toBeUndefined();
+  });
+
+  it('reads the date in ET', () => {
+    expect(easternDate(new Date('2026-11-30T03:00:00Z'))).toBe('2026-11-29');
+    expect(easternDate(new Date('2026-11-30T15:00:00Z'))).toBe('2026-11-30');
   });
 });

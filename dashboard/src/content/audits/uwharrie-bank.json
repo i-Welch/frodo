@@ -1,0 +1,98 @@
+{
+  "slug": "uwharrie-bank",
+  "bankName": "Uwharrie Bank",
+  "shortName": "Uwharrie",
+  "auditDate": "October 2026",
+  "demoSlug": "uwharrie-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "$1.23B"
+    },
+    {
+      "label": "Branches",
+      "value": "10 (Stanly, Cabarrus, Anson, Mecklenburg, NC)"
+    },
+    {
+      "label": "Online loan products",
+      "value": "4 of 6"
+    },
+    {
+      "label": "ROA",
+      "value": "1.26%"
+    }
+  ],
+  "summary": "Uwharrie Bank, the only commercial bank headquartered in Stanly County, NC, already runs real online applications for mortgage, auto, personal loans, and deposit account opening. HELOC and business lending are the two exceptions: both dead-end at a pre-filled contact form instead of an application. Closing those two gaps completes a self-serve stack the bank has mostly already built.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "\"Apply Now Online\" across all mortgage types links to a hosted Home Hub application portal at mymortgage.uwharrie.com",
+      "status": "ok"
+    },
+    {
+      "channel": "Auto loans",
+      "detail": "\"Apply Now Online\" routes to a loanwebcenter.com portal; a distinct application portal exists though full form-fill was not confirmed end to end",
+      "status": "weak"
+    },
+    {
+      "channel": "Personal loans",
+      "detail": "Same loanwebcenter.com portal as auto loans",
+      "status": "weak"
+    },
+    {
+      "channel": "HELOC / home equity",
+      "detail": "\"Contact Us to Apply Today\" leads to a pre-filled contact form, plus phone and branch options. No online application",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / commercial lending",
+      "detail": "Business, SBA, and USDA commercial loans all route to the same contact/apply form. No online application",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "A Fivision-hosted online account opening flow is confirmed at forms.fivision.com/uwharrie/oa/",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Two specific gaps in an otherwise solid stack",
+      "severity": "gap",
+      "body": "Uwharrie already invested in self-serve infrastructure across mortgage, auto, personal, and deposit account opening. HELOC and business lending are the exceptions, both routing to a contact form. Closing those two channels completes a stack that's mostly already built."
+    },
+    {
+      "title": "Charlotte-adjacent branches face Charlotte-level competition",
+      "severity": "friction",
+      "body": "Loan-production offices reaching into Cabarrus and Mecklenburg counties put a portion of Uwharrie's pipeline in direct competition with national digital lenders on speed, even as the core franchise remains a rural, single-county bank by charter."
+    },
+    {
+      "title": "You already run the infrastructure to close this gap",
+      "severity": "note",
+      "body": "A Home Hub mortgage portal and a Fivision deposit account opening flow show real investment in self-serve infrastructure elsewhere. Extending automated verification to HELOC and business lending is an incremental addition, not a rebuild."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products with a real online application",
+      "today": "4 of 6 (mortgage, auto, personal, deposits)",
+      "withRaven": "6 of 6, one consistent flow"
+    },
+    {
+      "dimension": "HELOC / business lending",
+      "today": "Pre-filled contact form only",
+      "withRaven": "Full online application with automated verification"
+    },
+    {
+      "dimension": "Identity / income / property",
+      "today": "Collected manually after a phone call",
+      "withRaven": "Verified automatically in ~90 seconds"
+    },
+    {
+      "dimension": "After-hours demand",
+      "today": "Contact form, follow-up next business day",
+      "withRaven": "Captured, verified, and queued immediately"
+    }
+  ],
+  "sources": "uwharrie.com (personal-banking/mortgages, personal-banking/loans, business-banking/loans, reviewed August 2026, rechecked October 2026); mymortgage.uwharrie.com, uwharrie.loanwebcenter.com, forms.fivision.com/uwharrie (application portal domains); FDIC BankFind cert #24919."
+}

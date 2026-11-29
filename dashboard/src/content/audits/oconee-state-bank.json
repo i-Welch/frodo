@@ -1,0 +1,113 @@
+{
+  "slug": "oconee-state-bank",
+  "bankName": "Oconee State Bank",
+  "shortName": "Oconee State",
+  "auditDate": "October 2026",
+  "demoSlug": "oconee-state-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$640M"
+    },
+    {
+      "label": "Founded",
+      "value": "1954"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 6"
+    },
+    {
+      "label": "Market",
+      "value": "Oconee County, GA (Athens MSA)"
+    }
+  ],
+  "summary": "Oconee State Bank is the anchor community lender in Oconee County, Georgia, a fast-growing suburban county in the Athens metro. The bank has a clean, modern site and 70 years of community presence. Its mortgage division, Remarkable Mortgage, runs its own site (meetremarkable.com) with an Apply Online pre-qualification page and a quote request. Personal, HELOC, home equity, and business lending all end at a phone number, a contact form or a branch address. Account opening is online on a bank-branded subdomain. For residents who compare banks online before they meet a banker, the gap is everything outside mortgage.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "Remarkable Mortgage, a division of the bank, has its own site (meetremarkable.com) with an 'Apply Online' pre-qualification page and a 'Get A Quote' page. Separate brand and domain from oconeestatebank.com; no verification visible.",
+      "status": "weak"
+    },
+    {
+      "channel": "Personal / Consumer",
+      "detail": "No digital intake for personal, auto, or consumer loans. Branch or phone only",
+      "status": "missing"
+    },
+    {
+      "channel": "HELOC / Home Equity",
+      "detail": "Product listed but no online application path",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / Commercial",
+      "detail": "Relationship banking model. All commercial intake requires contacting a banker directly",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "'Open an Account' goes to accounts.oconeestatebank.com, a bank-branded subdomain (Jack Henry Banno), so the brand holds from the first click.",
+      "status": "ok"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Digital banking functional for existing customers",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Outside mortgage, no lending product can be started online",
+      "severity": "gap",
+      "body": "Personal loans, HELOC, home equity and business lending all begin with a phone call (706-769-6611), a contact form or a branch visit. Mortgage has an online pre-qualification path through the Remarkable Mortgage site, but a borrower who wants anything else after 5 p.m. has nowhere to start."
+    },
+    {
+      "title": "The mortgage front door lives under a different brand",
+      "severity": "friction",
+      "body": "Remarkable Mortgage is a division of Oconee State Bank, but its site, domain and brand are separate. A customer who finds the bank first, or the mortgage division first, does not see one institution. A single branded intake can serve both without giving up the mortgage brand."
+    },
+    {
+      "title": "Athens-area borrowers have varied income",
+      "severity": "friction",
+      "body": "The Athens market includes university employees on academic-year contracts, self-employed professionals and commuters with income from multiple sources. Manual document collection handles these profiles worst. Automated income and employment verification at the point of application closes these files in hours instead of days."
+    },
+    {
+      "title": "Account opening shows what a branded front door looks like",
+      "severity": "note",
+      "body": "Deposit accounts already open online on accounts.oconeestatebank.com, a bank-branded subdomain. Lending has no equivalent. The bank has proven it can run a branded self-serve flow; the lending side is the next one."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "1 of 6 (mortgage pre-qualification, on a separate brand)",
+      "withRaven": "Every product, one branded front door"
+    },
+    {
+      "dimension": "Mortgage intake",
+      "today": "Pre-qualification form on meetremarkable.com, then a loan officer",
+      "withRaven": "Apply online with identity and income verified in 90 seconds"
+    },
+    {
+      "dimension": "Income verification",
+      "today": "Manual document request after initial contact",
+      "withRaven": "Automated at the point of application"
+    },
+    {
+      "dimension": "After-hours capture",
+      "today": "All demand routes to voicemail after 5pm",
+      "withRaven": "Borrower raises hand; verification runs; file queued for morning"
+    },
+    {
+      "dimension": "Account opening",
+      "today": "Online on a bank-branded subdomain",
+      "withRaven": "Oconee State branding from first click to funded account"
+    },
+    {
+      "dimension": "Core sync",
+      "today": "Manual re-keying after application",
+      "withRaven": "Verified file delivered to core via API, no double entry"
+    }
+  ],
+  "sources": "oconeestatebank.com (homepage, /loans, /mortgage, /personal-banking, /business-banking, /locations), FDIC BankFind cert #18143, ACS 2019-2023 Oconee County GA, Census population estimates, LinkedIn company profile. Reviewed October 2026."
+}

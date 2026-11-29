@@ -1,0 +1,113 @@
+{
+  "slug": "security-federal-bank",
+  "bankName": "Security Federal Bank",
+  "shortName": "Security Federal",
+  "auditDate": "October 2026",
+  "demoSlug": "security-federal-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$1.62B"
+    },
+    {
+      "label": "Branches",
+      "value": "19 across SC and GA"
+    },
+    {
+      "label": "Online loan products",
+      "value": "4 of 9 (via 3 separate vendors)"
+    },
+    {
+      "label": "Ticker / Founded",
+      "value": "SFDL / 1922"
+    }
+  ],
+  "summary": "Security Federal Bank offers a genuinely split digital lending experience: consumer products (auto, boat, RV, personal, personal line of credit, HELOC) each have an online apply button, but every one of them hands the borrower off to a different off-brand vendor domain (LoansPQ for vehicle and personal lending, MeridianLink for HELOC). Mortgage runs on a bank-branded subdomain (sfb-mortgage.securityfederalbank.com) powered by ICE Mortgage Technology, which is the closest thing to a cohesive digital experience on the site. Business lending is an entirely different story: term loans, lines of credit, commercial real estate, equipment, medical, and SBA products all end at 'Reach out to a lender,' with zero digital intake. With 19 branches across the Aiken/Augusta corridor and $1.62B in assets (September 30, 2026), the consumer front door is functional but fragmented, and the commercial front door does not exist.",
+  "currentJourney": [
+    {
+      "channel": "Auto / Boat / RV loans",
+      "detail": "Apply Now button present, but routes the borrower off-brand to app.loanspq.com — a generic vehicle-loan vendor with a different look from the bank's own site",
+      "status": "weak"
+    },
+    {
+      "channel": "Personal loan / Personal line of credit",
+      "detail": "Apply Now button routes to app.loanspq.com; no rates published, no pre-qualification estimate shown on the bank's pages",
+      "status": "weak"
+    },
+    {
+      "channel": "HELOC",
+      "detail": "Apply Now links to app.consumer.meridianlink.com (MeridianLink), a third vendor domain distinct from LoansPQ and the mortgage portal; intro rate of 5.49% APR is shown, which is a positive exception",
+      "status": "weak"
+    },
+    {
+      "channel": "Mortgage (purchase / refi / construction / lot)",
+      "detail": "Best-in-class path: Apply Now routes to sfb-mortgage.securityfederalbank.com, a bank-branded subdomain powered by ICE Mortgage Technology; online application and loan officer selection available",
+      "status": "ok"
+    },
+    {
+      "channel": "Business loans (term, LOC, CRE, equipment, medical, SBA 7a/504)",
+      "detail": "No online intake on any product. All six business loan pages end at 'Reach out to a lender' — a contact form or branch visit. No after-hours capture, no rates, no application path.",
+      "status": "missing"
+    },
+    {
+      "channel": "Digital banking (existing customers)",
+      "detail": "Online banking at ebank.securityfederalbank.com; treasury management via treasury.jackhenry.com (Jack Henry); trust accounts via FIS (login2.fisglobal.com); mobile app and Zelle available",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Three separate vendor domains for consumer lending",
+      "severity": "friction",
+      "body": "A borrower who applies for an auto loan lands on LoansPQ. One who applies for a HELOC lands on MeridianLink. One who applies for a mortgage lands on the bank's own branded subdomain with ICE Mortgage Technology. These are three different experiences with three different looks, and none of the first two retain the Security Federal brand. The highest-trust moment in consumer lending — the application handoff — is the worst-branded step in the journey."
+    },
+    {
+      "title": "Business lending has no digital front door at all",
+      "severity": "gap",
+      "body": "Security Federal offers six distinct commercial products (term loans, lines of credit, commercial real estate, equipment, medical professional lending, and SBA 7(a)/504/USDA). Every single one directs business owners to 'Reach out to a lender' via a contact form. A commercial borrower who arrives at 7pm — whether a medical professional needing practice financing or a manufacturer needing an equipment line — has nowhere to go. At roughly 520 commercial loans per year and an average ticket well above $250K, that is a meaningful volume of high-intent demand that cannot self-serve."
+    },
+    {
+      "title": "Mortgage is the model; the other products should match it",
+      "severity": "note",
+      "body": "The sfb-mortgage.securityfederalbank.com subdomain shows the bank knows what a good digital intake looks like: a branded URL, a modern POS (ICE), a loan-officer selection flow, and a 24-hour preliminary decision commitment. LoansPQ handles vehicle and personal lending; MeridianLink handles HELOC. None of those platforms are inherently inferior — the problem is fragmentation. One unified, bank-branded intake that routes verified files to the right product and the right loan officer is the natural next step from the mortgage-first foundation that already exists."
+    },
+    {
+      "title": "No rates on any consumer product except HELOC",
+      "severity": "friction",
+      "body": "Auto, boat, RV, and personal loan pages all describe 'competitive rates' without publishing a single figure. Only the HELOC page shows a real number (5.49% intro APR). Borrowers who arrive from a Google search or a rate-comparison aggregator need a number before they will start an application. The absence of rate transparency on five of six consumer products increases the chance the borrower leaves for a credit union or fintech that will give them a number first."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Consumer lending front door",
+      "today": "3 off-brand vendor domains (LoansPQ, MeridianLink, ICE)",
+      "withRaven": "One Security Federal-branded intake for every product"
+    },
+    {
+      "dimension": "Business lending intake",
+      "today": "No digital path on any of 6 commercial products",
+      "withRaven": "Online intake for business term loans, LOC, equipment, CRE, and SBA"
+    },
+    {
+      "dimension": "Brand continuity",
+      "today": "Borrower leaves securityfederalbank.com at the apply step",
+      "withRaven": "Security Federal branding from first click to verified file"
+    },
+    {
+      "dimension": "Rate transparency",
+      "today": "No rates on 5 of 6 consumer products",
+      "withRaven": "Optional instant estimate from your rate card at the start of the flow"
+    },
+    {
+      "dimension": "Income and identity verification",
+      "today": "Manual document request after vendor application submitted",
+      "withRaven": "Identity, income, and employment verified automatically in ~90 seconds"
+    },
+    {
+      "dimension": "After-hours commercial demand",
+      "today": "Contact form or voicemail; no intake path",
+      "withRaven": "Business owner verified, queued, and ready for the morning pipeline"
+    }
+  ],
+  "sources": "securityfederalbank.com (/, /personal/loans/auto, /personal/loans/boat, /personal/loans/rv, /personal/personal-loan, /personal/loans/personal-line-of-credit, /mortgage/purchase-or-refinance, /mortgage/heloc, /mortgage/construction-loan, /personal/loans/residential-lot-loan, /business/loans/small-business-loans, /business/loans/business-term-loans, /business/loans/business-lines-of-credit, /business/loans/medical-lending, /business/loans/commercial-real-estate-and-construction-loans, /locations, /about-us, /sitemap.xml); sfb-mortgage.securityfederalbank.com (ICE Mortgage Technology / Ellie Mae POS); app.loanspq.com (vehicle and personal consumer lending portal); app.consumer.meridianlink.com (HELOC portal); treasury.jackhenry.com (Jack Henry treasury management — confirms Jack Henry core); login2.fisglobal.com (FIS trust account login); ebank.securityfederalbank.com (online banking). Tagline 'Helping People...Changing Lives' (registered trademark) from the live site. 19 branches confirmed via /locations. Founded 1922 per /about-us. FDIC cert #31100. Ticker SFDL (Security Federal Corporation). Reviewed June 2026."
+}

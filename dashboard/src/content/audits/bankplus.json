@@ -1,0 +1,103 @@
+{
+  "slug": "bankplus",
+  "bankName": "BankPlus",
+  "shortName": "BankPlus",
+  "auditDate": "October 2026",
+  "demoSlug": "bankplus",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "$8.38B"
+    },
+    {
+      "label": "Branches",
+      "value": "74 (Mississippi, Louisiana, Alabama & Florida)"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 6 (mortgage only)"
+    },
+    {
+      "label": "ROA",
+      "value": "1.27%"
+    }
+  ],
+  "summary": "BankPlus made American Banker's \"Best Banks to Work For\" list ten consecutive years through 2022, one of only eight banks with that streak, real evidence of investment in staff experience. The borrower-facing digital experience hasn't kept pace: of six lending lines, only mortgage has a real online application. The remaining five all route to \"meet with a banker\" or a branch locator. Deposit accounts do open online, through a MeridianLink flow at apply.bankplus.net, which shows the bank can run self-serve intake when it chooses to.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "\"Apply To Purchase\" and \"Apply to Refinance\" link to a live mymortgage-online.com portal",
+      "status": "ok"
+    },
+    {
+      "channel": "Auto loans",
+      "detail": "No application form; sole CTA is \"Meet with a Banker Today\" with a branch locator",
+      "status": "missing"
+    },
+    {
+      "channel": "Personal loans",
+      "detail": "Directs to \"visit your nearest branch\" or a phone number. No online application",
+      "status": "missing"
+    },
+    {
+      "channel": "HELOC / home equity",
+      "detail": "Only a branch locator and phone number; no application link",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / commercial lending",
+      "detail": "\"Talk to a Lender Today\" with a branch locator; no online application found",
+      "status": "missing"
+    },
+    {
+      "channel": "Wealth management",
+      "detail": "Advisor names/emails and \"Call Me\" prompts; no online scheduling or contact form for prospects",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "\"Open an Account\" goes to apply.bankplus.net, a working MeridianLink online account-opening flow",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "A decade on \"Best Banks to Work For\" is worth extending to borrowers",
+      "severity": "note",
+      "body": "A bank that consistently invests in staff experience has the same incentive to modernize the borrower-facing side of lending. That investment hasn't reached the loan application, where auto, personal, HELOC, and business borrowers all get the same instruction: visit a branch."
+    },
+    {
+      "title": "At 74 branches, an $8.4B bank still has a phone-call front door",
+      "severity": "gap",
+      "body": "Scale doesn't eliminate the labor problem, it multiplies it across 74 branches and their loan officers. Automating verification protects margin as growth, including the 2021 First Trust Corporation acquisition, continues to add branches and files."
+    },
+    {
+      "title": "Account opening proves the self-serve model already works here",
+      "severity": "note",
+      "body": "Deposit accounts open online through a MeridianLink flow at apply.bankplus.net, so BankPlus customers can already become customers without a branch visit. Lending is where that stops: outside mortgage, every loan product sends the borrower to a banker. Extending the same self-serve, verified intake to auto, personal, HELOC, and business loans uses a pattern the bank already runs."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Lending products with a real online application",
+      "today": "1 of 6 (mortgage only)",
+      "withRaven": "Every product, one front door"
+    },
+    {
+      "dimension": "Account opening",
+      "today": "Online via MeridianLink (apply.bankplus.net)",
+      "withRaven": "Same self-serve verification extended to every loan product"
+    },
+    {
+      "dimension": "After-hours demand across 74 branches",
+      "today": "\"Meet with a banker\" / branch locator",
+      "withRaven": "Captured, verified, and queued immediately"
+    },
+    {
+      "dimension": "Identity / income / property",
+      "today": "Collected manually after a branch visit",
+      "withRaven": "Verified automatically in ~90 seconds"
+    }
+  ],
+  "sources": "bankplus.net (personal/borrow/home-mortgages, personal/borrow/auto-loans, personal/borrow/personal-loan, personal/borrow/home-equity-line, business/borrow/business-loans, wealth-management/services, reviewed August 2026, rechecked October 2026); bankplus.mymortgage-online.com (mortgage application portal); apply.bankplus.net (MeridianLink deposit account opening, working when rechecked October 2026); FDIC BankFind cert #5903."
+}

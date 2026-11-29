@@ -1,0 +1,93 @@
+{
+  "slug": "chesapeake-bank",
+  "bankName": "Chesapeake Bank",
+  "shortName": "Chesapeake",
+  "auditDate": "October 2026",
+  "demoSlug": "chesapeake-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "$1.74B"
+    },
+    {
+      "label": "Branches",
+      "value": "19 (Northern Neck, Middle Peninsula, Williamsburg & Richmond, VA)"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 5 (mortgage only)"
+    },
+    {
+      "label": "ROA",
+      "value": "1.78% (includes a one-time gain)"
+    }
+  ],
+  "summary": "Chesapeake Bank runs Chesapeake Payment Systems, a 30-year-old merchant-payments subsidiary that partnered with fintech Silverflow in September 2024, real sophistication in financial infrastructure. That hasn't reached borrower-facing lending: only mortgage has a real online application. Personal loans and business lending are contact-only, no dedicated auto loan product was found on the site, and one of the bank's three checking products is branch-only while the other two open online.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "\"Start online today\" links to a Mortgage Web Center portal, plus a \"contact a local lender\" option",
+      "status": "ok"
+    },
+    {
+      "channel": "Auto loans",
+      "detail": "No dedicated auto loan product page found; personal loans page mentions installment loans that can finance a vehicle, but no standalone product or application",
+      "status": "missing"
+    },
+    {
+      "channel": "Personal loans",
+      "detail": "No application portal; CTA is \"find a lender\" linking to the staff directory, plus a contact form",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / commercial lending",
+      "detail": "\"Submit a loan inquiry\" links to a generic Microsoft Forms inquiry page, plus a phone number. No online application",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Two of three checking products (Essential, Prosper) open online via a Salesforce self-registration portal; the entry-level Pathway Checking is branch-only",
+      "status": "weak"
+    }
+  ],
+  "findings": [
+    {
+      "title": "A bank that already backs fintech partnerships understands this ROI case",
+      "severity": "note",
+      "body": "Chesapeake Payment Systems' Silverflow partnership shows this bank invests in modern financial infrastructure when the case is clear. Verification automation is the same logic, applied to lending instead of payments."
+    },
+    {
+      "title": "Business lending routes through a generic form",
+      "severity": "gap",
+      "body": "Business loan inquiries go to a Microsoft Forms link and a phone number, a plain front door for a bank that runs its own payments-processing subsidiary."
+    },
+    {
+      "title": "The newest customers face the most friction",
+      "severity": "friction",
+      "body": "Two of three checking products open online through a Salesforce self-registration portal. The entry-level Pathway Checking product, the one a first-time or credit-building customer is most likely to choose, is branch-only."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Lending products with a real online application",
+      "today": "1 of 5 (mortgage only)",
+      "withRaven": "Every product, one front door"
+    },
+    {
+      "dimension": "Business lending intake",
+      "today": "Generic Microsoft Forms inquiry",
+      "withRaven": "Branded online application with automated verification"
+    },
+    {
+      "dimension": "Entry-level checking",
+      "today": "Branch-only",
+      "withRaven": "Online, consistent with the bank's other checking tiers"
+    },
+    {
+      "dimension": "Identity / income / property",
+      "today": "Collected manually after a phone call",
+      "withRaven": "Verified automatically in ~90 seconds"
+    }
+  ],
+  "sources": "ches.bank (personal/lending/home-loans, personal/lending/personal-loans, business/business-lending/business-loans, personal/personal-checking, reviewed August 2026, rechecked October 2026); chesbank2.mortgagewebcenter.com, chesapeakebank.my.site.com (application portal domains); FDIC BankFind cert #6862. Brand colors (#002D5B, #E16B43) pulled directly from live site CSS."
+}

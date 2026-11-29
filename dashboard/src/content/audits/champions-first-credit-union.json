@@ -1,0 +1,98 @@
+{
+  "slug": "champions-first-credit-union",
+  "bankName": "Champions First Credit Union",
+  "shortName": "Champions First",
+  "auditDate": "October 2026",
+  "demoSlug": "champions-first-credit-union",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "$535.8M (member-owned, not stock-issued)"
+    },
+    {
+      "label": "Members",
+      "value": "32,930"
+    },
+    {
+      "label": "Branches",
+      "value": "9 across North Florida"
+    },
+    {
+      "label": "Net new members since Jan 2022",
+      "value": "~900 (~220/year)"
+    }
+  ],
+  "summary": "Champions First Credit Union spent six years assembling growth machinery: the GPCE Credit Union merger in 2020, the FDOT Credit Union merger in 2022, and the October 2024 retirement of the FSU Credit Union name it had carried since 1954. Assets grew 34% to $535.8 million. Membership went from roughly 32,000 to 32,930. The funnel explains the gap. Auto, personal, and credit-builder loans hand applicants to MeridianLink's generic app.loanspq.com portal, mortgages go to a partner's Encompass portal, and account opening routes to a MeridianLink domain whose lender reference still reads 'Floridascu.' Champions First launched a new digital banking platform and mobile app in August 2026, which makes this the moment the intake layer gets decided.",
+  "currentJourney": [
+    {
+      "channel": "Online banking",
+      "detail": "my.championsfirst.org runs on Jack Henry’s Banno platform, a credible mainstream front end",
+      "status": "ok"
+    },
+    {
+      "channel": "Auto loans (incl. OnPace / InGear programs)",
+      "detail": "“Apply Now” hands off to app.loanspq.com, MeridianLink’s loan origination portal on a third-party domain",
+      "status": "weak"
+    },
+    {
+      "channel": "Personal loans / credit rebuilder",
+      "detail": "Same app.loanspq.com handoff as auto lending, generic vendor screens with no Champions First domain",
+      "status": "weak"
+    },
+    {
+      "channel": "Mortgages",
+      "detail": "Mortgages are offered through AmeriCU Mortgage (Towne Mortgage); applications go to an ICE Encompass portal at americu.mymortgage-online.com, off the Champions First domain",
+      "status": "weak"
+    },
+    {
+      "channel": "Business loans",
+      "detail": "Business loans have an express online application through dblc.app (Lucro), a third-party domain",
+      "status": "weak"
+    },
+    {
+      "channel": "New membership / account opening",
+      "detail": "Routes to app.consumer.meridianlink.com with the FSU-era lender reference “Floridascu” still in the URL",
+      "status": "weak"
+    }
+  ],
+  "findings": [
+    {
+      "title": "The rebrand stopped at the application layer",
+      "severity": "gap",
+      "body": "Champions First spent nearly three years researching its new name and celebrated it with ribbon cuttings in four counties. But the account-opening URL still identifies the institution as “Floridascu,” and every loan application leaves the Champions First domain for a vendor or partner portal. The brand investment stops at exactly the moment a prospect decides whether to become a member."
+    },
+    {
+      "title": "Funding costs rose 49% because new members did not show up",
+      "severity": "friction",
+      "body": "Only 17% of shares sit in share drafts, the primary-relationship balances that arrive with new members. Growth got bought instead: dividends on shares jumped 49% in 2024 to $8.0 million, net income fell 12%, and certificates plus money market now make up 54.5% of shares. Rate-bought money leaves with the rate. Members do not."
+    },
+    {
+      "title": "The August 2026 replatform was the moment to fix intake, not just the interface",
+      "severity": "note",
+      "body": "Champions First rolled out a new online banking platform, mobile app, chatbot, and phone system in August 2026, the first major infrastructure decision of the Champions First era. A new interface in front of the same third-party application handoff changes how the front door looks, not how many people get through it. Building verified intake (identity, income, funding account, in one sitting, on the credit union’s own domain) into the replatform is the difference between a facelift and a funnel."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Joining the credit union",
+      "today": "Handoff to a MeridianLink domain that still says “Floridascu”",
+      "withRaven": "Champions First-branded flow, end to end"
+    },
+    {
+      "dimension": "Applying for any loan",
+      "today": "Generic app.loanspq.com portal for consumer loans; partner portal for mortgage",
+      "withRaven": "One branded flow with product-aware verification"
+    },
+    {
+      "dimension": "Identity, income, and funding verification",
+      "today": "Form fields and follow-up document chases",
+      "withRaven": "Automated verification in minutes, in-flow"
+    },
+    {
+      "dimension": "Business lending",
+      "today": "Express application on a third-party domain (dblc.app)",
+      "withRaven": "Digital business intake with entity and owner verification"
+    }
+  ],
+  "sources": "championsfirst.org (borrow/auto-loans, borrow/business-loans, borrow/mortgages, borrow/apply-for-a-loan, bank/open-an-account, exciting-2026-changes pages, reviewed August 2026, rechecked October 2026); app.loanspq.com and app.consumer.meridianlink.com application domains (lenderref 'Floridascu070816' observed August 2026); my.championsfirst.org (Jack Henry Banno, fingerprinted August 2026); Champions First 2024 Annual Report; NCUA 5300 aggregation via ncuso.org for charter #67874 (Mar 31, 2026); IRS Form 990 FY2024 via ProPublica Nonprofit Explorer; American Banker and cucentral.the-league.coop merger coverage; FFIEC HMDA filer lists 2023-2024 (absence verified); Census county population estimates."
+}

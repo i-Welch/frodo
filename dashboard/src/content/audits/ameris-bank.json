@@ -1,0 +1,113 @@
+{
+  "slug": "ameris-bank",
+  "bankName": "Ameris Bank",
+  "shortName": "Ameris",
+  "auditDate": "October 2026",
+  "demoSlug": "ameris-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$28.6B"
+    },
+    {
+      "label": "States",
+      "value": "GA, AL, FL, SC, NC"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 6 (partial)"
+    },
+    {
+      "label": "Mortgage portal",
+      "value": "Third-party domain"
+    }
+  ],
+  "summary": "Ameris Bank is the dominant Southeast-focused regional with $28.6 billion in assets across five states. Mortgage is the bank's highest-volume lending product, but it routes applicants to mymortgage-online.com, a third-party ICE (Encompass) portal that breaks brand continuity at the single highest-stakes conversion step. Personal loans, HELOC, and home equity have no digital application path. Commercial is entirely relationship-based. For a bank generating this volume of mortgage originations, manual document collection is already the underwriting capacity bottleneck.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "Online application routes to mymortgage-online.com (ICE Encompass third-party portal); off-brand at the critical conversion moment for a $29B bank",
+      "status": "weak"
+    },
+    {
+      "channel": "Personal loans",
+      "detail": "No unified digital application. Phone or branch contact required",
+      "status": "missing"
+    },
+    {
+      "channel": "HELOC / Home Equity",
+      "detail": "No standalone online application path",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / Commercial",
+      "detail": "Relationship banking model; all commercial intake begins with a banker call",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Online account opening available but is on online.amerisbank.com (vendor-hosted, Ameris subdomain)",
+      "status": "weak"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Online and mobile banking fully functional",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "The mortgage portal breaks brand at the highest-value moment",
+      "severity": "gap",
+      "body": "Ameris Bank is one of the largest mortgage originators in the Southeast, but every applicant who clicks Apply Now is handed to a third-party ICE (Encompass) portal on amerisbank.mymortgage-online.com. On mobile, this is a trust-breaking redirect before the first field. For a bank with $29B in assets and a brand built on Southeast market leadership, this is the digital equivalent of sending a borrower to a competitor's lobby to complete their application."
+    },
+    {
+      "title": "Four product lines with no digital front door",
+      "severity": "gap",
+      "body": "Personal loans, HELOC, home equity, and commercial lending have no online application path. In a five-state footprint that includes the Atlanta MSA, every borrower who searches for a personal loan or a HELOC at Ameris.com is told to call a branch. These are high-margin, fast-close products that national fintechs and neobanks win specifically because they have an apply button and Ameris does not."
+    },
+    {
+      "title": "The intake gap is the fastest win available",
+      "severity": "note",
+      "body": "The current state, a third-party mortgage portal plus four product lines with no intake, is the kind of gap a verification layer closes first: a clear before and after, no core replacement required, and results that show up in both the efficiency ratio and the application completion rate."
+    },
+    {
+      "title": "Southeast in-migration creates the highest-opportunity new-borrower pipeline",
+      "severity": "note",
+      "body": "The Atlanta MSA adds more than 50,000 net new households per year. Jacksonville, Savannah, and the coastal Georgia-Florida corridor add tens of thousands more. These in-migrants are making banking decisions digitally before they set foot in a branch. A bank that meets them with a branded, verify-as-you-go application captures the relationship at first touch. A bank that routes them to a third-party subdomain loses them to the next Google result."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Mortgage experience",
+      "today": "Third-party portal breaks brand at application step",
+      "withRaven": "Ameris Bank identity from first click to submitted file"
+    },
+    {
+      "dimension": "Personal loan intake",
+      "today": "No apply button; phone or branch only",
+      "withRaven": "Online application with income verified in 90 seconds"
+    },
+    {
+      "dimension": "Products you can start online",
+      "today": "1 of 6 (partial, off-domain)",
+      "withRaven": "Every product, one branded front door on amerisbank.com"
+    },
+    {
+      "dimension": "After-hours capture",
+      "today": "Four product lines go to voicemail after 5pm",
+      "withRaven": "Borrower raises hand; verification runs; file queued for morning"
+    },
+    {
+      "dimension": "Income verification",
+      "today": "Manual document request after initial contact",
+      "withRaven": "Automated via Truework and Plaid at point of application"
+    },
+    {
+      "dimension": "Core sync",
+      "today": "Manual re-keying after application",
+      "withRaven": "Verified file delivered to Ameris's core via API, no double entry"
+    }
+  ],
+  "sources": "amerisbank.com (homepage, /mortgage, /personal-banking, /business-banking, /about), mymortgage-online.com (Ameris mortgage portal), FDIC BankFind cert #20504, HMDA 2024 public data, Ameris Bancorporation annual reports. Reviewed October 2026."
+}

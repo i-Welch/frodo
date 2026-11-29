@@ -1,0 +1,113 @@
+{
+  "slug": "conway-national-bank",
+  "bankName": "The Conway National Bank",
+  "shortName": "Conway National",
+  "auditDate": "October 2026",
+  "demoSlug": "conway-national-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "$2.00B"
+    },
+    {
+      "label": "Branch coverage",
+      "value": "15 offices, Horry & Georgetown Co."
+    },
+    {
+      "label": "Online loan products",
+      "value": "0 of 5"
+    },
+    {
+      "label": "Founded",
+      "value": "1903 (five-star Bauer rating)"
+    }
+  ],
+  "summary": "Conway National Bank is the dominant community bank on the Grand Strand, holding $1.94 billion in assets across 15 offices from Aynor to Pawleys Island, and it has earned a five-star Bauer Financial rating every year for decades. But from a borrower's perspective the digital lending experience does not exist: every product page for mortgages, auto loans, home equity, credit lines, and consumer personal loans ends with a direction to call (843) 248-5721 or stop by an office. The business lending page offers a contact form but no loan intake. CNB2GO handles account management well, and the online banking portal is self-hosted and branded, but loan origination remains 100% branch- and phone-dependent with no after-hours capture path for the Myrtle Beach tourist and retiree market the bank serves.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage & Construction",
+      "detail": "Product page lists features and links a fixed-rate mortgage calculator, but the only CTA is a phone number. No apply button, no off-brand portal, no digital intake of any kind.",
+      "status": "missing"
+    },
+    {
+      "channel": "Auto Loans",
+      "detail": "Page says 'Drop by or call a CNB lender at our convenient offices.' A calculator link is offered as a substitute for an application. Zero digital path.",
+      "status": "missing"
+    },
+    {
+      "channel": "Home Equity",
+      "detail": "Primary CTA: 'Stop by a Conway National Bank office near you to discuss the options that are best for you.' No apply button, no form, no rate indication.",
+      "status": "missing"
+    },
+    {
+      "channel": "Credit Line (personal)",
+      "detail": "CRA brochure states 'Applications are available at all CNB offices.' The web page echoes the same. No online application exists.",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / Commercial Loans",
+      "detail": "A 'Get Started With CNB Today!' contact form exists on the business loans page, but it collects a name and comment only. No loan application, no digital intake.",
+      "status": "weak"
+    },
+    {
+      "channel": "Account management / Mobile banking",
+      "detail": "CNB2GO mobile app (v3.35.1, June 2025) supports balance alerts, mobile deposit, bill pay, P2P transfers, and card controls. Online banking is self-hosted at secure.conwaynationalbank.com.",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Zero digital loan intake across all five product lines",
+      "severity": "gap",
+      "body": "Every loan product page on conwaynationalbank.com resolves to a phone number or a direction to visit a branch. This is not a fragmented-portal problem — there is no portal at all. A prospective borrower who finds CNB on a Saturday evening through a Google search for 'home equity loan Myrtle Beach' leaves the site with no way to start an application. In a market with 15 million annual tourists and a large retiree population, after-hours demand goes entirely uncaptured."
+    },
+    {
+      "title": "No rate transparency on any loan product",
+      "severity": "gap",
+      "body": "None of the five loan product pages publish a rate, a range, an APR, or even a 'rates as low as' teaser. Competing credit unions and fintech lenders serve the same Grand Strand market with instant-quote tools. A borrower who wants to compare before they call will not find what they need on CNB's site and will likely complete an application elsewhere before a lender calls back Monday morning."
+    },
+    {
+      "title": "Business loan page collects curiosity, not applications",
+      "severity": "friction",
+      "body": "The business/commercial lending page offers a 'Get Started With CNB Today!' form that captures a name, mailing address, phone, and a free-text comments field. It does not capture business name, loan purpose, amount requested, or any financial data. The result is a cold lead — indistinguishable from a general inquiry — that a lender must call back and re-interview from scratch before any underwriting can begin."
+    },
+    {
+      "title": "Grand Strand market creates a high-value digital capture opportunity",
+      "severity": "note",
+      "body": "Horry County's population grows by a reported 15 million visitors annually, and the Myrtle Beach MSA has been one of the fastest-growing retirement destinations in the Southeast for five consecutive years. CNB already holds the branch network to serve this market; what is missing is the after-hours, mobile-first front door that captures the borrower before they leave the search results page. With ~309 mortgage, ~195 commercial, and ~2,372 consumer loan originations per year and no digital intake, the addressable improvement from verified digital intake is measurable at roughly $634K annually in efficiency and captured-lead value."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Loan products you can start online",
+      "today": "0 of 5 — every product says call or visit a branch",
+      "withRaven": "All five products, one branded front door on conwaynationalbank.com"
+    },
+    {
+      "dimension": "After-hours loan demand",
+      "today": "Voicemail or a dead end on the website",
+      "withRaven": "Borrower verified and queued; lender receives a complete file Monday morning"
+    },
+    {
+      "dimension": "Rate transparency",
+      "today": "No rate, range, or teaser on any product page",
+      "withRaven": "Optional instant estimate from your rate card at the top of the funnel"
+    },
+    {
+      "dimension": "Identity, income & employment",
+      "today": "Document collection after the lender calls back",
+      "withRaven": "Verified automatically in ~90 seconds at the point of application"
+    },
+    {
+      "dimension": "Business loan intake",
+      "today": "Contact form with name and comments; lender starts from zero",
+      "withRaven": "Owner identity, business financials, and bank account data verified before first contact"
+    },
+    {
+      "dimension": "Brand continuity",
+      "today": "Stays on conwaynationalbank.com but ends at a phone number",
+      "withRaven": "CNB branding end to end from first click to verified file in core"
+    }
+  ],
+  "sources": "conwaynationalbank.com (/, /personal/, /personal/personal-loans/mortgage-construction/, /personal/personal-loans/auto-loans/, /personal/personal-loans/home-equity/, /personal/personal-loans/credit-line/, /business/, /business/business-loans/, /personal/online-banking/, /about-us/, /seniors/), conwaynationalbank.com/wp-content/uploads/2025/03/CNB-CRA-2025.pdf (2025 CRA Public Information file, March 2025 revision), Apple App Store listing for 'Conway National Bank' app (id6503983602, v3.35.1), FDIC BankFind cert #2102 ($1.94B assets). Taglines 'Dream Big - Start Small' and 'CNB Is Here For You Every Step of the Way' from live homepage. Core banking system not publicly disclosed; no third-party online banking domain pattern detected; marked unknown. Credit card processing via PSCU (dxonline.pscu.com). Reviewed June 2026."
+}

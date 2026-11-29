@@ -1,0 +1,1 @@
+- [x] Private Bank & Trust: Gainesville, GA gets a new bank (opened Sept 28, 2026) | type 8 | target query: "Private Bank & Trust Gainesville" | why winnable: new bank, no existing coverage | added 2026-10-19 | published private-bank-trust-gainesville-de-novo
