@@ -15,14 +15,20 @@
 // Phase 8 (Aug 11): uncomment jack-henry + fiserv (core-specific SEO)
 
 export const BLOG_SLUGS = [
+  // — Product Scorecards (Nov 2026) —
+  'best-savings-accounts-southeast-november-2026',
   // — Bank Deep Dives (Nov 2026) —
   'vallant-bank-95-million-deposits',
   // — Credit Union Deep Dives (Nov 2026) —
+  'addition-financial-shrinking-loan-book',
+  // — Credit Union Deep Dives (Nov 2026) —
   'community-first-51-million-georgia-bank',
   // — Institutional research (Nov 2026) —
+  'how-many-new-banks-opened-2026',
   'huawei-cloud-scraper-bank-security',
   'digital-lending-audit-banks-credit-unions',
   // — Market (Nov 2026) —
+  'south-carolina-most-profitable-banks-q3-2026',
   'georgia-most-profitable-banks-q2-2026',
   'georgia-most-efficient-banks-q2-2026',
   'south-carolina-most-efficient-banks-q2-2026',
@@ -126,6 +132,10 @@ export const BLOG_SLUGS = [
 // reflect actual content dates. Extracted from publishedDate/updatedDate in
 // blog/[slug]/page.tsx — keep in sync when adding or updating articles.
 export const BLOG_DATES: Record<string, string> = {
+  'best-savings-accounts-southeast-november-2026': '2026-11-27',
+  'south-carolina-most-profitable-banks-q3-2026': '2026-11-27',
+  'addition-financial-shrinking-loan-book': '2026-11-11',
+  'how-many-new-banks-opened-2026': '2026-11-26',
   'vallant-bank-95-million-deposits': '2026-11-25',
   'huawei-cloud-scraper-bank-security': '2026-11-24',
   'georgia-most-profitable-banks-q2-2026': '2026-11-13',

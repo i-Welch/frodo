@@ -16,6 +16,43 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'best-savings-accounts-southeast-november-2026',
+    title: 'The Best Savings Accounts in the Southeast, Ranked (November 2026)',
+    description:
+      'We scored 39 savings accounts from fintechs, the big five banks and 24 SC, NC, GA and FL banks and credit unions. X Money leads at 8.9 out of 10. The big five pay a median 0.04% on $10,000; a Macon bank and a North Carolina credit union tie for third at 3.00% to 4.00%.',
+    readTime: '6 min read',
+    date: 'November 2026',
+    category: 'bank',
+  },
+  {
+    slug: 'south-carolina-most-profitable-banks-q3-2026',
+    title: "Q3 2026: What South Carolina's Most Profitable Banks Do Differently",
+    description:
+      "South Carolina's ten most profitable community banks earned a median 1.64% ROA through Sept. 30, 2026, vs. 1.13% statewide, while their assets yielded less: 5.07% vs. 5.29%. The edge is funding: 0.92% of earning assets vs. 1.57%, a gap that has nearly doubled since 2023.",
+    readTime: '6 min read',
+    date: 'November 2026',
+    category: 'bank',
+  },
+  {
+    slug: 'addition-financial-shrinking-loan-book',
+    title: 'Addition Financial Got Bigger. Its Loan Book Got Smaller.',
+    description:
+      'Addition Financial absorbed Envision Credit Union and grew to 262,040 members. Its combined loan book is $355 million smaller than two years ago while shares rose 9%. Inside a 62% loan-to-share ratio in a state where credit unions lend 85%.',
+    readTime: '6 min read',
+    date: 'November 2026',
+    category: 'creditunion',
+    auditSlug: 'addition-financial-credit-union',
+  },
+  {
+    slug: 'how-many-new-banks-opened-2026',
+    title: 'How Many New Banks Opened in 2026? FDIC Records Say Nine',
+    description:
+      'FDIC records show nine new banks opened in 2026, the most since 2022. Published counts ran from three to eight. One opener, Erebor, holds $8.67 billion; the other eight hold $490 million combined. And the industry lost 136 charters in the same nine months.',
+    readTime: '6 min read',
+    date: 'November 2026',
+    category: 'bank',
+  },
+  {
     slug: 'vallant-bank-95-million-deposits',
     title: "Vallant Earned 1.73%. Its Free Deposits Fell $95 Million.",
     description:
