@@ -8,11 +8,13 @@ argument-hint: "[auto | verify | expand [product]]"
 Keep `reportraven.tech/scorecards` current and growing. The scorecards answer "where is the best savings account / HELOC / ..." for readers in SC, NC, GA and FL, scoring fintechs, the big five banks and local banks and credit unions. They are only worth citing because every number is dated and sourced: a stale or guessed number is worse than a missing one.
 
 Arguments: `$ARGUMENTS`.
-- Empty or `auto`: unattended run, no questions. Always do the weekly re-verification (step 1). Then do an expansion (step 2) if the last expansion in `marketing/scorecard-log.md` was 13 or more days ago (or the log has none). Record every decision in the PR body.
+- Empty or `auto`: unattended run, no questions. Always do the weekly re-verification (step 1). Then do an expansion (step 2) if the last expansion in `marketing/scorecard-log/` (the newest `<date>-expand-*.md` file; `ls marketing/scorecard-log/`) was 13 or more days ago (or the log has none). Record every decision in the PR body.
 - `verify`: step 1 only.
 - `expand [product]`: steps 1 and 2, expanding the named product type (e.g. `expand checking`) or the next one on the roadmap.
 
 Design and decisions: `docs/superpowers/specs/2026-11-26-product-scorecards-design.md`. Read it first.
+
+Branch before reading anything: `git fetch origin`, then `git checkout -b scorecards/<YYYY-MM-DD> "$(bun automation/base-branch.ts scorecards/)"`. It prints `origin/<newest open scorecards/ PR branch>`, or `origin/master` when there is none: the previous run's PR may still be open, and stacking on it avoids conflicting with it (auto-publish merges the base first).
 
 Code lives in `dashboard/src/app/(marketing)/scorecards/`:
 - `institutions.ts`: one row per institution (kind, insurance, support, branches per state with source and date).
@@ -55,10 +57,10 @@ Do one of these, in this order of preference:
 
 ## 3. Log, verify and ship
 
-Append a row to `marketing/scorecard-log.md` (create it with the header `| Date | Run | Product | Change |` if missing): run is `verify` or `expand`, change in one line (rows re-verified, rates moved, institutions or product added, article slug).
+Write `marketing/scorecard-log/<YYYY-MM-DD>-<run>-<product>.md` (add `-2` for a second run that day) containing one row `| <date> | <run> | <product> | <change> |`: run is `verify` or `expand`, change in one line (rows re-verified, rates moved, institutions or product added, article slug).
 
-From `dashboard/`: `bun run typecheck`, `bun run lint` and `bunx vitest run test/content` pass. Start the dev server on `$ARTICLE_DEV_PORT` (default 3000) and confirm `/scorecards`, every `/scorecards/<product>` and `/scorecards/<product>/<state>` page and `/scorecards/<product>/data.csv` return 200.
+From `dashboard/`: `bun run typecheck`, `bun run lint` and `bunx vitest run test/content` pass (they run `bun run gen:content`, which validates the article's front matter on an expansion). Start the dev server on `$ARTICLE_DEV_PORT` (default 3000) and confirm `/scorecards`, every `/scorecards/<product>` and `/scorecards/<product>/<state>` page and `/scorecards/<product>/data.csv` return 200.
 
-Branch `scorecards/<YYYY-MM-DD>` from an up-to-date `master`, commit (`Update Product Scorecards (<YYYY-MM-DD>)`, or `Product Scorecards: add <product>` for a new type), push, and `gh pr create` titled `Product Scorecards update: <YYYY-MM-DD>` with the change list, rate moves, rank changes, skipped institutions and any facts that could not be re-verified. **Auto mode only:** `gh pr edit <n> --add-label auto-publish`. Report the PR URL and a one-line summary.
+Commit on the `scorecards/<YYYY-MM-DD>` branch (`Update Product Scorecards (<YYYY-MM-DD>)`, or `Product Scorecards: add <product>` for a new type), push, and `gh pr create --label auto-publish` titled `Product Scorecards update: <YYYY-MM-DD>` with the change list, rate moves, rank changes, skipped institutions and any facts that could not be re-verified. Always add the label when opening the PR, in auto mode or not; an expansion's article holds the merge until its `publishedOn` date. Report the PR URL and a one-line summary.
 
 A LinkedIn post is written only for an expansion (the article's post, per `/article`). Re-verification alone gets no post.

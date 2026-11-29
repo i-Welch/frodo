@@ -14,3 +14,5 @@ folder: file names sort by date.
 
 `cat marketing/article-log/*.md` prints the whole log in date order. To find
 open topics: `grep -l '^- \[ \]' marketing/topic-ideas/*.md` (oldest first).
+
+`topic-ideas/notes-<date>.md` files hold the free-text notes (outreach targets, topics not added) that the old single `topic-ideas.md` carried, moved there by the layout migration. New runs put those notes in their `visibility-log/<date>.md` entry instead.

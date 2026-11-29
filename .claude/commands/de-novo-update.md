@@ -9,6 +9,8 @@ Keep `reportraven.tech/de-novo-watch` current. The tracker is cited by organizer
 
 Arguments: `$ARGUMENTS`. Empty or `auto`: unattended run, no questions; record every decision in the PR body.
 
+Branch before reading anything: `git fetch origin`, then `git checkout -b de-novo/<YYYY-MM-DD> "$(bun automation/base-branch.ts de-novo/)"`. It prints `origin/<newest open de-novo/ PR branch>`, or `origin/master` when there is none: the previous run's PR may still be open, and stacking on it avoids conflicting with it (auto-publish merges the base first).
+
 Data lives in `dashboard/src/app/(marketing)/de-novo-watch/de-novo-data.ts`. Read its header comment and every row first.
 
 ## 1. Research
@@ -31,7 +33,7 @@ Check, and note the URL and date of everything you use:
 - No em dashes. Keep the existing tone: factual, dated, specific.
 - **Profile pages.** A row with at least two of `capital`, `leadership`, `techNotes` and `articleSlug` gets its own page at `/de-novo-watch/<slug>` (`PROFILED_BANKS`; the slug comes from the name via `deNovoSlug`). Adding a sourced detail can therefore create a page, which is the point: bank-name searches land there. Renaming a profiled bank changes its URL, so add a permanent redirect from the old slug in `dashboard/next.config.ts`.
 
-**Article leads.** Bank-name searches are among the site's best traffic (the Glades and Portrait deep dives), so for each Southeast row (SC, NC, GA, FL, TN, VA, AL) that is new or reached conditional approval, charter or opening in this run and has no `articleSlug`, append a topic to `marketing/topic-ideas.md` (create it with a `# Topic ideas` header if missing) unless one for that bank is already there:
+**Article leads.** Bank-name searches are among the site's best traffic (the Glades and Portrait deep dives), so for each Southeast row (SC, NC, GA, FL, TN, VA, AL) that is new or reached conditional approval, charter or opening in this run and has no `articleSlug`, add a topic file `marketing/topic-ideas/<YYYY-MM-DD>-<first-words-of-title>.md` containing the one line below, unless one for that bank is already there (`grep -il '<bank name>' marketing/topic-ideas/*.md`):
 
 ```
 - [ ] <Bank name>: <the angle, e.g. "a $25M Tampa de novo wins FDIC approval"> | type 8 | target query: "<bank name>" | why winnable: new bank, no existing coverage | added <YYYY-MM-DD>
@@ -73,4 +75,4 @@ Plain, specific, no hype; reporters get dozens of these a day. Only facts alread
 
 From `dashboard/`: `bun run typecheck` and `bun run lint` pass; start the dev server on `$ARTICLE_DEV_PORT` (default 3000) if needed and confirm `/de-novo-watch` returns 200 and shows the changes, and that the profile page of every changed profiled row returns 200.
 
-Branch `de-novo/<YYYY-MM-DD>` from an up-to-date `master`, commit (include the pitch file if written) (`Update De Novo Watch (<YYYY-MM-DD>)`, body listing each change with its source), push, and `gh pr create` titled `De Novo Watch update: <YYYY-MM-DD>` with the full change list and source URLs. **Auto mode only:** `gh pr edit <n> --add-label auto-publish`. Report the PR URL and a one-line summary of what changed.
+Commit on the `de-novo/<YYYY-MM-DD>` branch (include the pitch file and any topic files if written) (`Update De Novo Watch (<YYYY-MM-DD>)`, body listing each change with its source), push, and `gh pr create --label auto-publish` titled `De Novo Watch update: <YYYY-MM-DD>` with the full change list and source URLs. Always add the label when opening the PR, in auto mode or not. Report the PR URL and a one-line summary of what changed.
