@@ -15,3 +15,4 @@
 | 2026-11-27 | 9 Product scorecard | best-savings-accounts-southeast-november-2026 | Savings scorecard launch: 39 accounts (fintechs, big five, 24 SC/NC/GA/FL locals) from /scorecards/savings, verified 2026-11-26 |
 | 2026-11-27 | 7 State of the market | south-carolina-most-profitable-banks-q3-2026 | State rankings read: South Carolina, Q3 2026 (Sept 30, 2026 FDIC call reports, 42 banks) |
 | 2026-11-26 | 1 Institutional research drop | how-many-new-banks-opened-2026 | National 2026 de novo count from FDIC BankFind history (nine "New Institution" events, Jan 21-Sept 28), vs. Bauer, PCBB, American Banker and Banking Dive counts; Sept 30, 2026 call reports; FDIC pending list (Nov 17) and 2026 decisions |
+| 2026-11-30 | 9 Product scorecard | community-banks-no-published-savings-rate | Savings scorecard expansion to 10 locals per state: 18 of 21 community banks checked publish no savings rate; 13 credit unions and 3 banks added (verified 2026-11-26) |
