@@ -17,6 +17,7 @@
 export const BLOG_SLUGS = [
   // — Product Scorecards (Nov 2026) —
   'community-banks-no-published-savings-rate',
+  'best-savings-accounts-southeast-november-2026',
   // — Bank Deep Dives (Nov 2026) —
   'vallant-bank-95-million-deposits',
   // — Credit Union Deep Dives (Nov 2026) —
@@ -28,6 +29,7 @@ export const BLOG_SLUGS = [
   'huawei-cloud-scraper-bank-security',
   'digital-lending-audit-banks-credit-unions',
   // — Market (Nov 2026) —
+  'south-carolina-most-profitable-banks-q3-2026',
   'georgia-most-profitable-banks-q2-2026',
   'georgia-most-efficient-banks-q2-2026',
   'south-carolina-most-efficient-banks-q2-2026',
@@ -132,6 +134,8 @@ export const BLOG_SLUGS = [
 // blog/[slug]/page.tsx — keep in sync when adding or updating articles.
 export const BLOG_DATES: Record<string, string> = {
   'community-banks-no-published-savings-rate': '2026-11-30',
+  'best-savings-accounts-southeast-november-2026': '2026-11-27',
+  'south-carolina-most-profitable-banks-q3-2026': '2026-11-27',
   'addition-financial-shrinking-loan-book': '2026-11-11',
   'how-many-new-banks-opened-2026': '2026-11-26',
   'vallant-bank-95-million-deposits': '2026-11-25',
