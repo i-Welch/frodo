@@ -16,6 +16,15 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'united-fidelity-bank-failure',
+    title: "United Fidelity's $2.1 Billion of Bad Loans Were Current",
+    description:
+      "United Fidelity's own call report says $2.14 billion of multifamily loans were current before going on nonaccrual the quarter before it failed. Other banks' 10-Qs show a similar gap: Flagstar rates 25% of its multifamily book substandard or worse, 8% nonaccrual.",
+    readTime: '7 min read',
+    date: 'November 2026',
+    category: 'bank',
+  },
+  {
     slug: 'community-banks-no-published-savings-rate',
     title: "18 of 21 Community Banks We Checked Don't Publish a Savings Rate",
     description:
