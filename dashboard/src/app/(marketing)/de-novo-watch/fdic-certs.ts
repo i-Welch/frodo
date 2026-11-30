@@ -7,6 +7,8 @@ export const FDIC_CERTS: Record<string, number> = {
   'Echelon Bank': 59377,
   BankMiami: 59354,
   'Solutions Plus Bank': 59362,
+  'Private Bank & Trust': 59385,
+  'Nola Bank': 59364,
   'Southern Bank': 16288,
   'First City Bank': 16281,
   'OakNorth Bank, N.A.': 59305,
