@@ -1,1 +1,0 @@
-- [x] New South Bank: a Tampa de novo wins FDIC approval with a $25M minimum raise | type 8 | target query: "New South Bank Tampa" | why winnable: new bank, no existing coverage | added 2026-10-19 | published new-south-bank-tampa-de-novo
