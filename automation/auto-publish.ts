@@ -32,6 +32,7 @@
 //    sends one check-in email 5 days after delivery.
 //
 // Usage: bun automation/auto-publish.ts [--dry-run]
+//        bun automation/auto-publish.ts --post-now <queue-slug>   (post one queued LinkedIn post now)
 
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -574,21 +575,41 @@ async function waitUntilLive(url: string, maxMs: number): Promise<boolean> {
   return true;
 }
 
-async function postQueued(justMerged: boolean) {
+// When a queue file landed on master (unix seconds); newest posts go first.
+function queuedAt(slug: string): number {
+  try {
+    return Number(run('git', ['log', '-1', '--format=%ct', 'origin/master', '--', `marketing/linkedin/queue/${slug}.md`])) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+// `only`: post that one queued slug now, ignoring the posting window, the gap
+// since the last post and the queue order (bun automation/auto-publish.ts --post-now <slug>).
+async function postQueued(justMerged: boolean, only?: string) {
   const queue = readQueue();
   const posted = loadPosted();
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-  // Launch posts first, so a new article's post goes out with the article.
+  // Launch posts before follow-ups, newest first within each, so a new
+  // article's post (often time-sensitive news) goes out with the article
+  // instead of waiting behind an older backlog.
+  const isFollowup = (slug: string) => Number(slug.endsWith('-followup'));
   const pending = queue
-    .filter((p) => !posted[p.slug] && (!p.notBefore || p.notBefore <= today))
-    .sort((a, b) => Number(a.slug.endsWith('-followup')) - Number(b.slug.endsWith('-followup')));
+    .filter((p) => !posted[p.slug] && (only ? p.slug === only : !p.notBefore || p.notBefore <= today))
+    .map((p) => ({ post: p, at: queuedAt(p.slug) }))
+    .sort((a, b) => isFollowup(a.post.slug) - isFollowup(b.post.slug) || b.at - a.at)
+    .map((x) => x.post);
+  if (only && pending.length === 0) {
+    log(`${only}: not in the queue on master, or already posted`);
+    return;
+  }
   if (pending.length === 0) return;
 
   const last = Object.values(posted)
     .map((v) => Date.parse(v.split(' ')[0]))
     .filter((t) => !Number.isNaN(t))
     .sort((a, b) => b - a)[0];
-  const closed = postingSlotOpen(new Date(), last ? new Date(last) : undefined);
+  const closed = only ? undefined : postingSlotOpen(new Date(), last ? new Date(last) : undefined);
   if (closed) {
     log(`${pending.length} LinkedIn post(s) queued; waiting (${closed})`);
     return;
@@ -809,7 +830,13 @@ function retryMissedRuns(): void {
 
 /* ---------- Main ---------- */
 
-if (import.meta.main) {
+const POST_NOW = process.argv.indexOf('--post-now');
+
+if (import.meta.main && POST_NOW >= 0) {
+  const slug = process.argv[POST_NOW + 1];
+  if (!slug) throw new Error('usage: bun automation/auto-publish.ts --post-now <queue-slug>');
+  await postQueued(false, slug);
+} else if (import.meta.main) {
   let merged = 0;
   try {
     merged = await mergeDuePullRequests();
