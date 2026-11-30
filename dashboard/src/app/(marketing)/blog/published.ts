@@ -18,6 +18,7 @@ export const BLOG_SLUGS = [
   // — Macro commentary (Nov 2026) —
   'united-fidelity-bank-failure',
   // — Product Scorecards (Nov 2026) —
+  'community-banks-no-published-savings-rate',
   'best-savings-accounts-southeast-november-2026',
   // — Bank Deep Dives (Nov 2026) —
   'vallant-bank-95-million-deposits',
@@ -135,6 +136,7 @@ export const BLOG_SLUGS = [
 // blog/[slug]/page.tsx — keep in sync when adding or updating articles.
 export const BLOG_DATES: Record<string, string> = {
   'united-fidelity-bank-failure': '2026-11-30',
+  'community-banks-no-published-savings-rate': '2026-11-30',
   'best-savings-accounts-southeast-november-2026': '2026-11-27',
   'south-carolina-most-profitable-banks-q3-2026': '2026-11-27',
   'addition-financial-shrinking-loan-book': '2026-11-11',
