@@ -61,13 +61,16 @@ function linkedInPosts(): string[] {
   return [`LinkedIn posts this week: ${recent.length}`, ...recent.map(([slug]) => `  - ${slug}`)];
 }
 
-// Finished articles still commented out of BLOG_SLUGS, released twice a week by /release-draft.
+// Finished articles held as `status: draft` (src/content/blog/<slug>.md),
+// released twice a week by /release-draft.
 function heldDrafts(): string[] {
   try {
-    const src = readFileSync(join(REPO, 'dashboard/src/app/(marketing)/blog/published.ts'), 'utf8');
-    const block = src.slice(src.indexOf('export const BLOG_SLUGS'), src.indexOf('export const BLOG_DATES'));
-    const held = block.split('\n').filter((l) => /^\s*\/\/\s*'[a-z0-9-]+',/.test(l)).length;
-    const retired = block.split('\n').filter((l) => /\/\/\s*retired/.test(l)).length;
+    const dir = join(REPO, 'dashboard/src/content/blog');
+    const statuses = readdirSync(dir)
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => readFileSync(join(dir, f), 'utf8').match(/^status:\s*(\w+)/m)?.[1]);
+    const held = statuses.filter((s) => s === 'draft').length;
+    const retired = statuses.filter((s) => s === 'retired').length;
     return [`Held drafts left to release: ${held}${retired ? ` (${retired} retired)` : ''}`];
   } catch {
     return [];

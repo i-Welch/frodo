@@ -6,19 +6,19 @@ import { BLOG_DATES, BLOG_SLUGS, BLOG_UPDATED } from '../../src/app/(marketing)/
 import { ROI_BANKS, getRoiBank } from '../../src/app/(marketing)/roi/roi-data';
 import { getAudit } from '../../src/app/(whitelabel)/_config/audit-data';
 import { getWlConfig } from '../../src/app/(whitelabel)/_config/registry';
+import { GLOSSARY_TERMS } from '../../src/app/(marketing)/glossary/glossary-data';
+import { POSTS } from '../../src/content/generated/blog-meta';
+import { CONTENT } from '../../src/content/generated/blog-content';
 
 // Article, audit and LinkedIn PRs from the scheduled automation merge without a
 // human review, so CI checks that every piece is wired together. A failure here
 // blocks the auto-merge and alerts Isaac.
 
 const ROOT = resolve(__dirname, '../../..');
-const ARTICLE_PAGE = join(ROOT, 'dashboard/src/app/(marketing)/blog/[slug]/page.tsx');
 const QUEUE_DIR = join(ROOT, 'marketing/linkedin/queue');
 
-// Keys of the (unexported) `articles` map in blog/[slug]/page.tsx.
-const articleKeys = new Set(
-  [...readFileSync(ARTICLE_PAGE, 'utf8').matchAll(/^ {2}'([a-z0-9-]+)': \{/gm)].map((m) => m[1]),
-);
+// Every article with content (drafts included), from src/content/blog/<slug>.md.
+const articleKeys = new Set(POSTS.map((p) => p.slug));
 
 describe('content integrity', () => {
   it('every published slug has a date, an index entry, and article content', () => {
@@ -26,22 +26,20 @@ describe('content integrity', () => {
     for (const slug of BLOG_SLUGS) {
       expect(BLOG_DATES[slug], `${slug}: missing BLOG_DATES entry`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(indexed.has(slug), `${slug}: missing from articles-index.ts`).toBe(true);
-      expect(articleKeys.has(slug), `${slug}: missing from blog/[slug]/page.tsx`).toBe(true);
+      expect(articleKeys.has(slug), `${slug}: missing its src/content/blog file`).toBe(true);
     }
   });
 
-  it('corrected articles carry their correction date into the sitemap', () => {
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    const page = readFileSync(ARTICLE_PAGE, 'utf8').replace(/\r\n/g, '\n');
-    for (const m of page.matchAll(/^ {2}'([a-z0-9-]+)': \{\n([\s\S]*?)\n {4}content: `/gm)) {
-      const [, slug, head] = m;
-      const u = head.match(/updatedDate: '(\w+) (\d+), (\d{4})'/);
-      if (!u || !BLOG_SLUGS.includes(slug)) continue;
-      const iso = `${u[3]}-${String(months.indexOf(u[1]) + 1).padStart(2, '0')}-${u[2].padStart(2, '0')}`;
-      if (iso > BLOG_DATES[slug]) {
-        expect(BLOG_UPDATED[slug], `${slug}: add '${iso}' to BLOG_UPDATED in published.ts`).toBe(iso);
-      }
+  it('every article has content and a sane date order', () => {
+    for (const p of POSTS) {
+      expect(CONTENT[p.slug]?.trim(), `${p.slug}: empty article`).toBeTruthy();
+      if (p.updatedOn) expect(p.updatedOn >= p.publishedOn, `${p.slug}: updatedOn before publishedOn`).toBe(true);
     }
+  });
+
+  it('every glossary term an article links to exists', () => {
+    const terms = new Set(GLOSSARY_TERMS.map((t) => t.slug));
+    for (const p of POSTS) for (const t of p.glossary) expect(terms.has(t), `${p.slug}: glossary term ${t} does not exist`).toBe(true);
   });
 
   it('has no duplicate slugs', () => {

@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
+    globalSetup: ['./test/setup/gen-content.ts'],
     include: ['test/**/*.test.ts'],
     env: { LEAD_ENRICHMENT: 'off' },
     coverage: {
