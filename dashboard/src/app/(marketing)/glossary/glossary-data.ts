@@ -1161,6 +1161,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     ],
     relatedTerms: ['return-on-assets', 'net-interest-margin', 'hmda'],
     relatedArticles: [
+      { slug: 'civic-credit-union-secu-exit', title: 'Civic Cut Its Costs. Then $1.36 Billion in Member Shares Left.' },
       { slug: 'optimumbank-98-percent-cre-growth', title: 'The 98.7% Bank' },
       { slug: 'southern-first-bank-upstate-sc-bet', title: 'The Bank That Bet on Upstate South Carolina (And Won)' },
     ],
@@ -1212,6 +1213,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     ],
     relatedTerms: ['call-report', 'income-verification', 'loan-origination-system'],
     relatedArticles: [
+      { slug: 'civic-credit-union-secu-exit', title: 'Civic Cut Its Costs. Then $1.36 Billion in Member Shares Left.' },
       { slug: 'why-it-takes-42-days-to-close-a-mortgage', title: 'Why It Takes 42 Days to Close a Mortgage (And What That’s Costing Your Bank)' },
       { slug: 'southern-first-bank-upstate-sc-bet', title: 'The Bank That Bet on Upstate South Carolina (And Won)' },
       { slug: 'addition-financial-shrinking-loan-book', title: 'Addition Financial Got Bigger. Its Loan Book Got Smaller.' },

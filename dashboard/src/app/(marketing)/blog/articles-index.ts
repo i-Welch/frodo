@@ -16,6 +16,16 @@ export interface Article {
 
 export const articles: Article[] = [
   {
+    slug: 'civic-credit-union-secu-exit',
+    title: 'Civic Cut Its Costs. Then $1.36 Billion in Member Shares Left.',
+    description:
+      'Civic Federal Credit Union, the former Local Government FCU, left SECU in June 2025 and cut costs about $33 million a year. Then member shares fell $1.36 billion, losses reached $180 million, and its Sept. 30 call report classifies it undercapitalized at 5.81%.',
+    readTime: '6 min read',
+    date: 'December 2026',
+    category: 'creditunion',
+    auditSlug: 'civic-federal-credit-union',
+  },
+  {
     slug: 'united-fidelity-bank-failure',
     title: "United Fidelity's $2.1 Billion of Bad Loans Were Current",
     description:

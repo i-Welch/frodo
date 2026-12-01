@@ -33,6 +33,7 @@ import { foundersFederalCreditUnion } from './founders-federal-credit-union';
 import { robinsFinancialCreditUnion } from './robins-financial-credit-union';
 import { additionFinancialCreditUnion } from './addition-financial-credit-union';
 import { communityFirstCreditUnionOfFlorida } from './community-first-credit-union-of-florida';
+import { civicFederalCreditUnion } from './civic-federal-credit-union';
 import { uwharrieBank } from './uwharrie-bank';
 import { wilsonBankAndTrust } from './wilson-bank-and-trust';
 import { cogentBank } from './cogent-bank';
@@ -75,6 +76,7 @@ export const WL_CONFIGS: WhiteLabelConfig[] = [
   robinsFinancialCreditUnion,
   additionFinancialCreditUnion,
   communityFirstCreditUnionOfFlorida,
+  civicFederalCreditUnion,
   uwharrieBank,
   wilsonBankAndTrust,
   cogentBank,

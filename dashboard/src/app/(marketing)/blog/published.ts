@@ -15,6 +15,8 @@
 // Phase 8 (Aug 11): uncomment jack-henry + fiserv (core-specific SEO)
 
 export const BLOG_SLUGS = [
+  // — Credit Union Deep Dives (Dec 2026) —
+  'civic-credit-union-secu-exit',
   // — Macro commentary (Nov 2026) —
   'united-fidelity-bank-failure',
   // — Product Scorecards (Nov 2026) —
@@ -135,6 +137,7 @@ export const BLOG_SLUGS = [
 // reflect actual content dates. Extracted from publishedDate/updatedDate in
 // blog/[slug]/page.tsx — keep in sync when adding or updating articles.
 export const BLOG_DATES: Record<string, string> = {
+  'civic-credit-union-secu-exit': '2026-12-02',
   'united-fidelity-bank-failure': '2026-11-30',
   'community-banks-no-published-savings-rate': '2026-11-30',
   'best-savings-accounts-southeast-november-2026': '2026-11-27',

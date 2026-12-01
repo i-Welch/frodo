@@ -3651,6 +3651,114 @@
     "sources": "communityfirstfl.org (home, membership, auto, personal, mortgage, home equity, credit card, checking, business banking and business loan pages; First Southern becomes Community First page), apply.communityfirstfl.org, borrower-portal.communityfirstfl.org, ebanking.communityfirstfl.org, dblc.app business loan portal, mycommunityfirst.org (fingerprinted November 17, 2026); NCUA 5300 call report bulk data, June 30, 2026, charter #67290; NCUA credit union locator API; FDIC BankFind financials, Summary of Deposits 2025 and history for First Southern Bank, cert #10055; FFIEC HMDA data browser API 2024, LEI 549300PIL90PE1ZLKI49 (1,150 originations, $165.7M); 12 CFR 723.8; Jacksonville Daily Record and Banking Dive coverage of the November 2025 announcement."
   },
   {
+    "slug": "civic-federal-credit-union",
+    "bankName": "Civic Federal Credit Union",
+    "shortName": "Civic",
+    "auditDate": "December 2026",
+    "demoSlug": "civic-federal-credit-union",
+    "stats": [
+      {
+        "label": "Total assets",
+        "value": "$2.93B (Sep 2026)"
+      },
+      {
+        "label": "Net worth ratio",
+        "value": "5.81% (Sep 2026, self-classified undercapitalized)"
+      },
+      {
+        "label": "Members",
+        "value": "323,834 (407,926 at Dec 2024)"
+      },
+      {
+        "label": "Member shares since Dec 2024",
+        "value": "-$1.36B (-37.5%)"
+      }
+    ],
+    "summary": "Civic is the former Local Government Federal Credit Union, which served North Carolina local government employees through State Employees' Credit Union's branches and back office for 42 years and went independent on June 3, 2025. Independence cut operating cost: noninterest expense ran $167.8M in 2024 and about $135M annualized in 2026. The funding base did not hold. Member shares fell $1.36B to $2.26B, membership fell 20.6%, and net interest income dropped from $131.9M to about $76M annualized. Civic lost $123.7M in 2025 and $56.8M in the first nine months of 2026, and its September 30, 2026 call report classifies it undercapitalized at a 5.81% net worth ratio. Its digital front door is spread across four platforms: a Fivision join form, consumer loans inside online banking, a CUMA mortgage portal and a Baker Hill business loan portal.",
+    "currentJourney": [
+      {
+        "channel": "Online banking",
+        "detail": "my.civicfcu.org (login, registration and password reset); vendor not named on the site and the login page refused automated reads. Fingerprinted December 1, 2026",
+        "status": "ok"
+      },
+      {
+        "channel": "Account opening / new membership",
+        "detail": "Every Join link routes to forms.fivision.com/civicfcu/oa, a third-party Fivision form; eligibility is limited to NC local government employees, retirees, family members and volunteers, with an application status center at forms.fivision.com/civicfcu/sc",
+        "status": "weak"
+      },
+      {
+        "channel": "Consumer loans and cards",
+        "detail": "Personal, auto and HELOC Apply buttons send existing members to the my.civicfcu.org login; non-members must join on the Fivision form first. Card pages carry no direct apply button",
+        "status": "weak"
+      },
+      {
+        "channel": "Mortgage",
+        "detail": "mortgages.cumortgage.net (CUMA Mortgage Center); the site says a CUMA agent will reach out and recommends a desktop or laptop for the application",
+        "status": "weak"
+      },
+      {
+        "channel": "Business lending",
+        "detail": "Business term loans apply at nextgen.bakerhillsolutions.net (Baker Hill NextGen client portal) for businesses operating two years or longer",
+        "status": "ok"
+      },
+      {
+        "channel": "Business deposit accounts",
+        "detail": "New business members upload documents through the Fivision application status center; existing members add accounts at forms.fivision.com/civicfcu/oba. Beneficial owner and board resolution forms are PDFs",
+        "status": "weak"
+      }
+    ],
+    "findings": [
+      {
+        "title": "The deposits left faster than the costs did",
+        "severity": "gap",
+        "body": "Member shares fell from $3.62B at December 31, 2024 to $2.26B at September 30, 2026, including $630M in the quarter of the June 2025 cutover. Share drafts, regular shares and money market balances fell 44%, from $2.14B to $1.19B. Civic has replaced part of that with $188.8M of nonmember deposits and $294M of Federal Home Loan Bank advances. The roughly $33M a year it saved on operating cost covers about three-fifths of the $56M a year drop in net interest income."
+      },
+      {
+        "title": "Undercapitalized limits growth until net worth is rebuilt",
+        "severity": "gap",
+        "body": "At a 5.81% net worth ratio, including $52.5M of subordinated debt counted under its low-income designation, Civic must file a net worth restoration plan, build net worth from earnings, generally hold total assets at the prior quarter's level without an approved plan, and not grow member business loans (12 CFR 702.107). Every new loan now has to earn its place in a balance sheet that cannot grow freely, so approval quality and cost to originate matter more than volume."
+      },
+      {
+        "title": "Lending volume fell with the funding",
+        "severity": "friction",
+        "body": "Loans granted fell from 41,574 ($649.5M) in 2024 to 16,205 ($276.0M) in 2025 and 6,884 ($159.8M) in the first nine months of 2026. HMDA shows 3,835 originated home loans in 2023, 1,589 in 2024 and 655 in 2025, when 847 applications were denied. Applicants move between four platforms (Fivision, online banking, CUMA, Baker Hill), each collecting identity and financial data again."
+      },
+      {
+        "title": "The trend turned in the third quarter",
+        "severity": "note",
+        "body": "Civic lost $9.7M in Q3 2026, against $21.8M in Q1 and $25.4M in Q2, and earned about $3.3M before credit losses. Loans 60 or more days delinquent fell from $225.2M (7.6%) at December 31, 2025 to $156.6M (5.97%). Civic describes the losses as planned, in year two of a five-year transition."
+      }
+    ],
+    "comparison": [
+      {
+        "dimension": "Joining Civic",
+        "today": "Third-party Fivision form, then a separate online banking registration",
+        "withRaven": "One flow: identity, local government eligibility and funding account verified in one sitting"
+      },
+      {
+        "dimension": "Consumer loan as a new member",
+        "today": "Join first, then log in to online banking to apply",
+        "withRaven": "Join and apply together, with income verified from source"
+      },
+      {
+        "dimension": "Mortgage application",
+        "today": "CUMA portal; an agent follows up; desktop recommended",
+        "withRaven": "Mobile intake with identity, income and assets verified before handoff"
+      },
+      {
+        "dimension": "Business account documents",
+        "today": "PDF beneficial owner and resolution forms uploaded to a status center",
+        "withRaven": "Owners and entity verified in-session"
+      },
+      {
+        "dimension": "Data re-collected across platforms",
+        "today": "Four platforms, each asking again",
+        "withRaven": "Verified once, reused across products"
+      }
+    ],
+    "sources": "NCUA 5300 call report for charter #24003, September 30, 2026 (certified October 30, 2026), via the NCUA Credit Union Locator (mapping.ncua.gov): assets $2,934,270,357, loans $2,623,461,355, member shares $2,262,989,161, nonmember deposits $188,838,640, borrowings $346,500,000, net worth $170,580,768 (including $52,500,000 subordinated debt), net worth ratio 5.81%, classification Undercapitalized, members 323,834, YTD net loss $56,843,679; NCUA quarterly call report data files June 2024 through June 2026 (ncua.gov); FFIEC HMDA data browser API 2023-2025, LEI 549300SJTLYB6ZWKPR88; 12 CFR 702.102 and 702.107 (eCFR); civicfcu.org home, membership, personal loan, auto, mortgage, HELOC, credit card, business loan and business application pages, forms.fivision.com, mortgages.cumortgage.net, nextgen.bakerhillsolutions.net, my.civicfcu.org (fingerprinted December 1, 2026); Civic 2025+ Strategic Business Plan; Civic press release, May 8, 2025; Credit Union Daily, August 10, 2026."
+  },
+  {
     "slug": "uwharrie-bank",
     "bankName": "Uwharrie Bank",
     "shortName": "Uwharrie",
