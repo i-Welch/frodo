@@ -13,7 +13,7 @@ Arguments: `$ARGUMENTS`
 - A type number or name (e.g. `6`, `credit union`), optionally followed by a subject (e.g. `2 Security Federal Bank`): write that.
 - When a human is present and the subject is ambiguous, propose a subject with one line of reasoning before researching.
 
-The existing articles in `dashboard/src/app/(marketing)/blog/[slug]/page.tsx` are the style reference. Before writing, read at least two published articles of the same type in full (find them via `articles-index.ts` category and the slug list in `published.ts`). Match them. When this file and the existing articles disagree, the articles published since July 2026 win.
+The existing articles in `dashboard/src/content/blog/<slug>.md` (one file per article) are the style reference. Before writing, read at least two published articles of the same type in full (find them by the `category:` and `status: published` lines in their front matter). Match them. When this file and the existing articles disagree, the articles published since July 2026 win.
 
 ## Article types
 
@@ -37,18 +37,18 @@ Type 9 is written by `/scorecard-update` (not the weekly rotation) whenever a sc
 
 Runs happen Tuesday, Wednesday, Thursday.
 
-- **Tuesday:** an institution deep dive. Alternate between type 2 (bank) and type 6 (credit union) based on whichever was published less recently. Use type 8 instead when a Southeast de novo has a fresh charter or FDIC approval, or when `marketing/topic-ideas.md` has an unchecked type 8 topic (take the oldest). De novo coverage is the site's strongest search traffic (the tracker and the Glades deep dive led search landings in Sept-Oct 2026), so it wins ties.
-- **Wednesday:** type 3 or 4, whichever was published less recently. **Search-gap override:** if `marketing/topic-ideas.md` has an unchecked topic (written by the monthly `/visibility-check`), write the oldest one instead, whatever its type, aiming the title, description and first section at its target query. Check it off in that file (`- [x]`, add `published <slug>`) in the same PR. Any article whose subject matches an unchecked topic in that file (for example a Tuesday type 8 on a bank `/de-novo-update` queued) checks it off the same way.
-- **Thursday:** type 5 or 7. Use type 7 when a quarterly dataset dropped in the past three weeks (FDIC Quarterly Banking Profile, NCUA quarterly data); otherwise type 5. Use type 1 when research turned up a strong original finding. **State rankings read (type 7):** when the latest bank call report quarter (the quarter shown on `/bank-rankings/<state>`) has no state rankings article yet for one of SC, GA, NC, FL (in that order), write one for the first such state instead: what separates the state's most efficient and most profitable community banks from the median, built from the same FDIC figures the rankings page uses plus each leader's call report detail (loan mix, deposit costs, staffing). Name it for the state and quarter (e.g. "Q3 2026: What South Carolina's Most Efficient Banks Do Differently"), link `/bank-rankings/<state>` near the top and each named bank's peer snapshot, and log it in `marketing/article-log.md` with the state and quarter so the next run can tell which states are done. Never frame a bank as a loser; describe the median and the leaders.
+- **Tuesday:** an institution deep dive. Alternate between type 2 (bank) and type 6 (credit union) based on whichever was published less recently. Use type 8 instead when a Southeast de novo has a fresh charter or FDIC approval, or when `marketing/topic-ideas/` has an unchecked type 8 topic (take the oldest). De novo coverage is the site's strongest search traffic (the tracker and the Glades deep dive led search landings in Sept-Oct 2026), so it wins ties.
+- **Wednesday:** type 3 or 4, whichever was published less recently. **Search-gap override:** if `marketing/topic-ideas/` has an unchecked topic (one file per topic, written by the monthly `/visibility-check`; the oldest is `grep -l '^- \[ \]' marketing/topic-ideas/*.md | head -1`), write the oldest one instead, whatever its type, aiming the title, description and first section at its target query. Check it off by editing that topic's file in place (`- [x]`, add `| published <slug>`) in the same PR. Any article whose subject matches an unchecked topic there (for example a Tuesday type 8 on a bank `/de-novo-update` queued) checks it off the same way.
+- **Thursday:** type 5 or 7. Use type 7 when a quarterly dataset dropped in the past three weeks (FDIC Quarterly Banking Profile, NCUA quarterly data); otherwise type 5. Use type 1 when research turned up a strong original finding. **State rankings read (type 7):** when the latest bank call report quarter (the quarter shown on `/bank-rankings/<state>`) has no state rankings article yet for one of SC, GA, NC, FL (in that order), write one for the first such state instead: what separates the state's most efficient and most profitable community banks from the median, built from the same FDIC figures the rankings page uses plus each leader's call report detail (loan mix, deposit costs, staffing). Name it for the state and quarter (e.g. "Q3 2026: What South Carolina's Most Efficient Banks Do Differently"), link `/bank-rankings/<state>` near the top and each named bank's peer snapshot, and log it in its `marketing/article-log/` file with the state and quarter so the next run can tell which states are done. Never frame a bank as a loser; describe the median and the leaders.
 
 RAVEN is a bank technology consulting practice (new bank setup, core/LOS/verification integration, AI governance, security readiness, fintech partnerships) that also sells verification software, so the technology itself is valid subject matter: a core platform (e.g. Finxact), a loan origination system (e.g. Vesta), Plaid income verification, AI governance for banks, or fintech partnership programs. Run these as type 1 or 5 (national), grounded in vendor documentation, regulatory guidance and named-bank evidence, and fair to the vendor.
 
-Work out what ran recently from `marketing/article-log.md`, falling back to `published.ts` and `git log`. A breaking event (big earnings surprise, merger announcement, regulatory action against a covered institution) overrides the rotation. Say so in the PR.
+Work out what ran recently from `ls marketing/article-log/` (one file per article; names start with the publish date), falling back to the `publishedOn` lines in `dashboard/src/content/blog/*.md` and `git log`. A breaking event (big earnings surprise, merger announcement, regulatory action against a covered institution) overrides the rotation. Say so in the PR.
 
 ### Picking a subject
 
 - Geography: the Southeast footprint first (SC, NC, GA, FL, then TN, VA, AL), since that is where the existing series lives and where RAVEN works. Credit unions and banks between roughly $150M and $5B in assets. Type 3/4/5/7 subjects are national.
-- Never repeat an institution already covered. Check the slugs and names in `articles-index.ts`, `ROI_BANKS` in `roi-data.ts`, and `bank-audits.json`.
+- Never repeat an institution already covered. Check the file names (they are the slugs) and grep for the name in `dashboard/src/content/blog/`, `dashboard/src/content/roi/` and `dashboard/src/content/audits/`.
 - Look for an angle with a number in it: something surprising in the call report, an earnings release, a merger, a branch move, a leadership change, an enforcement action. The headline is the finding, not the institution (e.g. "The 98.7% Bank", "The Credit Union That Can't Spend Its Money Fast Enough").
 - Timeliness wins. A deep dive published the week of an earnings release beats one on a stale quarter.
 
@@ -117,40 +117,56 @@ A sentence from the article, usually verbatim, that carries the argument.
 
 ### Markdown limits (`convertMarkdown`)
 
-Supported: `#`/`##`/`###`, `**bold**`, `*italic*`, `[text](url)`, `- ` lists, `1. ` lists, `---`, `:::stat`, `:::pullquote`, and pipe tables (`| A | B |` header, then a `|---|---|` separator row; keep them to 5 columns or fewer so they read on a phone). **No images, no HTML.** The content is a JS template literal: escape backticks and `${`. Avoid stray asterisks (they become italics) and `)` inside link URLs. Use straight quotes in content; curly apostrophes are fine in descriptions.
+Supported: `#`/`##`/`###`, `**bold**`, `*italic*`, `[text](url)`, `- ` lists, `1. ` lists, `---`, `:::stat`, `:::pullquote`, and pipe tables (`| A | B |` header, then a `|---|---|` separator row; keep them to 5 columns or fewer so they read on a phone). **No images, no HTML.** Avoid stray asterisks (they become italics) and `)` inside link URLs. Use straight quotes in content; curly apostrophes are fine in descriptions.
 
 ### Metadata
 
-- `slug`: lowercase, hyphenated, 3-6 words built around the hook (`robins-financial-20-million-rebate`, `optimumbank-98-percent-cre-growth`).
+These go in the article file's front matter (next section).
+
+- `slug`: the file name. Lowercase, hyphenated, 3-6 words built around the hook (`robins-financial-20-million-rebate`, `optimumbank-98-percent-cre-growth`).
 - `title`: the hook, not the institution's name alone. Under 70 characters.
 - `description`: 200-280 characters, packed with the article's best numbers, written as a standalone teaser.
-- `readTime`: `'6 min read'` for 1,100-1,500 words; `'5 min read'` under 1,100; `'7 min read'` over 1,500.
-- `publishedDate`: the date the article goes live. In auto mode that is **tomorrow** (the PR auto-merges at 10am ET on the next weekday). Otherwise today, unless told differently.
+- `readTime`: `6 min read` for 1,100-1,500 words; `5 min read` under 1,100; `7 min read` over 1,500.
+- `publishedOn`: the date the article goes live, `YYYY-MM-DD`; the body's `*Published <Month D, YYYY>*` line spells out the same date. In auto mode that is **tomorrow** (the auto-publisher holds the PR until that date, then merges it from 10am ET on a weekday). Otherwise today, unless told differently.
 
 ## Wiring it into the site
 
-Paths are under `dashboard/src/app/`. Keep title, description, and dates identical across files.
+Paths are under `dashboard/src/`. Each entry is its own file; never insert into a shared list.
 
 **Every article:**
-1. `(marketing)/blog/[slug]/page.tsx`: add the entry at the **top** of `const articles` (`title`, `description`, `publishedDate`, `readTime`, `content`). Never touch the `SEO DRAFTS` block.
-2. `(marketing)/blog/articles-index.ts`: add at the **top** of `articles`: `slug`, `title`, `description`, `readTime`, `date` (`'October 2026'`, month and year only), `category`, and `auditSlug` for deep dives. Never set `featured`.
-3. `(marketing)/blog/published.ts`: add the slug at the top of `BLOG_SLUGS` under a dated group comment matching the existing ones (e.g. `// — Credit Union Deep Dives (Oct 2026) —`); create the group comment at the top if it does not exist. Add `'<slug>': 'YYYY-MM-DD'` at the top of `BLOG_DATES`, matching `publishedDate`.
-4. Do **not** edit `sitemap.ts`, `llms-content.ts`, or llms routes (generated from the above). Do not use `dashboard/scripts/seo-publish.ts` (stale).
-5. If you link a glossary term, add the article slug to that term's `relatedArticles` in `(marketing)/glossary/glossary-data.ts`.
+1. `content/blog/<slug>.md`: front matter between `---` fences, one `key: value` per line, then the Markdown body (the `# Title` and `*Published ...*` lines, then the article). Quote strings as JSON (`title: "..."`, as the existing files do), dates are `YYYY-MM-DD`, `glossary` is a JSON array. Unknown keys fail the build (`scripts/gen-content.mjs` lists the allowed ones).
+
+   ```
+   ---
+   title: "<title>"
+   description: "<description>"
+   publishedOn: YYYY-MM-DD
+   readTime: 6 min read
+   category: bank
+   status: published
+   auditSlug: <inst-slug>
+   glossary: ["net-interest-margin"]
+   ---
+   ```
+
+   - `category`: `bank`, `fintech`, `guide`, `platform`, `denovo` or `creditunion`. `status: published` for a new article.
+   - `auditSlug`: deep dives (types 2 and 6) only, the `<inst-slug>` below.
+   - `glossary`: the slugs of the glossary terms you link; each term's page then links back to the article. Omit the line if you link none.
+   - Leave out `updatedOn`, `listedOn`, `listMonth`, `indexDescription` and `note` (they are for corrections, releases and retirements). Never set `featured`.
+2. Do **not** edit `app/(marketing)/blog/[slug]/page.tsx`, `articles-index.ts`, `published.ts`, glossary `relatedArticles`, `sitemap.ts`, `llms-content.ts`, or llms routes: they are generated from the article files. Order is automatic (newest first). Do not use `dashboard/scripts/seo-publish.ts` (stale).
 
 **Institution deep dives (types 2 and 6), all keyed by the same `<inst-slug>`:**
 
-6. `(marketing)/roi/roi-data.ts` → `ROI_BANKS`: a `BankRoiInput` entry. Banks go at the top of the array; credit unions at the head of the credit union block. `articleSlug` must equal the article slug (that is what attaches the ROI callout to the article). Required: `slug`, `name`, `shortName`, `articleSlug`, `articleTitle`, `fdicCert` (FDIC cert for banks; for credit unions, the NCUA charter number with a code comment saying so), `auditDate`, four `stats`, `volumes` (mortgage/commercial/consumer, each `{ count, source, estimated }`), `market.newHouseholdsPerYear` with `source`, `intro`, three `strategic` items, `sources`.
+3. `content/roi/<inst-slug>.ts`: one `BankRoiInput`, written as `import type { BankRoiInput } from '../../app/(marketing)/roi/roi-data';`, then `const bank: BankRoiInput = { ... };`, then `export default bank;` (copy an existing file). The file name must equal `slug`. `articleSlug` must equal the article slug (that is what attaches the ROI callout to the article). Required: `slug`, `name`, `shortName`, `articleSlug`, `articleTitle`, `fdicCert` (FDIC cert for banks; for credit unions, the NCUA charter number with a code comment saying so), `auditDate`, four `stats`, `volumes` (mortgage/commercial/consumer, each `{ count, source, estimated }`), `market.newHouseholdsPerYear` with `source`, `intro`, three `strategic` items, `sources`.
    - Real, with `estimated: false`: the mortgage count from HMDA (cite LEI and year). Stats from the call report or filings.
    - Modeled, with `estimated: true` and the derivation written in `source`: commercial and consumer counts (e.g. segment growth ÷ average note size; about 4.8% of members per year for CU consumer loans), households (Census county data and the SOD footprint for banks; field of membership ÷ ~2.5 people per household for CUs).
-   - Never change the shared ROI constants at the top of the file.
-7. `(whitelabel)/_config/bank-audits.json`: an `AuditContent` record (`slug`, `bankName`, `shortName`, `auditDate`, `demoSlug` = slug, four `stats`, `summary`, 5-7 `currentJourney` items with `status` `ok|weak|missing`, 4 `findings` with `severity` `gap|friction|note`, 5 `comparison` rows `{dimension, today, withRaven}`, `sources`). Banks at the top; credit unions after the last credit union. Build `currentJourney` by actually fingerprinting the institution's website (online banking vendor, loan application domains and flow, account opening path) and date the observation.
-8. `(whitelabel)/_config/<inst-slug>.ts`: a `WhiteLabelConfig` modeled on the closest existing config (`robins-financial-credit-union.ts` for CUs, `optimumbank.ts` for commercial-first banks). Start with a JSDoc saying where the brand colors came from (the institution's site CSS or logo). Products should reflect what the institution actually offers. Credit unions use share draft/certificate language. `coreSync: { system: 'unknown', displayName: 'Core system not publicly disclosed', mode: 'mock' }` unless the core is public.
-9. `(whitelabel)/_config/registry.ts`: import the config and add it to `WL_CONFIGS` beside similar institutions.
+   - Never change the shared ROI constants in `app/(marketing)/roi/roi-data.ts`.
+4. `content/audits/<inst-slug>.json`: one `AuditContent` JSON object (`slug`, `bankName`, `shortName`, `auditDate`, `demoSlug` = slug, four `stats`, `summary`, 5-7 `currentJourney` items with `status` `ok|weak|missing`, 4 `findings` with `severity` `gap|friction|note`, 5 `comparison` rows `{dimension, today, withRaven}`, `sources`). The file name must equal `slug`. Build `currentJourney` by actually fingerprinting the institution's website (online banking vendor, loan application domains and flow, account opening path) and date the observation.
+5. `app/(whitelabel)/_config/banks/<inst-slug>.ts`: a `WhiteLabelConfig` (imported `from '../types'`, ending `export default <camelName>;`) modeled on the closest existing config (`banks/robins-financial-credit-union.ts` for CUs, `banks/optimumbank.ts` for commercial-first banks). The file name must equal `slug`; the registry picks it up from the folder. Start with a JSDoc saying where the brand colors came from (the institution's site CSS or logo). Products should reflect what the institution actually offers. Credit unions use share draft/certificate language. `coreSync: { system: 'unknown', displayName: 'Core system not publicly disclosed', mode: 'mock' }` unless the core is public.
 
-`/audit/<inst-slug>` 404s unless items 6-9 all exist. Check it renders.
+`/audit/<inst-slug>` 404s unless items 3-5 all exist. Check it renders.
 
-**De Novo Watch (type 8):** end the article with an italic line linking [De Novo Watch](/de-novo-watch) and the [day-one stack page](/solutions/de-novo-bank-technology) (see the Glades article). Also set `articleSlug` on the matching row in `(marketing)/de-novo-watch/de-novo-data.ts`, adding a row if needed, and check whether `de-novo-watch/page.tsx` hardcodes a link list that needs the new article.
+**De Novo Watch (type 8):** end the article with an italic line linking [De Novo Watch](/de-novo-watch) and the [day-one stack page](/solutions/de-novo-bank-technology) (see the Glades article). Also set `articleSlug` on the matching row in `app/(marketing)/de-novo-watch/de-novo-data.ts`, adding a row if needed, and check whether `de-novo-watch/page.tsx` hardcodes a link list that needs the new article.
 
 ## LinkedIn post
 
@@ -179,18 +195,18 @@ Post text, for the RAVEN company page, modeled on the variants in `marketing/lin
 ## Verify
 
 From `dashboard/`:
-1. `bun run typecheck` and `bun run lint` must pass.
+1. `bun run gen:content` (or `node scripts/gen-content.mjs --check`) validates the front matter and file names in seconds; `bun run typecheck` and `bun run lint` (which run it too) must pass.
 2. Use port `$ARTICLE_DEV_PORT` if that environment variable is set, otherwise 3000. Start the dev server on it if one is not already running from this checkout (`bun run dev -- -p <port>`, in the background), then fetch `http://localhost:<port>/blog/<slug>`, the blog index, and (for deep dives) `http://localhost:<port>/audit/<inst-slug>`. Each must return 200 and the article must show its stat and pullquote blocks.
-3. Re-read the article once as an editor: every number traced to a source in your list, no em dashes (`grep -c "—"` on your additions must be 0), word count in range, title/description/dates consistent across all files, internal links point at real slugs.
+3. Re-read the article once as an editor: every number traced to a source in your list, no em dashes (`grep -c "—"` on your additions must be 0), word count in range, `publishedOn` matches the `*Published ...*` line, internal links point at real slugs.
 
 Fix anything that fails. Do not ship a failing article.
 
 ## Ship
 
-1. Append a row to `marketing/article-log.md` (create it with a header row if missing): `| <publish date> | <type #> <type name> | <slug> | <subject> |`.
+1. Write `marketing/article-log/<publish date>-<slug>.md` containing one row: `| <publish date> | <type #> <type name> | <slug> | <subject> |`.
 2. Work on a branch named `article/<slug>` created from an up-to-date `master`. Commit everything (article, companions, both LinkedIn queue files, log). Commit message style:
    - Subject: `Add <Subject> deep dive, ROI audit, and white-label demo` for types 2/6; `Add <short title> analysis` or `Publish <short title> article` otherwise.
    - Body: `Type <n> <type name> on <subject> (<City>, <ST>): ` then what was added, the headline numbers, and the data sources (e.g. "NCUA charter 68670, real 2024 HMDA origination counts"). Note firsts ("First Georgia credit union in the series.").
 3. Push and open a PR against `master` with `gh pr create`. Title: `Article: <title>`. Body: the type and why this subject, the description, word count, the full source list (URL per source), anything estimated, and both LinkedIn post texts.
-4. **Auto mode only:** add the `auto-publish` label (`gh pr edit <n> --add-label auto-publish`). The auto-publisher merges labeled PRs at 10am ET on the next weekday (at least 12 hours after they open) if CI is green and nobody closed the PR or removed the label, then posts the LinkedIn queue file to the company page once the article URL is live. When a human is present, leave the label off unless asked.
+4. Add the `auto-publish` label when you open the PR (`gh pr create --label auto-publish`, or `gh pr edit <n> --add-label auto-publish`), in auto mode and when a human is present alike. The auto-publisher merges a labeled PR from 10am ET on a weekday once it is at least 12 hours old, CI is green, and the date of every article it newly publishes (`listedOn`, else `publishedOn`) or a `Publish-On: YYYY-MM-DD` line in the PR description, whichever is later, has arrived; then it posts the LinkedIn queue file to the company page once the article URL is live. Control timing with that date, never by holding back the label. Closing the PR or removing the label stops it.
 5. Report the PR URL, the slug, and one line on the angle.

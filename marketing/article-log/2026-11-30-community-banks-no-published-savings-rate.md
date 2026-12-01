@@ -1,0 +1,1 @@
+| 2026-11-30 | 9 Product scorecard | community-banks-no-published-savings-rate | Savings scorecard expansion to 10 locals per state: 18 of 21 community banks checked publish no savings rate; 13 credit unions and 3 banks added (verified 2026-11-26) |

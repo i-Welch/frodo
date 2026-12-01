@@ -1,0 +1,123 @@
+{
+  "slug": "anderson-brothers-bank",
+  "bankName": "Anderson Brothers Bank",
+  "shortName": "Anderson Brothers",
+  "auditDate": "October 2026",
+  "demoSlug": "anderson-brothers-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$2.38B"
+    },
+    {
+      "label": "Branches",
+      "value": "27 across coastal & Pee Dee SC"
+    },
+    {
+      "label": "Online intake vendors",
+      "value": "3 separate domains"
+    },
+    {
+      "label": "Digital banking",
+      "value": "Jack Henry (Banno)"
+    }
+  ],
+  "summary": "Anderson Brothers Bank is a consumer-lending workhorse: a 1933-vintage Mullins, SC bank that has built more online loan intake than most community-bank peers, but stitched it together from three different vendors on three different domains. Auto and personal applications hand off to a defi SOLUTIONS portal (abbank.defidirect.com), mortgages route to a separate third-party POS (abbankconsumerconnect.mymortgage-online.com), and existing-customer banking lives on Jack Henry's Banno platform (go.abbank.com). Every borrower who clicks 'apply' leaves the Anderson Brothers brand for a generic vendor screen, no rates are published anywhere, and nothing is verified at intake. The volume and the appetite for digital are already there; what's missing is a single, branded, verify-as-you-go front door.",
+  "currentJourney": [
+    {
+      "channel": "Auto loans",
+      "detail": "'Start your Hassle-Free Application' hands the borrower to abbank.defidirect.com, a separate defi SOLUTIONS portal with a different look. $225 doc-prep fee, no rates shown",
+      "status": "weak"
+    },
+    {
+      "channel": "Personal loans",
+      "detail": "Apply online or in branch via the same defi flow; 'low credit options' and a $225 documentation fee, but no published rate and no verification at intake",
+      "status": "weak"
+    },
+    {
+      "channel": "Home mortgage",
+      "detail": "Routes to abbankconsumerconnect.mymortgage-online.com, a third-party mortgage POS on its own domain and brand",
+      "status": "weak"
+    },
+    {
+      "channel": "Home equity",
+      "detail": "Not clearly surfaced as a self-serve online application; effectively branch / loan-officer driven",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / Commercial",
+      "detail": "'Contact us' / branch only. No digital intake for commercial requests",
+      "status": "missing"
+    },
+    {
+      "channel": "Published rates",
+      "detail": "No APR or rate teaser shown on any consumer loan page; borrower must apply or call to learn pricing",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "'Open An Account' and the homepage's checking and savings links go to an online application on MeridianLink's consumer portal (app.consumer.meridianlink.com), off the bank's domain. Whether identity verification and funding are built in could not be confirmed from public pages.",
+      "status": "weak"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Jack Henry Banno digital banking at go.abbank.com, plus a mobile app and ProfitStars remote deposit. Functional for existing customers.",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Three apply buttons, three different vendors, three brands",
+      "severity": "gap",
+      "body": "Anderson Brothers actually lets borrowers start online, which puts it ahead of most peers. But auto/personal go to defi SOLUTIONS, mortgage goes to mymortgage-online.com, and banking sits on Jack Henry Banno. A borrower who wants an auto loan and a mortgage touches two unrelated portals, neither of which looks like Anderson Brothers. The brand equity built over 90 years evaporates at the exact moment of conversion."
+    },
+    {
+      "title": "A high-velocity consumer book with no verification at intake",
+      "severity": "friction",
+      "body": "This is a serious consumer and auto lender, and the application is explicitly 'hassle-free,' which means identity, income, employment, and collateral all get collected the slow way afterward. At this volume, every file that requires a follow-up document request or a VOE call multiplies into real staff hours and days of delay before a borrower hears back."
+    },
+    {
+      "title": "No rates anywhere means the borrower has to apply to find out",
+      "severity": "friction",
+      "body": "Not one consumer loan page shows an APR or even a 'rates from' teaser. Rate-shopping borrowers, the most valuable auto and personal-loan customers, comparison-shop on price; with nothing to see, many bounce to a credit union or a marketplace lender that quotes instantly. An optional instant estimate from the bank's own rate card keeps that shopper inside the funnel."
+    },
+    {
+      "title": "You already own the platform to unify this",
+      "severity": "note",
+      "body": "Anderson Brothers runs Jack Henry: its Banno digital banking and ProfitStars remote deposit are both Jack Henry products. A white-label intake that verifies the borrower and syncs straight into the Jack Henry core is an incremental addition to a stack the bank already runs, not a rip-and-replace, and it retires two third-party portals at once."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Apply experience",
+      "today": "3 vendor portals on 3 domains",
+      "withRaven": "One Anderson Brothers front door for every product"
+    },
+    {
+      "dimension": "Brand experience",
+      "today": "Hands off to defi SOLUTIONS / a mortgage POS",
+      "withRaven": "Anderson Brothers branding end to end"
+    },
+    {
+      "dimension": "Rate visibility",
+      "today": "No rates shown; apply or call to find out",
+      "withRaven": "Optional instant estimate from your rate card"
+    },
+    {
+      "dimension": "Identity / income / collateral",
+      "today": "Collected manually after the application",
+      "withRaven": "Verified automatically in ~90 seconds"
+    },
+    {
+      "dimension": "Borrower effort",
+      "today": "Full forms + document uploads per vendor",
+      "withRaven": "Name, email, and a secure connect"
+    },
+    {
+      "dimension": "Into the core system",
+      "today": "Re-keyed from vendor portals by staff",
+      "withRaven": "Synced to Jack Henry automatically"
+    }
+  ],
+  "sources": "abbank.com (/, /personal/lending/auto-loans, /personal/lending/personal-loans, /personal/services-resources/online-banking); auto/personal application portal abbank.defidirect.com (defi SOLUTIONS); mortgage portal abbankconsumerconnect.mymortgage-online.com; deposit application on app.consumer.meridianlink.com; online banking go.abbank.com (Jack Henry Banno) and ProfitStars remote deposit; FDIC BankFind cert #9923; NMLS #410840. Brand green #2f7851 and orange accent #d04b00 extracted from the bank's CSS. Reviewed October 2026."
+}

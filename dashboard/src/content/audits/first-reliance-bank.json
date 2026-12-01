@@ -1,0 +1,118 @@
+{
+  "slug": "first-reliance-bank",
+  "bankName": "First Reliance Bank",
+  "shortName": "First Reliance",
+  "auditDate": "October 2026",
+  "demoSlug": "first-reliance-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$1.11B"
+    },
+    {
+      "label": "Branches",
+      "value": "10 across SC"
+    },
+    {
+      "label": "Online application portals",
+      "value": "3 separate vendors"
+    },
+    {
+      "label": "Digital banking",
+      "value": "Apiture (digital banking)"
+    }
+  ],
+  "summary": "First Reliance Bank has done more than most community banks its size to put lending online, but the result is three disconnected front doors: deposit account opening on apply.firstreliance.com, a consumer loan application on a vendor portal (digitallending.online), and a separate mortgage application path. Each leaves the First Reliance brand for a generic vendor screen, and HELOC, auto/RV, and all commercial lending still end at 'apply in person or call.' Underneath, every portal collects identity, income, employment, and property the slow, manual way. The bank already runs a modern stack (a branded mobile app, Jack Henry Lending participation); what's missing is one branded, verify-as-you-go intake that spans every product. Update, November 2026: Colony Bankcorp agreed in June 2026 to acquire First Reliance for about $163 million; regulators and both companies' shareholders approved, and the deal closed on November 1, 2026, with systems conversion scheduled for 2027.",
+  "currentJourney": [
+    {
+      "channel": "Personal loans",
+      "detail": "Online application exists, but on a third-party vendor portal (app.prod.digitallending.online) under a different brand and domain",
+      "status": "weak"
+    },
+    {
+      "channel": "Mortgage",
+      "detail": "'Apply Now' goes to firstreliance3.mortgagewebcenter.com, a Finastra Mortgagebot portal off the bank's domain.",
+      "status": "weak"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Online via a third portal (apply.firstreliance.com); a third distinct experience for a new customer",
+      "status": "weak"
+    },
+    {
+      "channel": "HELOC / Home equity",
+      "detail": "HELOC page has an 'Apply for a Loan Today' button linking to the same third-party consumer-loan portal (app.prod.digitallending.online). No verification visible.",
+      "status": "weak"
+    },
+    {
+      "channel": "Auto / RV / Watercraft",
+      "detail": "Auto/RV page says 'Apply online, call us, or stop by'; its 'Apply for a Loan' button goes to the third-party consumer-loan portal (app.prod.digitallending.online).",
+      "status": "weak"
+    },
+    {
+      "channel": "Business / Commercial",
+      "detail": "Lines of credit, CRE, and treasury all route to a relationship manager; no digital intake",
+      "status": "missing"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Bank-branded mobile + online banking app, modern feature set (P2P, card controls, mobile deposit)",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Three front doors, three brands, three logins",
+      "severity": "friction",
+      "body": "A borrower opening a deposit account, applying for a personal loan, and applying for a mortgage hits three different third-party portals on three different domains, none of which fully look like First Reliance. Every handoff is a place to lose someone, and a new customer who wants to do two of those things has to start over each time."
+    },
+    {
+      "title": "The highest-equity products have no apply button",
+      "severity": "gap",
+      "body": "HELOC, home equity, auto/RV, and all commercial lending are marketed but not applyable online. These are exactly the products where a fast, verified intake wins against the credit union or fintech down the street. After-hours demand on a phone has nowhere to go but a 'call us' message."
+    },
+    {
+      "title": "You likely already own the platform to consolidate this",
+      "severity": "note",
+      "body": "First Reliance ships a bank-branded mobile app and participates in Jack Henry Lending, consistent with a Jack Henry core. A white-label intake that syncs straight into the core is an incremental addition to a stack you already run, not a rip-and-replace. The gap is unified intake and verification, not infrastructure."
+    },
+    {
+      "title": "Verification is still manual behind every portal",
+      "severity": "friction",
+      "body": "The vendor portals capture an application, but identity, income, employment, and property get verified the slow way afterward: document requests, VOE calls, and follow-ups. With loans growing ~10.9% annualized and CRE at 59% of the book, that manual collection load is exactly where staff hours and days of delay accumulate."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Front doors",
+      "today": "3 separate vendor portals",
+      "withRaven": "One branded front door for every product"
+    },
+    {
+      "dimension": "Products you can start online",
+      "today": "Personal, auto/RV, HELOC, mortgage, deposits",
+      "withRaven": "Add HELOC, auto, and commercial too"
+    },
+    {
+      "dimension": "Brand experience",
+      "today": "Hands off to third-party domains",
+      "withRaven": "First Reliance branding end to end"
+    },
+    {
+      "dimension": "Identity / income / property",
+      "today": "Collected manually after the fact",
+      "withRaven": "Verified automatically in ~90 seconds"
+    },
+    {
+      "dimension": "Rate visibility",
+      "today": "None until a lender follows up",
+      "withRaven": "Optional instant estimate from your rate card"
+    },
+    {
+      "dimension": "Into the core system",
+      "today": "Re-keyed by staff across portals",
+      "withRaven": "Synced to First Reliance's core automatically"
+    }
+  ],
+  "sources": "firstreliance.com (/, /personal/personal-borrowing, /personal/personal-borrowing/home-equity-line-of-credit-heloc, /mortgages, /login), apply.firstreliance.com and app.prod.digitallending.online application portals, First Reliance App on the Apple App Store, research.jackhenry.com Jack Henry Lending bank scorecard, FDIC BankFind cert #35214, First Reliance Bancshares Q1 2026 disclosures. Brand colors (#0e2a59 navy, #001a91 royal blue, #ffdd00 gold) extracted from the live homepage CSS; tagline 'There's More to Banking Than Money' from the site. Reviewed October 2026."
+}

@@ -1,0 +1,118 @@
+{
+  "slug": "southern-first-bank",
+  "bankName": "Southern First Bank",
+  "shortName": "Southern First",
+  "auditDate": "October 2026",
+  "demoSlug": "southern-first-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$4.9B"
+    },
+    {
+      "label": "Offices",
+      "value": "12 across SC, NC, GA"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 5"
+    },
+    {
+      "label": "2024 HMDA originations",
+      "value": "1,119"
+    }
+  ],
+  "summary": "Southern First is a $4.9B relationship-first bank (NASDAQ: SFST) built on a high-touch ClientFIRST model, with a deep mortgage book (1,119 HMDA originations in 2024) and heavy CRE/C&I lending. It is further along than most peers on one product: mortgages have a real online application that starts on southernfirst.com, complete with a pick-your-mortgage-executive step. But that is the only line a borrower can start online, no rates are published anywhere, and every other product (home equity, HELOC, personal loans, and all business/commercial lending) ends at 'contact your Southern First banker.' At this origination volume, the missing piece is a single branded, verify-as-you-go front door that captures and qualifies demand across the whole lineup, not just mortgage.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "'Apply Online' now starts on southernfirst.com with a choose-your-location step (/personal/mortgages/apply/choose-location); mortgageapp.southernfirst.com is labeled 'Mortgage Center Login.' The strongest digital path the bank has.",
+      "status": "weak"
+    },
+    {
+      "channel": "Mortgage rates",
+      "detail": "No rates published anywhere; site directs borrowers to call for pricing",
+      "status": "weak"
+    },
+    {
+      "channel": "Home equity / HELOC",
+      "detail": "Not surfaced as a self-serve product; equity lending is handled relationship-side",
+      "status": "missing"
+    },
+    {
+      "channel": "Personal loans",
+      "detail": "'Contact your Southern First banker or call customer support.' No application or form",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / Commercial",
+      "detail": "Expansion, CRE, equipment, and lines of credit all route to 'talk to a business banker.' No digital intake",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Relationship-led: name a banker or call; no streamlined online open surfaced",
+      "status": "missing"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Online/mobile banking at southernfirstpersonal.com, modern and capable",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Mortgage proves you can do digital intake, the rest of the lineup doesn't",
+      "severity": "gap",
+      "body": "Southern First already runs a branded online mortgage application, so the organizational will and the borrower appetite are both proven. Yet home equity, personal, and the entire commercial book have no apply button. Demand that lands on those pages at 9pm has nowhere to go but a 'call us' line, which is exactly where high-intent borrowers leak to a competitor."
+    },
+    {
+      "title": "No published rates means no top-of-funnel capture",
+      "severity": "friction",
+      "body": "Every lending page routes pricing questions to a phone number. A rate-curious borrower comparing options can't get even a ballpark estimate without a call, so the bank never learns who they are. An optional instant estimate off the bank's own rate card converts that anonymous traffic into a verified, contactable lead."
+    },
+    {
+      "title": "Relationship-first and self-serve aren't opposites",
+      "severity": "note",
+      "body": "The ClientFIRST model is the bank's franchise, and it doesn't have to be traded away. A white-label intake still hands every borrower to the right banker by name; it just does the identity, income, employment, and property verification up front so that first human conversation starts from a qualified, complete file instead of a blank one."
+    },
+    {
+      "title": "Commercial intake is fully manual at the bank's most complex tier",
+      "severity": "friction",
+      "body": "With a heavy CRE/C&I book, the slowest files to verify (beneficial ownership, guarantor identity, business financials) all begin as a phone call or email. That means document chase, VOE calls, and re-keying before anything reaches a credit decision. A verify-as-you-go front door collects business and owner data plus financial verification at the point of interest."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "Mortgage only (1 of 5)",
+      "withRaven": "Every product, one front door"
+    },
+    {
+      "dimension": "Rate visibility",
+      "today": "None; call for pricing",
+      "withRaven": "Optional instant estimate from your rate card"
+    },
+    {
+      "dimension": "Borrower effort",
+      "today": "Long forms or a phone call + document uploads",
+      "withRaven": "Name, email, and a secure connect"
+    },
+    {
+      "dimension": "Identity / income / property",
+      "today": "Collected manually after first contact",
+      "withRaven": "Verified automatically in ~90 seconds"
+    },
+    {
+      "dimension": "Commercial intake",
+      "today": "Phone/email, then manual document chase",
+      "withRaven": "Owner + business data and financials captured up front"
+    },
+    {
+      "dimension": "Relationship handoff",
+      "today": "Borrower picks a banker, file starts empty",
+      "withRaven": "Banker gets a verified, complete file by name"
+    }
+  ],
+  "sources": "southernfirst.com (/, /personal/mortgages, /personal/loans, /business/loans, /about), mortgageapp.southernfirst.com (online mortgage application), southernfirstpersonal.com (online banking), FDIC BankFind cert #35295, Southern First Bancshares (NASDAQ: SFST) filings. Brand colors approximated from the live site's navy/accent-blue palette. Core system not publicly disclosed; Fiserv inferred at low confidence. Reviewed October 2026."
+}

@@ -43,8 +43,9 @@ export interface AuditContent {
 }
 
 // The remaining banks' audits are research-grounded and authored as data; they
-// live in bank-audits.json (one record per bank) and are appended below.
-import bankAudits from './bank-audits.json';
+// live in src/content/audits/<slug>.json (one file per bank, collected by
+// scripts/gen-content.mjs) and are appended below.
+import { AUDIT_ENTRIES } from '../../../content/generated/audits';
 
 export const AUDITS: AuditContent[] = [
   {
@@ -104,7 +105,7 @@ export const AUDITS: AuditContent[] = [
     sources:
       'arthurstatebank.com (/loans, /mortgage, /faq), my.arthurstatebank.com (Banno), FDIC BankFind cert #15085. Brand color #006242 and tagline extracted from the bank’s site. Reviewed June 2026.',
   },
-  ...(bankAudits as AuditContent[]),
+  ...AUDIT_ENTRIES,
 ];
 
 // Audits not yet ready to surface in search or to link from other pages.

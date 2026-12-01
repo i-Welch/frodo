@@ -1,0 +1,113 @@
+{
+  "slug": "rev-federal-credit-union",
+  "bankName": "REV Federal Credit Union",
+  "shortName": "REV",
+  "auditDate": "October 2026",
+  "demoSlug": "rev-federal-credit-union",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "$1.2B (member-owned, not stock-issued)"
+    },
+    {
+      "label": "Members",
+      "value": "67,000+"
+    },
+    {
+      "label": "Branches",
+      "value": "14 (10 SC, 4 NC) plus 3 WV offices converting"
+    },
+    {
+      "label": "Lending portals in use",
+      "value": "3 separate systems"
+    }
+  ],
+  "summary": "REV Federal Credit Union bought a bank 520 miles from its own field of membership, the first-ever credit union purchase of a bank in West Virginia, closing July 1, 2026. Its digital lending experience at home isn't ready for the member base it just inherited. Auto, personal, and REVline loans apply directly through REV's own domain, a genuinely good first-party experience. Mortgage hands off to a third-party ICE Encompass portal on a different domain. Commercial term loans route through a third, separate portal. Commercial real estate ends at an email address, and the business credit card points applicants to a branch or a separate commercial portal. REV already knows this: it relaunched its digital banking platform and has an in-house loan origination system targeted for a 2026 launch. That build just got a harder job, verifying members in a rural West Virginia county with no nearby REV branch as easily as it verifies members in Summerville.",
+  "currentJourney": [
+    {
+      "channel": "Auto / RV / watercraft loans",
+      "detail": "Direct \"Apply Now\" to join.revfcu.com/loans/apply/vehicle, first-party domain, no third-party handoff",
+      "status": "ok"
+    },
+    {
+      "channel": "Personal loans / REVline",
+      "detail": "Same first-party join.revfcu.com application experience as auto lending",
+      "status": "ok"
+    },
+    {
+      "channel": "Mortgage / HELOC / land loans",
+      "detail": "Apply Now hands off to revfcu3333.mymortgage-online.com, a separate domain with a different look and workflow ID per product",
+      "status": "weak"
+    },
+    {
+      "channel": "Commercial term loans",
+      "detail": "Apply Now routes to revfcu.onlineportalnow.com, a third portal distinct from both the consumer-loan and mortgage systems",
+      "status": "weak"
+    },
+    {
+      "channel": "Commercial real estate",
+      "detail": "No online application. Page directs applicants to email businesssolutions@revfcu.com",
+      "status": "missing"
+    },
+    {
+      "channel": "Business credit card",
+      "detail": "Page says \"Please visit your nearest branch to apply\" but also carries an \"Apply Now\" link to revfcu.onlineportalnow.com, the same separate commercial portal",
+      "status": "weak"
+    },
+    {
+      "channel": "New membership / share draft account",
+      "detail": "Opens digitally through join.revfcu.com with eligibility screening built into the flow",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Three lending portals, three different experiences",
+      "severity": "gap",
+      "body": "A member financing a car and a member applying for a mortgage get two completely different digital experiences from the same credit union, on two different domains, and the mortgage one isn't even revfcu.com. A third domain handles commercial term loans. There is no single, branded front door for lending at REV today."
+    },
+    {
+      "title": "Commercial lending is the least digital, right as it becomes the priority",
+      "severity": "gap",
+      "body": "REV just promoted its business-solutions director to Vice President of Commercial Banking, signaling a real strategic push into commercial lending. But commercial real estate has no online application at all, and the business credit card sends applicants to a branch or the separate commercial portal. REV has absorbed First Neighborhood Bank's commercial customers in Roane County, West Virginia, a rural, commercial-dependent market 520 miles from the nearest REV branch. Email and branch visits do not scale across that distance."
+    },
+    {
+      "title": "REV already knows this needs fixing",
+      "severity": "note",
+      "body": "REV relaunched its digital banking platform in the past year and has a new, in-house loan origination and application system targeted for a 2026 launch. That is the right instinct. A verification layer that works identically across every product and every domain, rather than three separate ones, is the fastest way to make that build pay off without another year of stitching portals together."
+    },
+    {
+      "title": "Mortgage breaks brand at the exact moment it matters most",
+      "severity": "friction",
+      "body": "The mortgage \"Apply Now\" button hands the borrower to revfcu3333.mymortgage-online.com, an ICE Encompass Consumer Connect portal with its own look and a workflow ID in the URL. At the single highest-value conversion moment in consumer lending, the member leaves REV's brand entirely."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Lending systems a member encounters",
+      "today": "Three separate portals depending on product",
+      "withRaven": "One branded flow for every product"
+    },
+    {
+      "dimension": "Mortgage brand experience",
+      "today": "Hands off to mymortgage-online.com",
+      "withRaven": "REV branding end to end"
+    },
+    {
+      "dimension": "Commercial real estate applicants",
+      "today": "Email businesssolutions@revfcu.com and wait",
+      "withRaven": "Verified intake, same day"
+    },
+    {
+      "dimension": "Verifying an out-of-state member (West Virginia)",
+      "today": "Manual document chase across time zones and no local branch",
+      "withRaven": "Automated income, identity, and employment verification regardless of geography"
+    },
+    {
+      "dimension": "Business credit card",
+      "today": "Branch visit or the separate commercial portal",
+      "withRaven": "Applied for online alongside every other product"
+    }
+  ],
+  "sources": "revfcu.com (auto-loans, business-lending, mortgage-rates, digital-banking, open-membership pages, reviewed August 2026, rechecked October 2026); join.revfcu.com application domain; revfcu3333.mymortgage-online.com and revfcu.onlineportalnow.com (third-party lending portals); revfcu.com press release \"South Carolina CU Expands With Planned Bank Acquisition in West Virginia\"; revfcu.com \"REV Announces Organizational and Leadership Changes as Next Phase of its Mission: Growth with Purpose VISION2030\"; NCUA charter #9986 (bestcashcow.com, ncuso.org call report aggregation); S&P Global Market Intelligence and CUToday.info coverage of the First Neighborhood Bank acquisition."
+}

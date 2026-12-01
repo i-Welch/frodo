@@ -1,3 +1,5 @@
+import { POSTS } from '../../../content/generated/blog-meta';
+
 export interface GlossarySection {
   heading: string;
   paragraphs: string[];
@@ -20,11 +22,12 @@ export interface GlossaryTerm {
   sections: GlossarySection[];
   faqs: { q: string; a: string }[];
   relatedTerms: string[];
+  /** Articles whose front matter lists this term under `glossary` (derived). */
   relatedArticles: { slug: string; title: string }[];
   relatedSolution?: { slug: string; label: string };
 }
 
-export const GLOSSARY_TERMS: GlossaryTerm[] = [
+const TERMS: Omit<GlossaryTerm, 'relatedArticles'>[] = [
   {
     slug: 'verification-of-deposit',
     term: 'Verification of Deposit',
@@ -77,10 +80,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['asset-verification', 'bank-account-verification', 'verification-of-income-and-assets'],
-    relatedArticles: [
-      { slug: 'why-it-takes-42-days-to-close-a-mortgage', title: 'Why It Takes 42 Days to Close a Mortgage' },
-      { slug: 'one-link-complete-verification', title: 'One Link, Complete Verification: How RAVEN Works' },
-    ],
     relatedSolution: { slug: 'bank-verification-software', label: 'Bank verification software' },
   },
   {
@@ -190,11 +189,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['income-verification', 'verification-of-income-and-assets', 'first-party-fraud', 'synthetic-identity-fraud'],
-    relatedArticles: [
-      { slug: 'one-in-116-mortgage-fraud', title: 'One in 116 Mortgage Applications Is Lying to You' },
-      { slug: 'income-verification-fintech-vs-bank', title: 'The $70 Phone Call: How Fintechs Are Killing the Income Verification Tax' },
-      { slug: 'the-work-number-alternatives-community-banks', title: 'The Work Number Alternatives for Community Banks (2026)' },
-    ],
     relatedSolution: { slug: 'instant-employment-verification', label: 'Instant employment verification' },
   },
   {
@@ -232,9 +226,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['verification-of-deposit', 'income-verification', 'asset-verification'],
-    relatedArticles: [
-      { slug: 'one-in-116-mortgage-fraud', title: 'One in 116 Mortgage Applications Is Lying to You' },
-    ],
     relatedSolution: { slug: 'bank-verification-software', label: 'Bank verification software' },
   },
   {
@@ -281,10 +272,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['verification-of-deposit', 'verification-of-income-and-assets', 'bank-account-verification'],
-    relatedArticles: [
-      { slug: 'how-figure-closes-heloc-in-5-days', title: 'How Figure Closes a HELOC in 5 Days' },
-      { slug: 'rocket-mortgage-22-days-how', title: 'How Rocket Mortgage Closes in 22 Days' },
-    ],
     relatedSolution: { slug: 'bank-verification-software', label: 'Bank verification software' },
   },
   {
@@ -326,10 +313,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['income-verification', 'asset-verification', 'verification-of-employment'],
-    relatedArticles: [
-      { slug: 'one-link-complete-verification', title: 'One Link, Complete Verification: How RAVEN Works' },
-      { slug: 'why-it-takes-42-days-to-close-a-mortgage', title: 'Why It Takes 42 Days to Close a Mortgage' },
-    ],
     relatedSolution: { slug: 'automated-income-verification', label: 'Automated income verification' },
   },
   {
@@ -377,10 +360,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['verification-of-employment', 'verification-of-income-and-assets', 'synthetic-identity-fraud'],
-    relatedArticles: [
-      { slug: 'income-verification-fintech-vs-bank', title: 'The $70 Phone Call: How Fintechs Are Killing the Income Verification Tax' },
-      { slug: 'one-in-116-mortgage-fraud', title: 'One in 116 Mortgage Applications Is Lying to You' },
-    ],
     relatedSolution: { slug: 'automated-income-verification', label: 'Automated income verification' },
   },
   {
@@ -417,11 +396,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['verification-of-deposit', 'asset-verification', 'synthetic-identity-fraud'],
-    relatedArticles: [
-      { slug: 'chime-account-opening-deposit-war', title: 'Chime Opens Accounts in Two Minutes. What Community Banks Can Actually Copy' },
-      { slug: 'best-digital-account-opening-software-community-banks', title: 'Best Digital Account Opening Software for Community Banks (2026)' },
-      { slug: 'open-banking-community-bank-guide', title: 'Open Banking for Community Banks: What Plaid, Fiserv, and Jack Henry Actually Support' },
-    ],
     relatedSolution: { slug: 'digital-account-opening', label: 'Digital account opening' },
   },
   {
@@ -481,11 +455,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['de-novo-bank', 'customer-identification-program', 'new-account-fraud'],
-    relatedArticles: [
-      { slug: 'how-to-start-a-bank', title: 'How to Start a Bank: The De Novo Playbook' },
-      { slug: 'glades-bank-broward-de-novo', title: 'Glades Bank and Trust: A $45M Filing for the County the Banks Left Behind' },
-      { slug: 'de-novo-bank-day-one-fraud-program', title: 'The De Novo Bank’s Day-One Fraud Program' },
-    ],
     relatedSolution: { slug: 'de-novo-bank-technology', label: 'De Novo Bank Technology' },
   },
   {
@@ -536,17 +505,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['fdic-deposit-insurance-application', 'industrial-loan-company', 'banking-as-a-service', 'synthetic-identity-fraud'],
-    relatedArticles: [
-      { slug: 'how-many-new-banks-opened-2026', title: 'How Many New Banks Opened in 2026? FDIC Records Say Nine' },
-      { slug: 'de-novo-bank-day-one-fraud-program', title: 'The De Novo Bank’s Day-One Fraud Program' },
-      { slug: 'how-to-start-a-bank', title: 'How to Start a Bank: The De Novo Playbook' },
-      { slug: 'glades-bank-broward-de-novo', title: 'Glades Bank and Trust: A $45M Filing for the County the Banks Left Behind' },
-      { slug: 'portrait-bank-winter-park-de-novo', title: 'Portrait Bank: The $43M Bet That Orlando Wants Its Hometown Bank Back' },
-      { slug: 'south-carolina-de-novo-drought', title: 'No One Starts Banks in South Carolina Anymore' },
-      { slug: 'florida-new-bank-charters-2026', title: "Florida's 2026 De Novo Comeback Has an $8.4 Billion Hole" },
-      { slug: 'new-south-bank-tampa-de-novo', title: 'New South Bank: A $25M Bet on a County Down to Five Banks' },
-      { slug: 'private-bank-trust-gainesville-de-novo', title: 'Private Bank & Trust: The 58 Days Gainesville Had No Hometown Bank' },
-    ],
     relatedSolution: { slug: 'de-novo-bank-technology', label: 'De novo bank technology stack' },
   },
   {
@@ -610,10 +568,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['de-novo-bank', 'banking-as-a-service', 'bank-account-verification'],
-    relatedArticles: [
-      { slug: 'fintech-bank-charter-rush-2026', title: 'PayPal, Klarna and Revolut Want Bank Charters. Here’s the Full List' },
-      { slug: 'how-to-start-a-bank', title: 'How to Start a Bank: The De Novo Playbook' },
-    ],
     relatedSolution: { slug: 'de-novo-bank-technology', label: 'De novo bank technology stack' },
   },
   {
@@ -663,10 +617,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['industrial-loan-company', 'de-novo-bank', 'new-account-fraud'],
-    relatedArticles: [
-      { slug: 'fintech-bank-charter-rush-2026', title: 'PayPal, Klarna and Revolut Want Bank Charters. Here’s the Full List' },
-      { slug: 'community-banks-lose-loans-fintechs', title: 'Why Community Banks Lose Loans to Fintechs (and How to Win Them Back)' },
-    ],
   },
   {
     slug: 'loan-origination-system',
@@ -723,11 +673,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['income-verification', 'verification-of-employment', 'asset-verification'],
-    relatedArticles: [
-      { slug: 'why-it-takes-42-days-to-close-a-mortgage', title: 'Why It Takes 42 Days to Close a Mortgage (And What That’s Costing Your Bank)' },
-      { slug: 'income-verification-fintech-vs-bank', title: 'The $70 Phone Call: How Fintechs Are Killing the Income Verification Tax' },
-      { slug: 'digital-lending-audit-banks-credit-unions', title: 'Digital Lending Audit: None of 27 Banks Takes Business Loans Online' },
-    ],
     relatedSolution: { slug: 'automated-income-verification', label: 'Automated income verification' },
   },
   {
@@ -782,10 +727,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['loan-origination-system', 'bank-account-verification', 'customer-identification-program'],
-    relatedArticles: [
-      { slug: 'best-digital-account-opening-software-community-banks', title: 'Best Digital Account Opening Software for Community Banks (2026)' },
-      { slug: 'chime-account-opening-deposit-war', title: 'Chime Opens Accounts in Two Minutes. What Community Banks Can Actually Copy' },
-    ],
     relatedSolution: { slug: 'digital-account-opening', label: 'Digital account opening' },
   },
   {
@@ -840,10 +781,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['customer-identification-program', 'ecbsv', 'synthetic-identity-fraud'],
-    relatedArticles: [
-      { slug: 'account-opening-fraud-prevention', title: 'Preventing Fraud at Account Opening Without Killing the Channel' },
-      { slug: '59-billion-compliance-burden', title: 'The $59 Billion Compliance Burden' },
-    ],
     relatedSolution: { slug: 'kyc-software', label: 'KYC software' },
   },
   {
@@ -892,12 +829,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['net-interest-margin', 'efficiency-ratio', 'loan-to-deposit-ratio'],
-    relatedArticles: [
-      { slug: 'south-carolina-most-profitable-banks-q3-2026', title: "Q3 2026: What South Carolina's Most Profitable Banks Do Differently" },
-      { slug: 'georgia-most-profitable-banks-q2-2026', title: "Q2 2026: What Georgia's Most Profitable Banks Do Differently" },
-      { slug: 'first-community-bank-sc-cre-merger-growth', title: 'First Community Bank SC: A $2.4B Bank, a Georgia Deal and a New CEO' },
-      { slug: 'southern-first-bank-upstate-sc-bet', title: 'The Bank That Bet on Upstate South Carolina (And Won)' },
-    ],
   },
   {
     slug: 'net-interest-margin',
@@ -945,15 +876,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['return-on-assets', 'efficiency-ratio', 'loan-to-deposit-ratio'],
-    relatedArticles: [
-      { slug: 'united-fidelity-bank-failure', title: "United Fidelity's $2.1 Billion of Bad Loans Were Current" },
-      { slug: 'south-carolina-most-profitable-banks-q3-2026', title: "Q3 2026: What South Carolina's Most Profitable Banks Do Differently" },
-      { slug: 'georgia-most-efficient-banks-q2-2026', title: "Q2 2026: What Georgia's Most Efficient Banks Do Differently" },
-      { slug: 'chime-account-opening-deposit-war', title: 'Chime Opens Accounts in Two Minutes. What Community Banks Can Actually Copy' },
-      { slug: 'southern-first-bank-upstate-sc-bet', title: 'The Bank That Bet on Upstate South Carolina (And Won)' },
-      { slug: 'fed-rate-hike-community-bank-deposits', title: "The Fed Turned Around. Deposit Rates Didn't." },
-      { slug: 'vallant-bank-95-million-deposits', title: 'Vallant Earned 1.73%. Its Free Deposits Fell $95 Million.' },
-    ],
     relatedSolution: { slug: 'deposit-account-opening-software', label: 'Deposit account opening software' },
   },
   {
@@ -1000,15 +922,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['return-on-assets', 'net-interest-margin', 'loan-origination-system'],
-    relatedArticles: [
-      { slug: 'south-carolina-most-profitable-banks-q3-2026', title: "Q3 2026: What South Carolina's Most Profitable Banks Do Differently" },
-      { slug: 'georgia-most-profitable-banks-q2-2026', title: "Q2 2026: What Georgia's Most Profitable Banks Do Differently" },
-      { slug: 'georgia-most-efficient-banks-q2-2026', title: "Q2 2026: What Georgia's Most Efficient Banks Do Differently" },
-      { slug: 'south-carolina-most-efficient-banks-q2-2026', title: "Q2 2026: What South Carolina's Most Efficient Banks Do Differently" },
-      { slug: 'community-first-51-million-georgia-bank', title: "Community First's $51 Million Georgia Bank Was Mostly Florida" },
-      { slug: '59-billion-compliance-burden', title: 'The $59 Billion Compliance Burden' },
-      { slug: 'why-it-takes-42-days-to-close-a-mortgage', title: 'Why It Takes 42 Days to Close a Mortgage (And What That’s Costing Your Bank)' },
-    ],
     relatedSolution: { slug: 'automated-income-verification', label: 'Automated income verification' },
   },
   {
@@ -1052,12 +965,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['net-interest-margin', 'return-on-assets', 'digital-banking-platform'],
-    relatedArticles: [
-      { slug: 'first-community-bank-sc-cre-merger-growth', title: 'First Community Bank SC: A $2.4B Bank, a Georgia Deal and a New CEO' },
-      { slug: 'chime-account-opening-deposit-war', title: 'Chime Opens Accounts in Two Minutes. What Community Banks Can Actually Copy' },
-      { slug: 'new-south-bank-tampa-de-novo', title: 'New South Bank: A $25M Bet on a County Down to Five Banks' },
-      { slug: 'addition-financial-shrinking-loan-book', title: 'Addition Financial Got Bigger. Its Loan Book Got Smaller.' },
-    ],
     relatedSolution: { slug: 'deposit-account-opening-software', label: 'Deposit account opening software' },
   },
   {
@@ -1109,11 +1016,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['call-report', 'return-on-assets', 'loan-to-deposit-ratio'],
-    relatedArticles: [
-      { slug: 'united-fidelity-bank-failure', title: "United Fidelity's $2.1 Billion of Bad Loans Were Current" },
-      { slug: 'optimumbank-98-percent-cre-growth', title: 'The 98.7% Bank' },
-      { slug: 'first-community-bank-sc-cre-merger-growth', title: 'First Community Bank SC: A $2.4B Bank, a Georgia Deal and a New CEO' },
-    ],
   },
   {
     slug: 'call-report',
@@ -1160,10 +1062,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['return-on-assets', 'net-interest-margin', 'hmda'],
-    relatedArticles: [
-      { slug: 'optimumbank-98-percent-cre-growth', title: 'The 98.7% Bank' },
-      { slug: 'southern-first-bank-upstate-sc-bet', title: 'The Bank That Bet on Upstate South Carolina (And Won)' },
-    ],
   },
   {
     slug: 'hmda',
@@ -1211,11 +1109,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['call-report', 'income-verification', 'loan-origination-system'],
-    relatedArticles: [
-      { slug: 'why-it-takes-42-days-to-close-a-mortgage', title: 'Why It Takes 42 Days to Close a Mortgage (And What That’s Costing Your Bank)' },
-      { slug: 'southern-first-bank-upstate-sc-bet', title: 'The Bank That Bet on Upstate South Carolina (And Won)' },
-      { slug: 'addition-financial-shrinking-loan-book', title: 'Addition Financial Got Bigger. Its Loan Book Got Smaller.' },
-    ],
   },
   {
     slug: 'synthetic-identity-fraud',
@@ -1256,10 +1149,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['first-party-fraud', 'bust-out-fraud', 'ecbsv', 'new-account-fraud'],
-    relatedArticles: [
-      { slug: 'huawei-cloud-scraper-bank-security', title: '15,266 Requests From Huawei Cloud. Three in Four Posed as People.' },
-      { slug: 'one-in-116-mortgage-fraud', title: 'One in 116 Mortgage Applications Is Lying to You' },
-    ],
     relatedSolution: { slug: 'kyc-software', label: 'KYC software' },
   },
   {
@@ -1379,11 +1268,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['bust-out-fraud', 'synthetic-identity-fraud', 'verification-of-employment', 'income-verification'],
-    relatedArticles: [
-      { slug: 'first-party-fraud-community-banks', title: 'First-Party Fraud: The Applicant Is Real. The Application Isn’t.' },
-      { slug: 'one-in-116-mortgage-fraud', title: 'One in 116 Mortgage Applications Is Lying to You' },
-      { slug: 'the-work-number-alternatives-community-banks', title: 'The Work Number Alternatives for Community Banks (2026)' },
-    ],
     relatedSolution: { slug: 'bank-verification-software', label: 'Bank verification software' },
   },
   {
@@ -1427,9 +1311,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['synthetic-identity-fraud', 'first-party-fraud', 'new-account-fraud'],
-    relatedArticles: [
-      { slug: 'first-party-fraud-community-banks', title: 'First-Party Fraud: The Applicant Is Real. The Application Isn’t.' },
-    ],
     relatedSolution: { slug: 'kyc-software', label: 'KYC software' },
   },
   {
@@ -1475,12 +1356,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['synthetic-identity-fraud', 'ecbsv', 'bank-account-verification', 'first-party-fraud'],
-    relatedArticles: [
-      { slug: 'huawei-cloud-scraper-bank-security', title: '15,266 Requests From Huawei Cloud. Three in Four Posed as People.' },
-      { slug: 'account-opening-fraud-prevention', title: 'Preventing Fraud at Account Opening Without Killing the Channel' },
-      { slug: 'chime-account-opening-deposit-war', title: 'Chime Opens Accounts in Two Minutes. What Community Banks Can Actually Copy' },
-      { slug: 'best-digital-account-opening-software-community-banks', title: 'Best Digital Account Opening Software for Community Banks (2026)' },
-    ],
     relatedSolution: { slug: 'digital-account-opening', label: 'Digital account opening' },
   },
   {
@@ -1521,9 +1396,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['synthetic-identity-fraud', 'customer-identification-program', 'new-account-fraud'],
-    relatedArticles: [
-      { slug: 'account-opening-fraud-prevention', title: 'Preventing Fraud at Account Opening Without Killing the Channel' },
-    ],
     relatedSolution: { slug: 'kyc-software', label: 'KYC software' },
   },
   {
@@ -1571,13 +1443,19 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
       },
     ],
     relatedTerms: ['ecbsv', 'synthetic-identity-fraud', 'know-your-customer'],
-    relatedArticles: [
-      { slug: 'account-opening-fraud-prevention', title: 'Preventing Fraud at Account Opening Without Killing the Channel' },
-      { slug: '59-billion-compliance-burden', title: 'The $59 Billion Compliance Burden' },
-    ],
     relatedSolution: { slug: 'kyc-software', label: 'KYC software' },
   },
 ];
+
+// Related articles come from each article's own `glossary` front matter
+// (src/content/blog/<slug>.md), so linking a term never edits this file.
+export const GLOSSARY_TERMS: GlossaryTerm[] = TERMS.map((t) => ({
+  ...t,
+  relatedArticles: POSTS.filter((p) => p.status !== 'draft' && p.glossary.includes(t.slug)).map((p) => ({
+    slug: p.slug,
+    title: p.title,
+  })),
+}));
 
 export function getGlossaryTerm(slug: string): GlossaryTerm | undefined {
   return GLOSSARY_TERMS.find((t) => t.slug === slug);

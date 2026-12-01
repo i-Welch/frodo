@@ -1,0 +1,108 @@
+{
+  "slug": "first-capital-bank-charleston",
+  "bankName": "First Capital Bank",
+  "shortName": "First Capital",
+  "auditDate": "October 2026",
+  "demoSlug": "first-capital-bank-charleston",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$1.32B"
+    },
+    {
+      "label": "Branches",
+      "value": "4 (3 Charleston area, 1 Pinehurst NC)"
+    },
+    {
+      "label": "Online loan products",
+      "value": "0 of 7"
+    },
+    {
+      "label": "OTC ticker",
+      "value": "FCPB (est. 1997)"
+    }
+  ],
+  "summary": "First Capital Bank is a $1.32B Charleston-based community bank (Q2 2026 call report) with four branches: downtown Charleston, Mount Pleasant, Summerville, and Pinehurst, NC. Its lending lineup covers every major category: vehicle, boat, RV, construction, HELOC, residential mortgage, and a full commercial suite. Not one of those products has a digital apply button. Every consumer and commercial loan page ends at the same two CTAs: email ConsumerLending@bankwithfirstcapital.com or call (843) 990-7770. The Fiserv digital banking stack (secureinternetbank.com) is already in place for existing customers, and the FCB Carolinas Smart Branch mobile app is well-reviewed; what is missing is a single branded, verify-as-you-go intake that converts high-intent borrowers before they call a competitor.",
+  "currentJourney": [
+    {
+      "channel": "Consumer loans (vehicle, boat, RV, construction, HELOC)",
+      "detail": "No apply button on any product. Every page ends with 'email ConsumerLending@bankwithfirstcapital.com or call (843) 990-7770.' Zero after-hours capture across the bank's highest-volume consumer lines.",
+      "status": "missing"
+    },
+    {
+      "channel": "Residential mortgage",
+      "detail": "Mortgage products are listed but no online application exists. Prospects are told to contact a Mortgage Lender by email or phone. No rates published, no rate calculator.",
+      "status": "missing"
+    },
+    {
+      "channel": "Commercial loans (CRE, construction, line of credit, equipment, ag)",
+      "detail": "All six commercial products route to CommercialLending@bankwithfirstcapital.com or (843) 990-7770. Local decision-making is marketed as a differentiator, but the intake is entirely relationship-driven with no digital front door.",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Checking and savings products are marketed online. New-customer enrollment routes to a Fiserv portal (web13.secureinternetbank.com), which breaks brand continuity before the first field is filled.",
+      "status": "weak"
+    },
+    {
+      "channel": "Existing-customer digital banking",
+      "detail": "Fiserv online banking (secureinternetbank.com), FCB Carolinas Smart Branch mobile app for iOS and Android, Zelle, mobile deposit, and bill pay. Modern feature set for existing customers.",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Zero digital intake across every lending product",
+      "severity": "gap",
+      "body": "First Capital is one of the rare community banks where not a single loan product, consumer or commercial, has an online apply button. Every borrower who lands on the site after hours or on a weekend hits the same wall: an email address and a phone number. At 300+ mortgage originations and 729 commercial loans per year, even a modest after-hours capture rate represents a material volume the current setup cannot touch."
+    },
+    {
+      "title": "Fiserv is already in the building",
+      "severity": "note",
+      "body": "First Capital runs Fiserv for online banking (web13.secureinternetbank.com is a Fiserv-hosted platform used by ~1,700 community banks). A RAVEN white-label intake that verifies the borrower and syncs the file straight into the Fiserv core is an incremental addition to a stack the bank already operates, not a rip-and-replace. The gap is a branded, digital front door for lending, not infrastructure."
+    },
+    {
+      "title": "Email-as-CTA is a silent lead killer",
+      "severity": "friction",
+      "body": "Directing high-intent borrowers to ConsumerLending@ or CommercialLending@ email addresses is not a digital channel. It puts the borrower in charge of following up, generates no structured data, and produces no pipeline visibility for the lending team. A borrower who emails at 8pm on a Friday and gets a Monday response has almost certainly already submitted an application somewhere else."
+    },
+    {
+      "title": "The Lowcountry growth market needs a digital front door",
+      "severity": "gap",
+      "body": "Charleston and the surrounding Lowcountry are among the fastest-growing metros in the Southeast. First Capital added a Nexton (Summerville) mortgage office by appointment and hired a Lowcountry Market President in early 2025, signaling intent to grow in the market. New residents and relocating professionals are digital-first borrowers who expect to start an application on a phone at midnight, not email a lender and wait."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "0 of 7 (call or email only)",
+      "withRaven": "Every product, one branded front door"
+    },
+    {
+      "dimension": "After-hours demand",
+      "today": "Email address, no capture, no pipeline entry",
+      "withRaven": "Captured, verified, and queued for the morning"
+    },
+    {
+      "dimension": "Brand experience at intake",
+      "today": "Fiserv enrollment domain breaks continuity",
+      "withRaven": "First Capital branding from first click to verified file"
+    },
+    {
+      "dimension": "Income and identity verification",
+      "today": "Manual document collection after first contact",
+      "withRaven": "Identity, income, and employment verified in ~90 seconds"
+    },
+    {
+      "dimension": "Commercial intake",
+      "today": "Relationship manager call, then document chase",
+      "withRaven": "Owner and business data captured and verified up front"
+    },
+    {
+      "dimension": "Into the core system",
+      "today": "Re-keyed by staff from email and phone notes",
+      "withRaven": "Synced to Fiserv automatically"
+    }
+  ],
+  "sources": "bankwithfirstcapital.com (/, /loans/, /business-loans/, /online-banking/, /location-hours/, /about-us/, /investor-relations/, /commercial-banking-services/); web13.secureinternetbank.com Fiserv online banking platform; FCB Carolinas Smart Branch on Google Play and Apple App Store; First Capital Bancshares investor relations (FCPB, OTC); FDIC cert #34966. Fiserv inferred from secureinternetbank.com hosting pattern (high confidence per Krebs on Security and Fiserv public documentation). Brand colors inferred from financial-institution blue/white palette; no CSS hex values were publicly accessible. Reviewed June 2026."
+}

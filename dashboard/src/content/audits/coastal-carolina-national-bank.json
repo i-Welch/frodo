@@ -1,0 +1,113 @@
+{
+  "slug": "coastal-carolina-national-bank",
+  "bankName": "Coastal Carolina National Bank",
+  "shortName": "CCNB",
+  "auditDate": "October 2026",
+  "demoSlug": "coastal-carolina-national-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$2.3B combined ($1.36B CCNB, Q3 2026)"
+    },
+    {
+      "label": "Branches",
+      "value": "16 + 1 LPO after the Oct 2026 Beacon merger"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 6"
+    },
+    {
+      "label": "Founded",
+      "value": "2009"
+    }
+  ],
+  "summary": "Coastal Carolina National Bank ran a $1.36B balance sheet (September 30, 2026) across 10 branches from Columbia and the Upstate to Myrtle Beach and Ocean Isle Beach, NC, before its merger with Beacon added six Charleston-area branches, anchored by a wide mortgage lineup (conventional, jumbo, condotel, construction, portfolio, and bridge loans). Only mortgages can be started online, and that application routes borrowers off-brand to a third-party portal on myccnb.mymortgage-online.com. Personal loans (HELOC, auto, boat, personal, overdraft) and all commercial lending have no digital intake whatsoever: the site directs prospects to call (866) 418-9219 or walk into a branch. CCNB closed its merger of equals with Beacon Holding Company on October 1, 2026 (about $2.3B in assets, 16 branches); core systems convert in early 2027 and the bank rebrands as Beacon Bank, N.A. in mid-March 2027 -- a timeline that makes a unified, verified-intake front door both urgent and feasible before the conversion window closes.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "Online application via myccnb.mymortgage-online.com, a third-party vendor portal on a separate domain. Covers conventional, jumbo, FHA/VA/USDA, condotel, portfolio, construction, bridge, and lot loans, but the brand hands off to a generic vendor screen at the highest-stakes conversion step",
+      "status": "weak"
+    },
+    {
+      "channel": "HELOC / Home equity",
+      "detail": "Product page exists with a HELOC promotion (up to $750 closing cost credit), but the only CTA is 'Contact a CCNB representative.' No apply button, no form, no after-hours capture",
+      "status": "missing"
+    },
+    {
+      "channel": "Auto / Boat / Personal loans",
+      "detail": "Five personal loan products listed (auto, boat, personal, overdraft, CD-secured) with no online application for any of them. Prospects must call (866) 418-9219 or visit a branch",
+      "status": "missing"
+    },
+    {
+      "channel": "Commercial / Business lending",
+      "detail": "Directed to 'Contact your nearest lender directly, or call our main branch at (843) 839-BANK.' No digital intake, no pre-qualification form, relationship-manager-only process",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Online personal and business account opening is available at myccnb.com/start-opening-account-online/ and /new-account-startup-business/, ahead of many peers at this asset size",
+      "status": "ok"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "FIS-hosted online banking at secure.myccnb.com/myccnbonline/ with mobile app (iOS and Android), Zelle, mobile deposit, bill pay, and Apple/Google Pay integration",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "A merger and a core conversion make this the right window to fix intake",
+      "severity": "gap",
+      "body": "CCNB closed its merger with Beacon Holding Company on October 1, 2026; core systems convert in early 2027 and the bank rebrands as Beacon Bank, N.A. in mid-March 2027. A bank about to convert its core and rebrand across 16 branches is exactly the right moment to stand up a unified, branded, verify-as-you-go intake layer: it ships before the conversion, survives it (intake is above-core), and gives the new entity a modern front door from day one rather than inheriting two legacy loan-capture workflows. The alternative is managing two disconnected intake experiences through a conversion and a merger simultaneously."
+    },
+    {
+      "title": "Five personal loan products, zero online applications",
+      "severity": "gap",
+      "body": "Auto, boat, personal, overdraft, and CD-secured loans are CCNB's highest-volume consumer products by origination count. None of them have a digital apply path. A borrower who arrives at 9pm on a Friday looking to finance a used boat in the Grand Strand sees a phone number and a branch address. That demand does not wait until Monday -- it goes to a credit union or a dealer-arranged lender that has an online form. With approximately 490 consumer loans originated per year, even a 20% after-hours capture rate is roughly 100 additional funded loans."
+    },
+    {
+      "title": "The mortgage application leaves the brand at the worst moment",
+      "severity": "friction",
+      "body": "Mortgage is the one product where CCNB has built genuine digital inventory -- conventional, jumbo, condotel, portfolio, construction, and bridge loans are all marketable online. But the 'Apply Today' button routes borrowers to myccnb.mymortgage-online.com, a third-party portal with a different visual identity. At the single highest-stakes conversion step (committing to a mortgage application), the CCNB brand disappears for a vendor screen. For a bank that markets a 'We Can Do That' local-banker relationship, handing that moment to a generic portal undercuts the brand promise exactly where it matters most."
+    },
+    {
+      "title": "Commercial intake is entirely relationship-gated, with no digital pre-qualification",
+      "severity": "friction",
+      "body": "The commercial lending page directs businesses to call or contact a lender directly. There is no online form, no pre-qualification, and no after-hours capture for working capital, equipment, or commercial real estate requests. For a bank active in Myrtle Beach tourism-related commercial lending (hotels, restaurants, seasonal businesses), that means high-intent borrowers planning a project at 10pm have nowhere to go. A verify-as-you-go commercial intake captures owner identity, business financials, and purpose at the point of interest, and hands the relationship manager a qualified, complete file rather than a phone lead."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "Mortgage only (1 of 6), on a vendor domain",
+      "withRaven": "Every product, one CCNB-branded front door"
+    },
+    {
+      "dimension": "Personal loan intake (auto, boat, personal)",
+      "today": "Call (866) 418-9219 or visit a branch",
+      "withRaven": "Captured, verified, and queued 24/7"
+    },
+    {
+      "dimension": "Brand experience",
+      "today": "Mortgage hands off to mymortgage-online.com",
+      "withRaven": "CCNB branding from first click to verified file"
+    },
+    {
+      "dimension": "Identity / income / property",
+      "today": "Collected manually after first contact",
+      "withRaven": "Verified automatically in ~90 seconds"
+    },
+    {
+      "dimension": "Commercial intake",
+      "today": "Phone call, then document chase with a lender",
+      "withRaven": "Owner and business data captured and verified up front"
+    },
+    {
+      "dimension": "Merger readiness",
+      "today": "Two intake workflows to manage through a core conversion",
+      "withRaven": "One above-core intake layer that survives the conversion and names the new brand"
+    }
+  ],
+  "sources": "myccnb.com (/, /personal-banking/personal-loans/, /personal-banking/home-equity-lines/, /mortgage/, /apply-now/, /mortgage/the-ccnb-difference/, /mortgage/mortgage-team/, /business-banking/, /business-banking/commercial-lending/, /locations/, /let-ccnb-help-grow-business/); myccnb.mymortgage-online.com (mortgage POS vendor portal); secure.myccnb.com/myccnbonline/ (FIS online banking, uux.aspx URL pattern consistent with FIS Digital One/Mobiliti); FDIC BankFind cert #58864 (established 2009, Myrtle Beach SC, 16 offices after the merger; $1.36B assets at 2026-09-30); merger announced May 29, 2026 and completed October 1, 2026 (myccnb.com/merger: ~$2.3B assets, 16 branches + 1 LPO, conversion early 2027, Beacon Bank N.A. rebrand mid-March 2027). Core inferred as FIS from the uux.aspx online banking URL pattern (low-to-medium confidence). Brand 'Green Wave' color scheme noted; primary green approximate from CCNB logo palette. Tagline 'We Can Do That' and secondary 'Life is complicated, but your banking doesn't need to be' from the live homepage. Reviewed June 2026."
+}

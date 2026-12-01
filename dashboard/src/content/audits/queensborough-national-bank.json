@@ -1,0 +1,113 @@
+{
+  "slug": "queensborough-national-bank",
+  "bankName": "Queensborough National Bank & Trust Company",
+  "shortName": "Queensborough National",
+  "auditDate": "October 2026",
+  "demoSlug": "queensborough-national-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$2.28B"
+    },
+    {
+      "label": "Branches",
+      "value": "25 branches in GA (plus SC wealth and commercial lending offices)"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 7"
+    },
+    {
+      "label": "Founded",
+      "value": "1902, Louisville GA"
+    }
+  ],
+  "summary": "Queensborough National Bank & Trust is a $2.28 billion Georgia community bank serving 25 branches from Augusta to Savannah, founded in 1902 and operating as one of the larger independent community banks in the state. Of seven distinct loan categories on its site, only mortgage has any digital path at all, and that path routes the borrower off-brand to a separate subdomain (qbor.qnbtrust.bank) where each individual loan officer has a unique apply link. Personal loans, auto loans, home equity, construction loans, and all business and agricultural lending have no digital intake whatsoever: every product ends at a branch visit or a phone call to a Q Banker. The bank was publicly documented in 2022 as shopping for a new core banking system (evaluating FIS, Fiserv, Jack Henry, and Smiley Technologies), with its prior contract expiring at end of 2024, making this a moment when the digital front-end and verification layer question is live at the infrastructure level.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "Online application exists, but each loan officer has a unique Apply Now link routing to qbor.qnbtrust.bank — a separate subdomain where the QNBT brand disappears and the borrower must know which officer to pick before starting",
+      "status": "weak"
+    },
+    {
+      "channel": "Personal loans / Auto / Construction",
+      "detail": "Six personal loan products are listed with descriptions and calculators, but not one has an apply button. The page says 'Q Bankers are happy to help you on your journey' and directs borrowers to visit a branch",
+      "status": "missing"
+    },
+    {
+      "channel": "Home equity / HELOC",
+      "detail": "Marketed as products on the personal loans page; no online application, no rate information, no after-hours capture path",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / Commercial / Agricultural / SBA",
+      "detail": "Lines of credit, term loans, construction, agricultural lending, and SBA are all listed; every product routes to 'call a Q Banker or visit one of our branch locations'",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Online banking enrollment is available via qnbtdi.com (a bank-operated subdomain), but account opening for new customers is not clearly surfaced as a self-serve option",
+      "status": "weak"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Q Mobile Banking app (iOS and Android) with bill pay, transfers, mobile deposit, and card controls; digital banking portal at qnbtdi.com; QNBTNOW video banking service for live assistance",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Core banking transition is the strategic opening",
+      "severity": "note",
+      "body": "Queensborough was publicly evaluating FIS, Fiserv, Jack Henry, and Smiley Technologies in 2022, with its prior core contract expiring at the end of 2024. That transition window — new core or newly renewed contract — is exactly when a bank installs the intake layer, because the data destination is being re-specified anyway. A verify-as-you-go front end that writes to whichever core they chose requires no rip-and-replace; it is a parallel intake that hands a verified, pre-packaged file to the loan officer regardless of the underlying system."
+    },
+    {
+      "title": "Six personal loan products, zero apply buttons",
+      "severity": "gap",
+      "body": "The personal loans page lists auto, personal, home equity, HELOC, construction, and personal line of credit with descriptions and calculators, but every product ends at a 'see a banker' CTA. These are the bank's highest-volume products by transaction count — 1,635 consumer loans per year — and none can be started online at any hour. A borrower who arrives from Google at 9 PM looking for an auto loan has no path forward except waiting until Monday morning."
+    },
+    {
+      "title": "Mortgage apply flow breaks brand at the highest-stakes moment",
+      "severity": "friction",
+      "body": "The Mortgage page displays an Apply Online button that routes to /Mortgage/Loan-Officers — a directory where the borrower must first identify and select a specific loan officer, then click that officer's individual apply link to reach qbor.qnbtrust.bank. The off-brand subdomain, the welcome video before the application, and the requirement to choose a human first all add friction at the step where a borrower's intent is highest. The bank's own copy promises 'you can apply online, upload documents, and sign electronically,' but the path to get there takes four clicks and two domains."
+    },
+    {
+      "title": "Agricultural and SBA lending has no digital intake across a farm-country footprint",
+      "severity": "gap",
+      "body": "Queensborough's footprint includes Louisville, Millen, Wadley, Waynesboro, Midville, and Swainsboro — Jefferson, Burke, Jenkins, and Emanuel counties that are core Georgia agricultural territory. The bank is a Certified FSA (USDA Farm Service Agency) Guaranteed Lender that also offers SBA loans. Yet farm operators, agribusiness borrowers, and small business owners looking for a line of credit or equipment loan all hit the same wall: call a Q Banker. Seasonal income, variable cash flows, and farm operator schedules make these borrowers the hardest to capture by phone and the easiest to lose to Farm Credit or a competing agricultural lender who can take an application online."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "Mortgage only (1 of 7 categories)",
+      "withRaven": "Every product, one branded front door on qnbtrust.bank"
+    },
+    {
+      "dimension": "Mortgage apply experience",
+      "today": "Off-brand subdomain, officer-selection required, welcome video before form",
+      "withRaven": "Branded intake that collects and verifies data, then routes to the right officer's queue"
+    },
+    {
+      "dimension": "Consumer loan capture after hours",
+      "today": "Zero: no apply button for auto, personal, HELOC, or construction",
+      "withRaven": "Any borrower, any product, any hour — captured, verified, queued for morning"
+    },
+    {
+      "dimension": "Agricultural / SBA income verification",
+      "today": "Manual document chase after first banker call",
+      "withRaven": "Farm income, business financials, and entity data verified at intake"
+    },
+    {
+      "dimension": "Core system integration",
+      "today": "New core or freshly renewed contract in place; intake layer not yet built",
+      "withRaven": "Vendor-agnostic sync regardless of which core was selected"
+    },
+    {
+      "dimension": "Annual volume captured digitally",
+      "today": "453 mortgage apps share one off-brand portal; 1,635 consumer and 777 commercial have no digital path",
+      "withRaven": "All 2,865 annual loan starts eligible for verified digital intake from day one"
+    }
+  ],
+  "sources": "qnbtrust.bank (/, /Personal, /Personal/Loans/Personal-Loans, /Mortgage, /Mortgage/Loan-Officers, /Business, /Business/Loans/Business-Loans, /Resources/About-Us/Locations-Hours, /enroll), qbor.qnbtrust.bank (mortgage POS portal — vendor unidentified, vendor unidentified), qnbtdi.com (online banking and enrollment portal), helpnow.qnbtrust.bank (digital banking tutorials powered by Lemonade LXP), FDIC BankFind cert #2138. Brand colors #027052 (primary green) and #e6af10 (gold) extracted from /Portals/0/Skins/QNBT/skin.css; fonts Nunito Sans and PT Serif from Google Fonts. Core banking vendor unknown — publicly documented in American Banker (August 2022) as evaluating FIS, Fiserv, Jack Henry, and Smiley Technologies ahead of a contract expiration at end of 2024; outcome not publicly confirmed. Q Mobile Banking app package id com.ifs.banking.fiid5372. Tagline 'Georgia's Community Bank' and 'Providing professional expertise and personal relationships' from live site. Reviewed October 2026."
+}

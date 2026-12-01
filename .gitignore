@@ -64,3 +64,6 @@ dashboard/node_modules
 
 # automation clones used by the RAVEN scheduled tasks (see automation/register-tasks.ps1)
 .automation/
+
+# content registries compiled from src/content/** (dashboard/scripts/gen-content.mjs)
+dashboard/src/content/generated/

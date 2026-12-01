@@ -28,24 +28,24 @@ Decline with `bun automation/audit-requests.ts decline <id> "<reason>"` when the
 
 ## 3. Reuse an existing audit
 
-Pick `<inst-slug>` using the existing naming convention (the institution's legal name in kebab case, e.g. `robins-financial-credit-union`, `optimumbank`). If `dashboard/src/app/(whitelabel)/_config/bank-audits.json` already has that institution, claim the request against it (step 6) and move on. No PR is needed; the next hourly auto-publish run emails the requester.
+Pick `<inst-slug>` using the existing naming convention (the institution's legal name in kebab case, e.g. `robins-financial-credit-union`, `optimumbank`). If `dashboard/src/content/audits/<inst-slug>.json` already exists for that institution (grep the folder for its name too), claim the request against it (step 6) and move on. No PR is needed; the next hourly auto-publish run emails the requester.
 
 ## 4. Build a new audit
 
-Follow `.claude/commands/article.md`, section "Wiring it into the site", items **6-9** (ROI entry, `bank-audits.json` record, white-label config, registry) and the data-source rules in its "Data sources" section. Differences from an article run:
-- No article. Leave `articleSlug` and `articleTitle` out of the `ROI_BANKS` entry; do not touch the blog files, LinkedIn queue, or article log.
+Follow `.claude/commands/article.md`, section "Wiring it into the site", items **3-5** (ROI file `dashboard/src/content/roi/<inst-slug>.ts`, audit record `dashboard/src/content/audits/<inst-slug>.json`, white-label config `dashboard/src/app/(whitelabel)/_config/banks/<inst-slug>.ts`) and the data-source rules in its "Data sources" section. Differences from an article run:
+- No article. Leave `articleSlug` and `articleTitle` out of the ROI file; do not touch the blog files, LinkedIn queue, or article log.
 - Fingerprint the institution's live website for `currentJourney` (online banking vendor, loan application domains and flow, account opening path) and date the observation. This is what makes the audit specific to them, so be concrete.
 - Every number must trace to a public source (call report or NCUA 5300, HMDA, SOD, Census) listed in `sources`. Modeled figures are marked `estimated: true` with the derivation written out.
 - The tone is a helpful analysis addressed to the institution itself: candid about gaps, never mocking.
 
 ## 5. Verify and ship
 
-From `dashboard/`: `bun run typecheck` and `bun run lint` must pass. Start the dev server on `$ARTICLE_DEV_PORT` (default 3000) if one is not already running from this checkout, and confirm `http://localhost:<port>/audit/<inst-slug>` returns 200 and renders the journey, findings, and ROI sections. Fix anything that fails; never ship a broken audit.
+From `dashboard/`: `bun run gen:content` (checks each file name matches its `slug`), `bun run typecheck` and `bun run lint` must pass. Start the dev server on `$ARTICLE_DEV_PORT` (default 3000) if one is not already running from this checkout, and confirm `http://localhost:<port>/audit/<inst-slug>` returns 200 and renders the journey, findings, and ROI sections. Fix anything that fails; never ship a broken audit.
 
 Then:
 1. Branch `audit/<inst-slug>` from an up-to-date `master`; commit with subject `Add <Institution> digital lending audit and white-label demo` and a body naming the identifiers and sources (e.g. "FDIC cert 12345, 2024 HMDA origination counts, website fingerprinted 2026-10-20").
-2. `gh pr create` titled `Audit: <Institution Name>`. Body: "Requested via the site.", the resolved institution (name, city/state, cert or charter, assets), the source list with URLs, what is estimated, and the audit URL.
-3. **Auto mode only:** `gh pr edit <n> --add-label auto-publish`. The auto-publisher merges it after the 24-hour review window, and once the page is live it emails the requester.
+2. `gh pr create --label auto-publish` titled `Audit: <Institution Name>`. Body: "Requested via the site.", the resolved institution (name, city/state, cert or charter, assets), the source list with URLs, what is estimated, and the audit URL.
+3. Always add the `auto-publish` label when opening the PR, in auto mode or not. The auto-publisher merges it after the review window, and once the page is live it emails the requester.
 
 ## 6. Claim
 

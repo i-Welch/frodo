@@ -1,8 +1,17 @@
 // Auto-publisher for /article PRs. Run hourly (see register-tasks.ps1).
 //
 // 1. Merges open PRs labeled `auto-publish` once they are 12h old, CI is green,
-//    and the PR is mergeable, at 10am ET on weekdays (the 11am run catches a
-//    missed one). Close the PR or remove the label to stop it.
+//    and the PR is mergeable, from 10am ET on weekdays (later runs until 4pm
+//    catch a delayed one). Close the PR or remove the label to stop it.
+//    - A PR that publishes an article waits for that article's own date
+//      (`publishedOn`/`listedOn`), or for a `Publish-On: YYYY-MM-DD` line in
+//      its description, so it can be labeled as soon as it is opened.
+//    - A PR stacked on another open PR (its branch contains that PR's head)
+//      waits for that PR to merge first.
+//    - Content lives one file per entry (dashboard/scripts/gen-content.mjs),
+//      so PRs rarely touch the same file. When one does conflict, master is
+//      merged in and both-sides-inserted conflicts are kept (merge-lists.ts);
+//      a branch on the pre-Nov-2026 shared-list layout is converted first.
 // 2. For each LinkedIn queue file on master (marketing/linkedin/queue/<slug>.md)
 //    not yet posted, waits until the article URL returns 200, then posts it to
 //    the RAVEN company page and records it in the local posted log. A queue
@@ -23,6 +32,7 @@
 //    sends one check-in email 5 days after delivery.
 //
 // Usage: bun automation/auto-publish.ts [--dry-run]
+//        bun automation/auto-publish.ts --post-now <queue-slug>   (post one queued LinkedIn post now)
 
 import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -33,7 +43,15 @@ import { altText, loadAbLog, pickVariant, recordVariant, renderGraphic, type Gra
 import { auditQueueReady, listAuditRequests, sendAuditFollowUp, setAuditStatus, siteUrl } from './audit-requests';
 import { changedSitemapUrls, pingIndexNow } from './indexnow';
 import { alertFounder } from './alert';
-import { postingSlotOpen, publishWindowOpen, supersedingPullRequest, type PullRequestRef } from './publish-schedule';
+import {
+  easternDate,
+  postSchedule,
+  postingSlotOpen,
+  publishWindowOpen,
+  scheduledDate,
+  supersedingPullRequest,
+  type PullRequestRef,
+} from './publish-schedule';
 import { ravenApi, siteHeaders } from './raven-api';
 import { fetchPageVisits, hotAccounts } from './warm-accounts';
 import { keepBothInsertions } from './merge-lists';
@@ -68,9 +86,13 @@ interface PullRequest {
   number: number;
   title: string;
   headRefName: string;
+  headRefOid: string;
   createdAt: string;
   mergeable: string;
   isDraft: boolean;
+  body: string;
+  files?: { path: string }[];
+  labels: { name: string }[];
   statusCheckRollup: { conclusion?: string; state?: string; status?: string }[];
 }
 
@@ -157,17 +179,29 @@ function resolveConflicts(pr: PullRequest): boolean {
     git('fetch', '-q', 'origin', 'master', pr.headRefName);
     git('checkout', '-q', '-B', 'auto-resolve', `origin/${pr.headRefName}`);
     const squashBases = squashMergedBases(`origin/${pr.headRefName}`);
+    if (convertLegacyLayout(git)) log(`#${pr.number}: converted the branch to the one-file-per-entry layout`);
     try {
       git('merge', '--no-edit', 'origin/master');
     } catch {
       const conflicted = git('diff', '--name-only', '-z', '--diff-filter=U').split('\0').filter(Boolean);
-      const resolved = conflicted.length > 0 && conflicted.every((file) => {
+      const converter = join(REPO, 'automation', 'migrate-legacy-content.ts');
+      let masterIsLegacy = false;
+      try {
+        git('cat-file', '-e', 'origin/master:automation/migrate-legacy-content.ts');
+      } catch {
+        masterIsLegacy = true;
+      }
+      // The PR that introduces the new layout, against a master that gained
+      // content in the old one: take master's side of every conflict, then
+      // convert the result, which carries master's new content over.
+      const layoutSwitch = masterIsLegacy && existsSync(converter);
+      const resolved = conflicted.length > 0 && (layoutSwitch ? takeMasterThenConvert(git, conflicted, converter) : conflicted.every((file) => {
         const text = remergeOverSquash(file, squashBases) ?? keepBothInsertions(readFileSync(join(REPO, file), 'utf8'));
         if (text === null) return false;
         writeFileSync(join(REPO, file), text);
         git('add', '--', file);
         return true;
-      });
+      }));
       if (!resolved) {
         git('merge', '--abort');
         return false;
@@ -195,39 +229,142 @@ function resolveConflicts(pr: PullRequest): boolean {
   }
 }
 
+function takeMasterThenConvert(git: (...args: string[]) => string, conflicted: string[], converter: string): boolean {
+  for (const file of conflicted) {
+    try {
+      git('checkout', '--theirs', '--', file);
+      git('add', '--', file);
+    } catch {
+      git('rm', '-q', '--', file); // deleted on master
+    }
+  }
+  run('bun', [converter, REPO]);
+  git('add', '-A');
+  return true;
+}
+
+// Branches opened before the one-file-per-entry layout (Nov 2026) still edit
+// the old shared lists, which conflict with master's generated views. Run
+// master's converter on the branch first: both sides then hold the same
+// derived text, and only the PR's own new files are left to merge.
+function convertLegacyLayout(git: (...args: string[]) => string): boolean {
+  const legacy =
+    /const articles: Record<string, Article> = \{\s*'/.test(readFileSync(join(REPO, 'dashboard/src/app/(marketing)/blog/[slug]/page.tsx'), 'utf8')) ||
+    ['marketing/article-log.md', 'marketing/topic-ideas.md', 'marketing/scorecard-log.md', 'marketing/visibility-log.md',
+      'dashboard/src/app/(whitelabel)/_config/bank-audits.json'].some((f) => existsSync(join(REPO, f)));
+  if (!legacy) return false;
+  const script = join(STATE_DIR, 'tmp', 'migrate-legacy-content.ts');
+  mkdirSync(dirname(script), { recursive: true });
+  writeFileSync(script, git('show', 'origin/master:automation/migrate-legacy-content.ts'));
+  run('bun', [script, REPO]);
+  git('add', '-A');
+  git('commit', '-q', '-m', 'Convert to the one-file-per-entry content layout');
+  return true;
+}
+
+// Open PRs whose head commit this PR's branch contains: it was stacked on
+// them (scheduled jobs build on their own unmerged PR, see base-branch.ts),
+// so it must not merge first and publish their changes early.
+function stackedOn(pr: PullRequest, open: PullRequest[]): number[] {
+  return open
+    .filter((other) => other.number !== pr.number && other.headRefOid !== pr.headRefOid)
+    .filter((other) => {
+      try {
+        run('git', ['merge-base', '--is-ancestor', other.headRefOid, pr.headRefOid]);
+        return true;
+      } catch {
+        return false;
+      }
+    })
+    .map((other) => other.number);
+}
+
+// Articles a PR publishes for the first time (new, or newly status: published),
+// with their listing dates. A PR waits for the latest of these dates, so an
+// article PR can be labeled the moment it is opened.
+function newlyPublishedPosts(pr: PullRequest): { slug: string; date?: string }[] {
+  return (pr.files ?? [])
+    .map((f) => f.path)
+    .filter((p) => /^dashboard\/src\/content\/blog\/[a-z0-9-]+\.md$/.test(p))
+    .flatMap((path) => {
+      let head: { status?: string; date?: string };
+      try {
+        head = postSchedule(run('git', ['show', `${pr.headRefOid}:${path}`]));
+      } catch {
+        return []; // deleted on the branch
+      }
+      if (head.status !== 'published') return [];
+      try {
+        if (postSchedule(run('git', ['show', `origin/master:${path}`])).status === 'published') return [];
+      } catch {
+        // new file
+      }
+      return [{ slug: path.split('/').pop()!.replace(/\.md$/, ''), date: head.date }];
+    });
+}
+
+// GitHub recomputes mergeability after every push to master; right after a
+// merge it reports UNKNOWN for a while. Wait for a real answer.
+async function freshState(pr: PullRequest): Promise<PullRequest> {
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const now: Pick<PullRequest, 'mergeable' | 'statusCheckRollup' | 'headRefOid'> = JSON.parse(
+      run('gh', ['pr', 'view', String(pr.number), '--json', 'mergeable,statusCheckRollup,headRefOid']),
+    );
+    if (now.mergeable !== 'UNKNOWN') return { ...pr, ...now };
+    await new Promise((r) => setTimeout(r, 10_000));
+  }
+  return pr;
+}
+
 // Returns how many PRs were merged.
 async function mergeDuePullRequests(): Promise<number> {
   let merged = 0;
-  const prs: PullRequest[] = JSON.parse(
-    run('gh', [
-      'pr', 'list', '--state', 'open', '--label', LABEL,
-      '--json', 'number,title,headRefName,createdAt,mergeable,isDraft,statusCheckRollup',
-    ]),
-  );
+  const FIELDS = 'number,title,headRefName,headRefOid,createdAt,mergeable,isDraft,statusCheckRollup,body,files,labels';
+  const open: PullRequest[] = JSON.parse(run('gh', ['pr', 'list', '--state', 'open', '--limit', '100', '--json', FIELDS]));
+  const prs = open.filter((pr) => pr.labels.some((l) => l.name === LABEL));
+  if (prs.length === 0) return 0;
+  // Every open head, so stacked branches can be told apart.
+  run('git', ['fetch', '-q', 'origin', 'master', ...open.map((pr) => pr.headRefName)]);
   const recentlyMerged: PullRequestRef[] = JSON.parse(
     run('gh', ['pr', 'list', '--state', 'merged', '--limit', '30', '--json', 'number,headRefName,createdAt']),
   );
-  for (const pr of prs) {
+  const today = easternDate(new Date());
+  // Oldest first, so a stack's base is tried before the PRs built on it.
+  prs.sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt));
+  for (let pr of prs) {
     const ageHours = (Date.now() - Date.parse(pr.createdAt)) / 3_600_000;
     const tag = `#${pr.number} "${pr.title}"`;
     const newer = supersedingPullRequest(pr, [...prs, ...recentlyMerged]);
+    const bases = stackedOn(pr, open);
+    const holdUntil = scheduledDate(pr.body, newlyPublishedPosts(pr));
     if (newer) {
       if (!DRY_RUN) {
         run('gh', ['pr', 'close', String(pr.number), '--delete-branch', '--comment',
           `Superseded by #${newer}, a newer update of the same page. Closed by auto-publish.`]);
       }
       log(`${tag}: superseded by #${newer}; ${DRY_RUN ? 'would close (dry run)' : 'closed'}`);
-    } else if (pr.isDraft) {
+      continue;
+    }
+    if (pr.isDraft) {
       log(`${tag}: draft, skipping`);
-    } else if (pr.mergeable === 'CONFLICTING' && !DRY_RUN && resolveConflicts(pr)) {
+      continue;
+    }
+    if (bases.length) {
+      log(`${tag}: stacked on ${bases.map((n) => `#${n}`).join(', ')}; merges after ${bases.length > 1 ? 'they do' : 'it does'}`);
+      continue;
+    }
+    if (merged > 0) pr = await freshState(pr);
+    if (pr.mergeable === 'CONFLICTING' && !DRY_RUN && resolveConflicts(pr)) {
       log(`${tag}: merged master in to clear conflicts; waiting for CI`);
+    } else if (holdUntil && holdUntil > today) {
+      log(`${tag}: scheduled for ${holdUntil}`);
     } else if (ageHours < DELAY_HOURS) {
       log(`${tag}: ${ageHours.toFixed(1)}h old, merges at ${DELAY_HOURS}h`);
     } else if (pr.mergeable !== 'MERGEABLE') {
       log(`${tag}: not mergeable (${pr.mergeable}), needs attention`);
       if (pr.mergeable === 'CONFLICTING') {
         await alertFounder(`pr-${pr.number}-conflict`, `PR #${pr.number} has merge conflicts`,
-          `${pr.title} is past its review window but conflicts with master, so it will not auto-merge.
+          `${pr.title} is past its review window but conflicts with master, and the conflict is not one auto-publish can settle (two PRs changed the same lines). It will not auto-merge.
 https://github.com/i-Welch/frodo/pull/${pr.number}`);
       }
     } else if (!checksGreen(pr)) {
@@ -238,7 +375,7 @@ https://github.com/i-Welch/frodo/pull/${pr.number}`);
 https://github.com/i-Welch/frodo/pull/${pr.number}/checks`);
       }
     } else if (publishWindowOpen(new Date())) {
-      log(`${tag}: ready; waiting for 10am ET on a weekday (${publishWindowOpen(new Date())})`);
+      log(`${tag}: ready; waiting for the publish window (${publishWindowOpen(new Date())})`);
     } else if (DRY_RUN) {
       log(`${tag}: would merge (dry run)`);
     } else {
@@ -251,7 +388,7 @@ https://github.com/i-Welch/frodo/pull/${pr.number}/checks`);
         // GitHub's mergeable flag catches up. Clear the conflict now; it merges
         // on a later run once CI passes again.
         const msg = (err as Error).message;
-        if (/merge conflicts/i.test(msg) && resolveConflicts(pr)) {
+        if (/merge conflicts|not mergeable|Base branch was modified/i.test(msg) && resolveConflicts(pr)) {
           log(`${tag}: conflicted with a PR merged this run; merged master in, waiting for CI`);
         } else {
           log(`${tag}: merge failed: ${msg.split('\n').slice(0, 2).join(' ')}`);
@@ -438,21 +575,41 @@ async function waitUntilLive(url: string, maxMs: number): Promise<boolean> {
   return true;
 }
 
-async function postQueued(justMerged: boolean) {
+// When a queue file landed on master (unix seconds); newest posts go first.
+function queuedAt(slug: string): number {
+  try {
+    return Number(run('git', ['log', '-1', '--format=%ct', 'origin/master', '--', `marketing/linkedin/queue/${slug}.md`])) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+// `only`: post that one queued slug now, ignoring the posting window, the gap
+// since the last post and the queue order (bun automation/auto-publish.ts --post-now <slug>).
+async function postQueued(justMerged: boolean, only?: string) {
   const queue = readQueue();
   const posted = loadPosted();
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-  // Launch posts first, so a new article's post goes out with the article.
+  // Launch posts before follow-ups, newest first within each, so a new
+  // article's post (often time-sensitive news) goes out with the article
+  // instead of waiting behind an older backlog.
+  const isFollowup = (slug: string) => Number(slug.endsWith('-followup'));
   const pending = queue
-    .filter((p) => !posted[p.slug] && (!p.notBefore || p.notBefore <= today))
-    .sort((a, b) => Number(a.slug.endsWith('-followup')) - Number(b.slug.endsWith('-followup')));
+    .filter((p) => !posted[p.slug] && (only ? p.slug === only : !p.notBefore || p.notBefore <= today))
+    .map((p) => ({ post: p, at: queuedAt(p.slug) }))
+    .sort((a, b) => isFollowup(a.post.slug) - isFollowup(b.post.slug) || b.at - a.at)
+    .map((x) => x.post);
+  if (only && pending.length === 0) {
+    log(`${only}: not in the queue on master, or already posted`);
+    return;
+  }
   if (pending.length === 0) return;
 
   const last = Object.values(posted)
     .map((v) => Date.parse(v.split(' ')[0]))
     .filter((t) => !Number.isNaN(t))
     .sort((a, b) => b - a)[0];
-  const closed = postingSlotOpen(new Date(), last ? new Date(last) : undefined);
+  const closed = only ? undefined : postingSlotOpen(new Date(), last ? new Date(last) : undefined);
   if (closed) {
     log(`${pending.length} LinkedIn post(s) queued; waiting (${closed})`);
     return;
@@ -673,7 +830,13 @@ function retryMissedRuns(): void {
 
 /* ---------- Main ---------- */
 
-if (import.meta.main) {
+const POST_NOW = process.argv.indexOf('--post-now');
+
+if (import.meta.main && POST_NOW >= 0) {
+  const slug = process.argv[POST_NOW + 1];
+  if (!slug) throw new Error('usage: bun automation/auto-publish.ts --post-now <queue-slug>');
+  await postQueued(false, slug);
+} else if (import.meta.main) {
   let merged = 0;
   try {
     merged = await mergeDuePullRequests();

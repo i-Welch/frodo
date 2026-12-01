@@ -1,0 +1,123 @@
+{
+  "slug": "palmetto-citizens-federal-credit-union",
+  "bankName": "Palmetto Citizens Federal Credit Union",
+  "shortName": "Palmetto Citizens",
+  "auditDate": "October 2026",
+  "demoSlug": "palmetto-citizens-federal-credit-union",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "$1.44B"
+    },
+    {
+      "label": "Members",
+      "value": "85,933"
+    },
+    {
+      "label": "Branches",
+      "value": "14 SC (plus 4 new in Georgia)"
+    },
+    {
+      "label": "Business loan categories online",
+      "value": "0 of 5"
+    }
+  ],
+  "summary": "Palmetto Citizens Federal Credit Union just closed its first out-of-state expansion in 90 years, four former Southern Bank branches in rural Georgia, and its consumer digital lending experience is genuinely solid: vehicle loans, credit cards, and personal loans apply through a MeridianLink flow at applynow.palmettocitizens.org, mortgages and home equity run through a separate Docitt portal on a Palmetto Citizens subdomain, and new membership also runs through MeridianLink. The gap is business lending. Lines of credit, term loans, commercial real estate, SBA 7(a) loans, and nonprofit financing all require a phone call, a Help Desk message, or a branch visit. Zero of the five have an online application. That was a minor gap for a Midlands credit union with established local businesses. It's a bigger one now that Palmetto Citizens, a CDFI-certified institution, is the primary financial option in Georgia counties where median household income runs near $41,600 and SBA-backed small-business lending is exactly the kind of product its own mission points toward.",
+  "currentJourney": [
+    {
+      "channel": "Vehicle loans",
+      "detail": "Apply through applynow.palmettocitizens.org, a MeridianLink consumer-lending flow on a Palmetto Citizens subdomain",
+      "status": "ok"
+    },
+    {
+      "channel": "Mortgage / home equity",
+      "detail": "Mortgage and home equity go to a separate portal, mymortgage.palmettocitizens.org (Docitt), not the consumer-loan flow",
+      "status": "ok"
+    },
+    {
+      "channel": "Credit cards / personal loans",
+      "detail": "Same applynow.palmettocitizens.org MeridianLink flow as vehicle loans",
+      "status": "ok"
+    },
+    {
+      "channel": "New membership / share draft account",
+      "detail": "Opens through MeridianLink (app.consumer.meridianlink.com), a third-party but purpose-built account-opening platform",
+      "status": "weak"
+    },
+    {
+      "channel": "Business lines of credit / credit cards",
+      "detail": "No online application. Contact Help Desk, call, or visit a branch",
+      "status": "missing"
+    },
+    {
+      "channel": "Business term loans",
+      "detail": "No online application. Contact Help Desk, call, or visit a branch",
+      "status": "missing"
+    },
+    {
+      "channel": "Commercial real estate",
+      "detail": "No online application. Contact Help Desk, call, or visit a branch",
+      "status": "missing"
+    },
+    {
+      "channel": "SBA 7(a) loans",
+      "detail": "No online application, despite this being the flagship small-business product for a CDFI-certified lender",
+      "status": "missing"
+    },
+    {
+      "channel": "Nonprofit organization loans",
+      "detail": "No online application. Contact Help Desk, call, or visit a branch",
+      "status": "missing"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Consumer lending is genuinely digital. Business lending has nothing.",
+      "severity": "gap",
+      "body": "Palmetto Citizens already solved the problem most of the banks and credit unions we've audited haven't: a real online application for every consumer product, with vehicle, card, and personal loans in one flow and mortgage and home equity in a second, both on Palmetto Citizens subdomains. That makes the complete absence of a digital path for any of its five business loan categories, lines of credit, term loans, CRE, SBA 7(a), and nonprofit lending, stand out more, not less. The consumer side proves Palmetto Citizens can build this. It just hasn't built it for business borrowers."
+    },
+    {
+      "title": "A CDFI mission with no digital path for its own flagship product",
+      "severity": "gap",
+      "body": "Palmetto Citizens has held CDFI certification since 2023, a designation that exists to reward lenders serving low-income and underserved communities. SBA 7(a) lending, guaranteed in part by the federal government specifically to expand small-business credit access, is the product built for that mission. It has zero digital intake. As Palmetto Citizens takes on Georgia members in counties with a 26% poverty rate, that gap sits directly between the credit union's stated mission and the borrowers it now serves."
+    },
+    {
+      "title": "A 500-mile-wide member base needs verification that doesn't require a branch visit",
+      "severity": "friction",
+      "body": "Every business loan category ends at \"visit a branch.\" That was a reasonable ask when every member lived within a short drive of a Midlands branch. It's a harder ask for a small-business owner in Waynesboro or Gibson, Georgia, small, rural towns where a Help Desk message or a phone call is now the only path to any commercial credit at all."
+    },
+    {
+      "title": "New membership already runs on a purpose-built platform",
+      "severity": "note",
+      "body": "MeridianLink is a real account-opening and lending platform built for financial institutions, not a generic lead form. It's a smaller gap than a Mortgagebot-style handoff. The opportunity is tying that new-member flow and the existing consumer lending flow together with the same verification layer, rather than running them as two separate systems that happen to sit next to each other."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Consumer lending",
+      "today": "Two online flows on its own subdomains (already solid)",
+      "withRaven": "Same flow, verified in real time instead of after the fact"
+    },
+    {
+      "dimension": "Business lending",
+      "today": "Phone, Help Desk, or branch visit; zero online path",
+      "withRaven": "Verified digital intake for every business loan category"
+    },
+    {
+      "dimension": "SBA 7(a) applicants",
+      "today": "No digital path for a federally guaranteed small-business product",
+      "withRaven": "Verified income, entity, and identity data collected online"
+    },
+    {
+      "dimension": "New Georgia members needing credit",
+      "today": "Branch visit required for any business loan",
+      "withRaven": "Applied for and verified without a branch nearby"
+    },
+    {
+      "dimension": "New membership onboarding",
+      "today": "MeridianLink flow, separate from the mortgage portal",
+      "withRaven": "One verification layer spanning membership and lending"
+    }
+  ],
+  "sources": "palmettocitizens.org (loan/, business/loans/, personal/vehicles/, personal/mortgage/, personal/homeequity/ pages, reviewed August 2026, rechecked October 2026); applynow.palmettocitizens.org and app.consumer.meridianlink.com (application domains); palmettocitizens.org CDFI designation press release (April 2023) and CUInsight coverage; bestcashcow.com and ncuso.org NCUA charter #1472 call-report aggregation (assets, net worth, net worth ratio); cutoday.info and coladaily.com coverage of the Southern Bank Georgia branch acquisition (announced November 2025, closed August 1, 2026); Census QuickFacts and worldpopulationreview.com for Burke, Glascock, and Richmond County GA and the eight South Carolina Midlands counties."
+}

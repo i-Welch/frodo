@@ -1,0 +1,118 @@
+{
+  "slug": "optus-bank",
+  "bankName": "Optus Bank",
+  "shortName": "Optus Bank",
+  "auditDate": "October 2026",
+  "demoSlug": "optus-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$764M (Q2 2026)"
+    },
+    {
+      "label": "Branches",
+      "value": "2 in Columbia, SC"
+    },
+    {
+      "label": "Online loan products",
+      "value": "0 of 8"
+    },
+    {
+      "label": "Pending merger",
+      "value": "M&F Bancorp (~$1.27B combined)"
+    }
+  ],
+  "summary": "Optus Bank is South Carolina's only Black-owned bank and a Treasury-certified CDFI. It grew from $65 million in assets in 2018 to $764 million in mid-2026, and in July 2026 agreed to merge with M&F Bancorp of Durham, NC, creating a $1.27 billion bank with 10 branches across both Carolinas. Its public lending experience is call-or-visit: mortgage, construction, HELOC, auto, personal, commercial and SBA loans all end at a phone number or a contact form. The solar loan portal now returns an error, and the site no longer links to its Upstart personal loan portal. New accounts start with a form and a callback within 24 to 48 hours. The merger is the moment to decide what a combined, two-state CDFI's front door looks like.",
+  "currentJourney": [
+    {
+      "channel": "Personal / Opportunity Loan",
+      "detail": "The bank's site no longer links to an online application. optusbank.upstart.com still resolves, but only to an Upstart login, so a borrower cannot reach it from optus.bank. Consumer loan pages list products and 803.733.8100.",
+      "status": "missing"
+    },
+    {
+      "channel": "Solar loans",
+      "detail": "The former solar loan portal (solar.optus.bank) returns a 404 error, and the renewable-energy page now describes commercial project lending only.",
+      "status": "missing"
+    },
+    {
+      "channel": "Mortgage / Residential construction",
+      "detail": "Informational pages only. No apply button, no rate quote, no pre-qualification. Borrowers must call 803.733.8100 or visit a branch.",
+      "status": "missing"
+    },
+    {
+      "channel": "Auto / Personal loans",
+      "detail": "Auto and general consumer credit listed on the consumer-loans page with no apply path. Directions: call or visit.",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / Commercial / SBA / USDA",
+      "detail": "Commercial products (lines of credit, term loans, equipment, real estate, construction, renewable energy, SBA/USDA) all point to a Contact Us button and a phone number.",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "\"Open an Optus Account\" at optus.bank/sign-up is a form; a team member follows up within 24 to 48 hours to recommend an account. No self-serve opening.",
+      "status": "weak"
+    },
+    {
+      "channel": "Existing-customer digital banking",
+      "detail": "Online and mobile banking for existing customers through the Smiley Technologies (STI) platform at secure.optus.stiapp.com.",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Eight loan types, no online application",
+      "severity": "gap",
+      "body": "Optus markets mortgage, construction, auto, HELOC, personal, commercial and SBA/USDA lending, and none of them can be started online from optus.bank. The solar portal is gone and the Upstart portal is no longer linked. A borrower who arrives at 9 p.m. with intent to buy a home or start a business has no way to raise their hand."
+    },
+    {
+      "title": "The M&F merger sets the front door for a two-state bank",
+      "severity": "gap",
+      "body": "The combined bank will run 10 branches across both Carolinas, eight of them in North Carolina, with headquarters in Columbia. System and brand decisions made during the conversion will set the borrower experience for years. A bank-branded, verify-as-you-go intake lets borrowers in Durham and Columbia start the same application the same way."
+    },
+    {
+      "title": "CDFI borrowers are the hardest files to document",
+      "severity": "note",
+      "body": "Optus's borrowers often have non-traditional income: small business revenue that varies month to month, self-employment alongside a part-time W-2 job, thin credit files. A verify-as-you-go intake that layers bank-account cash flow and payroll data alongside traditional bureau pulls closes files that a call-and-document workflow loses to delay."
+    },
+    {
+      "title": "46 employees, $764M in assets, commercial-heavy growth",
+      "severity": "gap",
+      "body": "Optus grew twelvefold since 2018, mostly in commercial real estate and C&I lending, with 46 full-time-equivalent staff. Every commercial inquiry starts as an unstructured phone call. Capturing business name, EIN, purpose and financial verification at intake gives the relationship manager a structured file from day one."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "2 of 8 (Upstart personal, solar)",
+      "withRaven": "Every product, one branded front door on optus.bank"
+    },
+    {
+      "dimension": "Brand continuity",
+      "today": "Upstart portal breaks brand at application step",
+      "withRaven": "Optus Bank identity from first click to verified file"
+    },
+    {
+      "dimension": "After-hours capture",
+      "today": "Six product categories go to voicemail after 5 pm",
+      "withRaven": "Borrower raises hand, verification runs, file queued for morning"
+    },
+    {
+      "dimension": "Income verification for CDFI borrowers",
+      "today": "Manual document request; thin-file applicants often lost",
+      "withRaven": "Bank account cash-flow + alternative data alongside bureau pull"
+    },
+    {
+      "dimension": "Commercial intake",
+      "today": "Phone call; banker gathers basics manually on first contact",
+      "withRaven": "Business data + financial verification captured before first call"
+    },
+    {
+      "dimension": "Core system sync",
+      "today": "Manual re-keying into SIBanking after application",
+      "withRaven": "Verified file delivered to SIBanking via API, no double entry"
+    }
+  ],
+  "sources": "optus.bank (homepage, /consumer-loans, /lending-options, /sign-up, /renewable-energy-lending), solar.optus.bank (404), optusbank.upstart.com (login only), secure.optus.stiapp.com (digital banking login), FDIC BankFind and API cert #35241 (year-end 2018 to Q2 2026), American Banker and The Charlotte Post on the M&F Bancorp merger (July 2026). Founded 1921 as Victory Savings Bank. Two branches, both Columbia SC. Reviewed October 2026."
+}

@@ -1,0 +1,1 @@
+| 2026-11-25 | 2 Bank deep dive | vallant-bank-95-million-deposits | Vallant Bank, Elberton, GA (FDIC cert 14065): Q3 2026 results (Oct 20) after the April 1 Pinnacle Bank and Morris Bank merger and June 17 conversion |

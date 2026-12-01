@@ -1,0 +1,113 @@
+{
+  "slug": "countybank",
+  "bankName": "Countybank",
+  "shortName": "Countybank",
+  "auditDate": "October 2026",
+  "demoSlug": "countybank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$733M"
+    },
+    {
+      "label": "Financial centers",
+      "value": "9 across Upstate SC"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 6 (lead form only)"
+    },
+    {
+      "label": "Founded",
+      "value": "1933, Greenwood SC"
+    }
+  ],
+  "summary": "Countybank is a $733M independent community bank serving Upstate South Carolina from nine financial centers, with roots in Greenwood since 1933 and a footprint stretching to Greenville, Greer, Anderson, and Simpsonville. The bank has a 'YOU CAN BANK ON US.' brand identity built around local decision-making and relationship lending, which is genuine — but it means almost no self-serve digital capture exists for borrowers. The lone consumer exception is auto loans, whose 'Apply Now' button opens a multi-tab application that collects employment, asset and debt details without verifying any of them; a rep follows up within one business day. Every other consumer and commercial lending product — HELOC, Instant Cash Line of Credit, custom business loans, SBA, and business lines of credit — ends at a 'Questions' contact link or a branch visit. Mortgage is the partial bright spot: a dedicated mobile app and an 'Apply Now' path exist, but the depth of that flow could not be confirmed from public pages, and no published rates are shown anywhere.",
+  "currentJourney": [
+    {
+      "channel": "Auto loans",
+      "detail": "Apply Now button opens an on-domain, multi-tab application (employment, marital status, assets and debts). Nothing is verified; a rep contacts the borrower within one business day to complete the process. No instant decisioning.",
+      "status": "weak"
+    },
+    {
+      "channel": "Mortgage",
+      "detail": "Apply Now path and a branded Countybank Mortgage mobile app (iOS/Android) exist; underwriting described as in-house and local. Depth of the digital flow is unclear, no rates published.",
+      "status": "weak"
+    },
+    {
+      "channel": "HELOC / Home equity",
+      "detail": "Product page only. CTAs are 'Contact Us' and 'Questions' — no apply button, no digital intake path. Borrowers call or visit a branch.",
+      "status": "missing"
+    },
+    {
+      "channel": "Instant Cash Line of Credit",
+      "detail": "No apply button. Single 'Questions' link routes to a contact form. No after-hours capture for this high-velocity consumer product.",
+      "status": "missing"
+    },
+    {
+      "channel": "Business loans / SBA / Lines of credit",
+      "detail": "Commercial inquiry form collects basic business info and contact preference, then a rep calls back within one business day. Emphasis on 'lending expertise from locals' signals pure relationship model.",
+      "status": "missing"
+    },
+    {
+      "channel": "Digital banking",
+      "detail": "Online banking at secure.ecountybank.com and a mobile app with bill pay, transfers and remote deposit. Functional and on a branded subdomain.",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Five of six lending products have no digital intake path",
+      "severity": "gap",
+      "body": "A borrower arriving on Countybank's website after hours with a HELOC question, a need for a personal line of credit, or interest in a business loan hits a dead end in every case. The only exception is auto loans, which route to a lead form rather than a real application. RAVEN replaces all five no-path products with a single branded front door that captures verified income and identity before 9 AM Monday — without requiring the bank to change its relationship-first culture."
+    },
+    {
+      "title": "The auto loan 'Apply Now' is a one-business-day callback promise",
+      "severity": "friction",
+      "body": "The auto loan application page is titled as an application and spans five tabs (loan details, applicant info, employment, assets/debts, complete), but the submission prompt explicitly states 'one of our representatives will contact you within one business day to complete the process.' The borrower fills out sensitive financial information expecting a decision and instead gets added to a call queue. That mismatch — application-shaped form, callback outcome — is a trust and conversion problem on Countybank's highest-volume consumer product."
+    },
+    {
+      "title": "No rate information published for any product",
+      "severity": "friction",
+      "body": "Countybank publishes zero rate information on any lending product page — no indicative APRs, no rate ranges, no 'as low as' anchors. A borrower comparison-shopping between Countybank and a competitor who shows even a rate range will often eliminate Countybank before making contact. A verify-as-you-go intake that shows a personalized rate estimate after identity and income verification — without requiring the borrower to walk into a branch — closes that gap and gives Countybank's relationship team a warm, pre-qualified lead."
+    },
+    {
+      "title": "Local mortgage capability is real but invisible digitally",
+      "severity": "note",
+      "body": "Countybank operates a dedicated mortgage team, promotes in-house decision-making 'from start to finish,' and has built a branded Countybank Mortgage mobile app for iOS and Android. That is a meaningful investment for a $748M bank. The gap is that none of it is surfaced clearly on the website: no rates, no officer profiles linked from the mortgage page, and no clear path from 'I want to buy a home' to 'here is who will call me.' RAVEN's intake flow captures the borrower's details and routes the verified file to the right loan officer, giving the mortgage team a complete package instead of a contact form submission."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "Auto (lead form) + Mortgage (app/unclear) — 0 with instant verification",
+      "withRaven": "All 6 product lines, one branded front door, verified data at intake"
+    },
+    {
+      "dimension": "After-hours demand capture",
+      "today": "Lead form for auto; every other product is a dead end until branches open",
+      "withRaven": "Every borrower captured, identity and income verified, file queued for morning review"
+    },
+    {
+      "dimension": "Rate transparency",
+      "today": "Zero published rates on any product",
+      "withRaven": "Personalized rate estimate shown after verification — no branch visit required"
+    },
+    {
+      "dimension": "Auto loan application",
+      "today": "Multi-tab lead form, one-business-day callback to complete the process",
+      "withRaven": "Verified income and identity captured at submission; loan officer receives a complete file"
+    },
+    {
+      "dimension": "HELOC / personal line intake",
+      "today": "Contact Us link, then phone or branch visit",
+      "withRaven": "Self-serve digital application with property and income verification at intake"
+    },
+    {
+      "dimension": "Commercial / SBA intake",
+      "today": "Basic business info form, rep calls within one business day",
+      "withRaven": "Business financials, owner identity, and bank account verification captured before first call"
+    }
+  ],
+  "sources": "ecountybank.com (/, /personal/personal-loans, /personal/personal-loans/auto-loans.html, /personal/personal-loans/home-equity-line-of-credit-heloc.html, /personal/personal-loans/instant-cash-line-of-credit.html, /business/business-loans, /mortgage/mortgage-home.html, /applications/loan-application.html, /applications/commercial-application.html, /personal/personal-services/digital-banking.html, /about-us/locations-hours.html, /about-us/about-countybank.html, sitemap.xml). FDIC cert #9155. Tagline 'YOU CAN BANK ON US.' from homepage hero. Kasasa products and secure.ecountybank.com/countybankonlinebanking/ login URL pattern observed; Jack Henry inferred at moderate confidence based on Kasasa association. Reviewed October 2026. HMDA 2025 via FFIEC data browser (LEI 549300III1DMY3SLAW56); FDIC call report Q2 2026."
+}

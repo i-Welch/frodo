@@ -1,0 +1,113 @@
+{
+  "slug": "first-community-bank-sc",
+  "bankName": "First Community Bank",
+  "shortName": "First Community",
+  "auditDate": "October 2026",
+  "demoSlug": "first-community-bank-sc",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$2.38B"
+    },
+    {
+      "label": "Branches",
+      "value": "23 across SC and GA"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 5 (off-brand)"
+    },
+    {
+      "label": "Stock ticker",
+      "value": "FCCO (Nasdaq)"
+    }
+  ],
+  "summary": "First Community Bank runs 23 offices across the South Carolina Midlands, Upstate and Piedmont and the Augusta and Atlanta markets of Georgia, built on a relationship-banking model that has grown the bank to $2.38 billion since its 1995 founding, including the January 2026 acquisition of Signature Bank of Georgia. Mortgage is the only product that can be started online, and it hands the borrower off to a separate mortgage portal (firstcommunitysc.mymortgage-online.com) where rates read 'Call for Rates.' Consumer loans, auto and home equity route to a 'Request a Loan' contact form that tells borrowers not to share confidential information in it, and business lending routes to the same form. For a bank entering Sandy Springs and Augusta, where new borrowers compare banks online, the gap between its relationship-banking brand and a borrower's first click matters more than it did at home.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "'Apply Online' button routes to firstcommunitysc.mymortgage-online.com, a separate mortgage portal (ICE Encompass) off the bank's domain. Rates display as 'Call for Rates (800) 829-6372' rather than published figures.",
+      "status": "weak"
+    },
+    {
+      "channel": "Consumer loans",
+      "detail": "A 'Request a Loan' form at /contact/request-a-loan: a lead-capture page (name, contact details, loan type, branch, message) that warns borrowers not to include confidential information. Not a real application.",
+      "status": "missing"
+    },
+    {
+      "channel": "Home equity / HELOC",
+      "detail": "No apply button. HELOC is listed on the personal loans page with a 'Connect With Us' button that opens the same request-a-loan form; no rates or application.",
+      "status": "missing"
+    },
+    {
+      "channel": "Auto loans",
+      "detail": "Listed on the personal loans page with a 'Connect With Us' button to the request-a-loan form, or a call to (800) 829-6372. No online application.",
+      "status": "missing"
+    },
+    {
+      "channel": "Business lending (all lines)",
+      "detail": "All business loans, lines of credit, and commercial real estate route to the same request-a-loan form as consumer loans. No digital intake for any business product.",
+      "status": "missing"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Online banking via cibng.ibanking-services.com (FIS) for personal and firstcommunitysc.ebanking-services.com for Business+. Mobile app available on iOS and Android.",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "The loan request form is a callback, not an application",
+      "severity": "gap",
+      "body": "The primary digital path for consumer and business lending is a contact form that explicitly tells borrowers not to share confidential information, with no promised response time. That is a lead-capture widget, not a lending front door. A borrower who finds the bank at 7pm Friday through Google has no way to begin a verified application until Monday. At $2.38B with 23 branches and active metro competition from Augusta and Columbia credit unions and fintechs, every unattended after-hours inquiry is a lost file."
+    },
+    {
+      "title": "The one online application leaves the brand and hides its rates",
+      "severity": "friction",
+      "body": "Mortgage is the only product with a true online apply path, and it hands the borrower to firstcommunitysc.mymortgage-online.com, a separate mortgage portal (ICE Encompass) off the bank's domain. Once there, rates read 'Call for Rates,' meaning the borrower who clicked 'Apply Online' still cannot find out what their loan might cost. A bank whose tagline is 'See the difference a community banker can make' disappears behind a generic vendor screen at the single highest-stakes conversion moment."
+    },
+    {
+      "title": "Two metro growth markets, zero digital intake for business borrowers",
+      "severity": "gap",
+      "body": "First Community Bank has been expanding into the Augusta and Atlanta metro areas on the strength of its commercial banking relationships. Those markets attract business owners who expect to begin a commercial loan inquiry online, especially outside banker hours. With all business lines routed to a callback form that warns against sharing financial details, the bank cannot capture or qualify a business lead digitally. Every commercial prospect is a cold phone call waiting to happen."
+    },
+    {
+      "title": "FIS infrastructure is already in place for a native integration",
+      "severity": "note",
+      "body": "First Community Bank's digital banking stack runs on FIS: the consumer online banking portal is hosted on cibng.ibanking-services.com and the Remote Deposit Capture product runs on FIS OneTouch (dlmlr5.fisglobal.com). A white-label intake layer that verifies borrowers and syncs applications directly into the FIS core is an incremental addition to infrastructure the bank already operates, not a rip-and-replace. The gap is intake and verification, not the underlying platform."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "Mortgage only (off-brand, rates hidden)",
+      "withRaven": "Every product, one branded front door"
+    },
+    {
+      "dimension": "Consumer and business intake",
+      "today": "Contact form, no confidential data, no promised response time",
+      "withRaven": "Verified application in ~90 seconds, captured 24/7"
+    },
+    {
+      "dimension": "Brand experience",
+      "today": "Mortgage hands off to a separate portal domain",
+      "withRaven": "First Community branding end to end"
+    },
+    {
+      "dimension": "Identity / income / property",
+      "today": "Collected manually after a banker calls back",
+      "withRaven": "Verified automatically at intake"
+    },
+    {
+      "dimension": "Rate visibility",
+      "today": "All mortgage rates show 'Call for Rate'",
+      "withRaven": "Optional instant estimate from your rate card"
+    },
+    {
+      "dimension": "Into the core system",
+      "today": "Re-keyed by staff after the callback",
+      "withRaven": "Synced to FIS automatically"
+    }
+  ],
+  "sources": "firstcommunitybankers.com, formerly firstcommunitysc.com (/, /personal, /personal/loans, /personal/mortgages, /personal/mortgages/mortgages-products, /business, /business/business-lending, /contact/request-a-loan, /contact/open-account, /meet-your-team, /about, /locations, /mobile-deposits, /sitemap.xml); firstcommunitysc.mymortgage-online.com (ICE Encompass mortgage portal); cibng.ibanking-services.com and firstcommunitysc.ebanking-services.com (FIS online banking); dlmlr5.fisglobal.com (FIS OneTouch Remote Deposit Capture — confirms FIS core); FDIC cert #34047. Tagline 'See the difference a community banker can make.' from the live homepage hero. Core system inferred as FIS from FIS OneTouch RDC domain and online-banking-services.com hosting pattern. Founded 1995, HQ Lexington SC; 23 branches across SC/GA; stock ticker FCCO (Nasdaq). Signature Bank of Georgia acquisition closed January 8, 2026. Reviewed October 2026."
+}
