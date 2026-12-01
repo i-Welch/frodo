@@ -9,6 +9,8 @@ Measure whether the banks RAVEN works for can find it, then turn the gaps into a
 
 Background: `marketing/seo-aeo-playbook.md` (read its "Where we are" and "evidence" sections first). Authority, not on-page SEO, is the binding constraint, and third-party listicles and directories dominate AI citations for commercial queries. So this check tracks two things: whether our pages rank, and who ranks instead (the outreach targets).
 
+Branch before reading anything: `git fetch origin`, then `git checkout -b visibility/<YYYY-MM-DD> "$(bun automation/base-branch.ts visibility/)"`. It prints `origin/<newest open visibility/ PR branch>`, or `origin/master` when there is none: the previous run's PR may still be open, and stacking on it avoids conflicting with it (auto-publish merges the base first).
+
 ## 1. Run the queries
 
 Queries live in `marketing/visibility-queries.md` (one per line under `## Queries`; create the file from the seed list below if missing). For each query, run WebSearch and record:
@@ -51,7 +53,7 @@ community bank peer comparison tool
 
 ## 2. Log it
 
-Append one section to `marketing/visibility-log.md` (create with a short header if missing):
+Write this run's section to `marketing/visibility-log/<YYYY-MM-DD>.md` (one file per run; the previous run is the newest file in the folder):
 
 ```
 ## <YYYY-MM-DD>
@@ -62,18 +64,20 @@ Visible on <n> of <total> queries.
 Changes since last check: <queries gained or lost, in one or two lines>
 ```
 
+Step 3's new topics, "not added" notes and outreach targets go in the same file, below the table.
+
 ## 3. Turn gaps into topics
 
-Rewrite `marketing/topic-ideas.md` (replace, do not append) with up to five topics where a RAVEN article could realistically win: queries where we are absent but the results are weak (thin vendor pages, stale listicles, forum threads, no data-backed answer). For each:
+Topics live one per file in `marketing/topic-ideas/` (see `marketing/README.md`). Keep at most five open (unchecked) topics there in all, where a RAVEN article could realistically win: queries where we are absent but the results are weak (thin vendor pages, stale listicles, forum threads, no data-backed answer). Add each new topic as its own file, `marketing/topic-ideas/<YYYY-MM-DD>-<first-words-of-title>.md`, containing one line:
 
 ```
 - [ ] <working title> | type <article type # from /article> | target query: "<query>" | why winnable: <one line> | added <YYYY-MM-DD>
 ```
 
-Keep any unchecked item from the previous file that is still a gap; drop items that are now checked off or that we now rank for. Never propose topics that would require claims the data cannot support, and never propose a topic an existing article already covers (check `articles-index.ts`).
+List the open ones with `grep -l '^- \[ \]' marketing/topic-ideas/*.md`. Leave an unchecked topic that is still a gap as it is; one we now rank for, edit in place to `- [x] ... | dropped <YYYY-MM-DD>: <reason>`. Never delete topic files or edit checked ones. Never propose topics that would require claims the data cannot support, and never propose a topic an existing article already covers (check the titles in `dashboard/src/content/blog/*.md`). Note any gap you did not add, and why, in the log file.
 
-Also list, under `## Outreach targets`, the directories, listicles and publications that ranked for three or more queries: they are the off-site targets Isaac should prioritize (the playbook's off-site checklist).
+Also list in the log file, under `## Outreach targets`, the directories, listicles and publications that ranked for three or more queries: they are the off-site targets Isaac should prioritize (the playbook's off-site checklist).
 
 ## 4. Ship
 
-Branch `visibility/<YYYY-MM-DD>` from an up-to-date `master`, commit the three marketing files (`Visibility check <YYYY-MM-DD>: visible on <n>/<total>`), push, open a PR titled the same with the summary, the new topics, and the outreach targets in the body. **Auto mode only:** `gh pr edit <n> --add-label auto-publish`. These are internal files with no site change, so the PR only needs CI to pass.
+Commit on the `visibility/<YYYY-MM-DD>` branch: the log file, any new or edited topic files, and `visibility-queries.md` if it changed (`Visibility check <YYYY-MM-DD>: visible on <n>/<total>`). Push, then `gh pr create --label auto-publish` titled the same with the summary, the new topics, and the outreach targets in the body. Always add the label when opening the PR, in auto mode or not. These are internal files with no site change, so the PR only needs CI to pass.
