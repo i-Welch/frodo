@@ -1,0 +1,123 @@
+{
+  "slug": "oconee-federal",
+  "bankName": "Oconee Federal Savings and Loan Association",
+  "shortName": "Oconee Federal",
+  "auditDate": "October 2026",
+  "demoSlug": "oconee-federal",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$668M"
+    },
+    {
+      "label": "Branches",
+      "value": "8 (SC & GA)"
+    },
+    {
+      "label": "Online loan products",
+      "value": "Mortgage only"
+    },
+    {
+      "label": "Digital banking",
+      "value": "Fiserv"
+    }
+  ],
+  "summary": "Oconee Federal is a 100-year-old thrift built almost entirely around home lending: conventional fixed and ARM mortgages, construction-to-permanent, and lot/land loans. Its conforming mortgage products already have an online 'Apply Now' path, which is ahead of many peers. But the rest of the catalog falls off a cliff: HELOC, home equity, FHA/VA/USDA, and all commercial/SBA lending end at 'Contact Our Team' with a phone number. There is no verification layer behind any of it, so even the products you can start online still trigger a manual document chase. The opportunity is one branded, verify-as-you-go front door that covers every line and feeds clean, verified data into the core, rather than a mortgage app on one product and phone calls for everything else.",
+  "currentJourney": [
+    {
+      "channel": "Conforming mortgage (fixed/ARM)",
+      "detail": "Online 'Apply Now' portal from the mortgage page, ahead of peers, but no verification, so documents are chased manually after submission 'Apply Now' goes to ofedtest.mymortgage-online.com, an ICE Encompass Consumer Connect portal.",
+      "status": "weak"
+    },
+    {
+      "channel": "Construction-to-permanent",
+      "detail": "Online application available, but builder, lot, and income details are gathered the slow way after intake",
+      "status": "weak"
+    },
+    {
+      "channel": "Lot & land loans",
+      "detail": "Listed with special rates; application path is light and unverified",
+      "status": "weak"
+    },
+    {
+      "channel": "HELOC / Home equity",
+      "detail": "'Call us to discuss if a HELOC is right for you' only. No application, no after-hours capture",
+      "status": "missing"
+    },
+    {
+      "channel": "Government programs (FHA / VA / USDA)",
+      "detail": "Directed to call and speak with a lending professional",
+      "status": "missing"
+    },
+    {
+      "channel": "Commercial & SBA lending",
+      "detail": "Relationship-only. No digital intake at all",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Online banking enrollment exists, but new-account opening is effectively branch-driven",
+      "status": "weak"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Fiserv online + mobile banking, functional for current customers",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "You started digital on the hardest product, then stopped",
+      "severity": "gap",
+      "body": "Conforming mortgages can be started online, which is genuinely ahead of many community thrifts. But that progress dead-ends there. HELOC, home equity, government programs, and all commercial/SBA lending route to a phone number. The higher-velocity equity products that drive repeat relationships are exactly the ones with no apply button, so demand that arrives after hours has nowhere to go."
+    },
+    {
+      "title": "Online intake without verification is still a manual file",
+      "severity": "friction",
+      "body": "Even on the products you can apply for online, there is no identity, income, employment, or property verification at intake. Everything is collected afterward via document requests and VOE calls. The borrower fills out a form, then waits days while staff chase paper. The online form moved the lead online; it did not remove the work."
+    },
+    {
+      "title": "A mortgage-first balance sheet with a one-product front door",
+      "severity": "gap",
+      "body": "Oconee Federal's whole identity is home lending, yet borrowers can only self-serve the single most commoditized line. Construction, lot/land, and equity products, where local expertise actually differentiates you, are the ones hidden behind 'Contact Our Team.' That is leaving the differentiated, higher-margin demand to a phone tag loop."
+    },
+    {
+      "title": "The digital banking platform is already there to build on",
+      "severity": "note",
+      "body": "Existing customers bank through Fiserv. A white-label intake that verifies the borrower and syncs the application into the core is an incremental addition on top of infrastructure you already run and pay for, not a core conversion. The gap is intake and verification, not the platform."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "Conforming mortgage / construction / lot only",
+      "withRaven": "Every product, one front door"
+    },
+    {
+      "dimension": "HELOC & home equity",
+      "today": "'Contact Our Team' phone path",
+      "withRaven": "Start, verify, and price online"
+    },
+    {
+      "dimension": "Borrower effort",
+      "today": "Long form, then document uploads",
+      "withRaven": "Name, email, and a secure connect"
+    },
+    {
+      "dimension": "Identity / income / property",
+      "today": "Collected manually after the fact",
+      "withRaven": "Verified automatically in ~90 seconds"
+    },
+    {
+      "dimension": "Rate visibility",
+      "today": "None until a loan officer follows up",
+      "withRaven": "Optional instant estimate from your rate card"
+    },
+    {
+      "dimension": "Into the core system",
+      "today": "Re-keyed by staff",
+      "withRaven": "Synced to Fiserv automatically"
+    }
+  ],
+  "sources": "oconeefederal.com (/, /mortgage-lending, /locations, /online-banking, /who-we-are), Fiserv online-banking host. Oconee Federal Financial Corp (Nasdaq: OFED) earnings releases (~$668.2M total assets at 9/30/2026) and SEC EDGAR filings. FDIC BankFind cert #30111. NMLS #810392. Founded 1924, federal charter since 1991. Navy/white brand from the bank's logo and site. Reviewed October 2026."
+}

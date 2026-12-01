@@ -1,0 +1,1 @@
+| 2026-11-26 | 1 Institutional research drop | how-many-new-banks-opened-2026 | National 2026 de novo count from FDIC BankFind history (nine "New Institution" events, Jan 21-Sept 28), vs. Bauer, PCBB, American Banker and Banking Dive counts; Sept 30, 2026 call reports; FDIC pending list (Nov 17) and 2026 decisions |

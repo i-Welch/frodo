@@ -1,0 +1,123 @@
+{
+  "slug": "carolina-bank-trust",
+  "bankName": "Carolina Bank & Trust Co.",
+  "shortName": "Carolina Bank",
+  "auditDate": "October 2026",
+  "demoSlug": "carolina-bank-trust",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$845M"
+    },
+    {
+      "label": "Branches",
+      "value": "14 across 6 counties"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 6"
+    },
+    {
+      "label": "Digital banking",
+      "value": "Jack Henry (Banno)"
+    }
+  ],
+  "summary": "Carolina Bank & Trust modernized its existing-customer digital banking in February 2025, moving retail and business online banking onto Jack Henry's Banno platform. New-borrower intake did not keep pace. Only mortgages have an online application, and it lives on a separate third-party domain (carolinabanktrust.mymortgage-online.com). Home equity, HELOC, personal, auto and recreation, and all business and agricultural lending route to a branch or a loan officer, with no rates published anywhere. The bank's own copy says it best: 'applying is easy and can be done at any Carolina Bank branch location.' That is a 1936 promise on a 2026 channel. The platform to fix it is already in place; what is missing is a single branded, verify-as-you-go front door.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "Online application via a third-party portal (carolinabanktrust.mymortgage-online.com) on a separate domain, breaking brand continuity at the conversion moment",
+      "status": "weak"
+    },
+    {
+      "channel": "Home equity loan",
+      "detail": "'Your local Carolina Bank branch can assist you.' No apply button, no rates, calculator only",
+      "status": "missing"
+    },
+    {
+      "channel": "HELOC / personal line of credit",
+      "detail": "Listed under personal lending but no online application; branch or loan officer only",
+      "status": "missing"
+    },
+    {
+      "channel": "Personal loan",
+      "detail": "'Applying is easy and can be done at any Carolina Bank branch location.' No digital intake",
+      "status": "missing"
+    },
+    {
+      "channel": "Auto & recreation (boat, motor, RV)",
+      "detail": "'Loan officers can help you'; no application or after-hours capture",
+      "status": "missing"
+    },
+    {
+      "channel": "Business, commercial & agricultural",
+      "detail": "Relationship-manager driven; no online intake for any commercial or ag line",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Branch-based; no fully online new-account flow surfaced",
+      "status": "missing"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Jack Henry Banno (my.carolinabank.net), launched Feb 2025, modern and responsive",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Modern digital banking, but no digital front door for new loans",
+      "severity": "gap",
+      "body": "The Feb 2025 Banno launch gave existing customers a clean, responsive experience. New borrowers got none of it. Mortgage is the only line you can begin online; the faster, higher-volume consumer products (auto and recreation, personal, home equity, HELOC) and every commercial and agricultural line end at 'contact a loan officer' or 'apply at a branch.' Demand that arrives after 5pm or from out of market has nowhere to go."
+    },
+    {
+      "title": "The one online application leaves the brand",
+      "severity": "friction",
+      "body": "The mortgage 'Apply Now' path hands the borrower to carolinabanktrust.mymortgage-online.com, a third-party portal on a different domain with a different look. At the single most important conversion moment, a 90-year-old local brand becomes a generic vendor screen, on the bank's most complex and highest-stakes product."
+    },
+    {
+      "title": "You already run the platform to fix this",
+      "severity": "note",
+      "body": "Carolina Bank is on Jack Henry for core and digital banking (Banno). A white-label intake that verifies the borrower and syncs the application straight into the Jack Henry core is an incremental addition to a stack you already operate, not a rip-and-replace. The gap is intake and verification, not infrastructure."
+    },
+    {
+      "title": "Branch-first intake means manual verification on every file",
+      "severity": "friction",
+      "body": "Because intake is a branch visit or a phone call, identity, income, employment, and property get collected the slow way afterward: document requests, VOE calls, and appraisals chased one at a time. For the relocating EV-plant and contractor borrowers arriving in Florence, that is exactly the complex, time-consuming file the current process handles worst."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "Mortgage only (1 of 6)",
+      "withRaven": "Every product, one front door"
+    },
+    {
+      "dimension": "Brand experience",
+      "today": "Hands off to a third-party mortgage domain",
+      "withRaven": "Carolina Bank branding end to end"
+    },
+    {
+      "dimension": "Borrower effort",
+      "today": "Visit a branch or call a loan officer",
+      "withRaven": "Name, email, and a secure connect"
+    },
+    {
+      "dimension": "Identity / income / property",
+      "today": "Collected manually after the fact",
+      "withRaven": "Verified automatically in ~90 seconds"
+    },
+    {
+      "dimension": "Rate visibility",
+      "today": "No rates published anywhere online",
+      "withRaven": "Optional instant estimate from your rate card"
+    },
+    {
+      "dimension": "Into the core system",
+      "today": "Re-keyed by branch staff",
+      "withRaven": "Synced to Jack Henry automatically"
+    }
+  ],
+  "sources": "carolinabank.net (/, /about/about-us, /lending/home-loans/home-equity-loans, /lending/home-loans/mortgages, /lending/personal-lending/auto-loans, /lending/personal-lending/personal-loans, /new-online-banking); my.carolinabank.net (Banno); carolinabanktrust.mymortgage-online.com; FDIC BankFind cert #16723. Brand colors #1c4493 / #0b2545 / #c41137 and the Lato typeface were extracted from the site stylesheet. Reviewed June 2026."
+}

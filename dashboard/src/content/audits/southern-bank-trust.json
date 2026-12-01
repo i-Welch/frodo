@@ -1,0 +1,113 @@
+{
+  "slug": "southern-bank-trust",
+  "bankName": "Southern Bank and Trust Company",
+  "shortName": "Southern Bank",
+  "auditDate": "October 2026",
+  "demoSlug": "southern-bank-trust",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$5.68B"
+    },
+    {
+      "label": "Branches",
+      "value": "57 across NC and VA"
+    },
+    {
+      "label": "Online loan products",
+      "value": "2 of 6"
+    },
+    {
+      "label": "Efficiency ratio",
+      "value": "52.6% (1H 2026)"
+    }
+  ],
+  "summary": "Southern Bank and Trust runs $5.68 billion across 57 offices serving three distinct borrower economies: agricultural eastern North Carolina, military communities around Seymour Johnson AFB and Hampton Roads, and coastal vacation markets on the Outer Banks. It cut its efficiency ratio from 69.4% to 52.6% in two years and launched a new digital banking platform on October 19, 2026. Deposit accounts open online on a bank-branded site, the HELOC special has an \"Apply in Minutes\" button, and mortgages apply through a separate portal. Personal, auto, boat and RV loans, and all business and agricultural lending, still start with a phone number or a contact form. The next move is a single, branded, verify-as-you-go front door that handles the income of a pork farmer, a sergeant, and an Outer Banks vacation property buyer without treating them all the same.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "Online application through southernbank.mymortgage-online.com, a separate mortgage portal (ICE Encompass login), off the bank's main site",
+      "status": "weak"
+    },
+    {
+      "channel": "HELOC / Home equity",
+      "detail": "\"Apply in Minutes\" button on the HELOC special page, routed to a hosted application (mantl.com); phone and contact form also offered",
+      "status": "ok"
+    },
+    {
+      "channel": "Personal loans / Auto / Boat / RV",
+      "detail": "No apply button. Call 1.855.275.7226 or submit a contact form. No after-hours capture for the bank's highest-volume consumer products",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / Agricultural / Commercial",
+      "detail": "No digital intake. Business lending pages offer a \"Let's Talk\" contact form; operating lines, construction and commercial real estate start with a relationship manager",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Bank-branded online account opening at openaccount.southernbank.com for personal products; some pages still link a legacy portal on a 32-character third-party subdomain",
+      "status": "ok"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "New Southern Bank Digital platform launched October 19, 2026 (web and app), with personalized dashboards and credit score access",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "The margin did the first 17 points; throughput has to do the next ones",
+      "severity": "gap",
+      "body": "The efficiency ratio fell from 69.4% (Q1 2024) to 52.6% (1H 2026) mostly because net interest income grew 24% in the first half of 2026 against about 7% expense growth. Margin gains stop when rates and deposit costs move. The next gains come from closing more loans with the same 603 people, and that starts at intake."
+    },
+    {
+      "title": "Three borrower economies, consumer and business loans still start by phone",
+      "severity": "gap",
+      "body": "A pork farmer in Duplin County has seasonal income. A sergeant at Seymour Johnson has base pay plus BAH plus BAS. An Outer Banks vacation buyer has rental income. For personal and business loans, all three are told to call or fill out a contact form. A verify-as-you-go intake handles all three income types at the point of application and hands the loan officer a complete, verified package instead of a callback request."
+    },
+    {
+      "title": "The digital launch covers existing customers, not new borrowers",
+      "severity": "friction",
+      "body": "Southern Bank Digital, launched October 19, 2026, upgrades banking for customers the bank already has. Deposit and HELOC applications already moved online. Personal, auto and business lending are the remaining products where a new borrower cannot start an application at 9 p.m."
+    },
+    {
+      "title": "Military income verification is the highest-complexity gap in the portfolio",
+      "severity": "friction",
+      "body": "Southern Bank has offices near Seymour Johnson AFB and across Hampton Roads, yet made 8 VA loans out of 1,557 home loans in 2025 (HMDA). Active-duty borrowers have income that manual verification handles worst: base pay, BAH, BAS and special duty pay appear on a Leave and Earnings Statement, not a standard pay stub, and PCS moves create gaps that look like job changes. Automated income verification closes these files in hours instead of days."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "Mortgage and HELOC (2 of 6)",
+      "withRaven": "Every product, one branded front door"
+    },
+    {
+      "dimension": "Income verification",
+      "today": "Manual document request after first contact",
+      "withRaven": "Farm, military, and rental income verified automatically at intake"
+    },
+    {
+      "dimension": "Brand experience",
+      "today": "Mortgage hands off to a separate portal",
+      "withRaven": "Southern Bank branding from first click to verified file"
+    },
+    {
+      "dimension": "Account opening",
+      "today": "Branded site live; legacy third-party link still on some pages",
+      "withRaven": "One branded, mobile-first path from every page"
+    },
+    {
+      "dimension": "After-hours demand",
+      "today": "Call 1.855.275.7226 or a contact form for consumer and business loans",
+      "withRaven": "Captured, verified, and queued for the morning pipeline"
+    },
+    {
+      "dimension": "Agricultural / commercial intake",
+      "today": "Relationship manager call, then document chase",
+      "withRaven": "Business + owner data and financial verification captured up front"
+    }
+  ],
+  "sources": "southernbank.com (/, /business/, /personal/personal-loans/, /home-loans/southern-bank-heloc/, executive officers page, Southern Bank Digital launch notice), openaccount.southernbank.com (account opening), southernbank.mymortgage-online.com (mortgage portal), FDIC BankFind and API cert #15359 (financials Q1 2024 to Q2 2026), HMDA 2025 via FFIEC data browser (LEI 5493000XJFWT2H46HI07). Reviewed October 2026."
+}

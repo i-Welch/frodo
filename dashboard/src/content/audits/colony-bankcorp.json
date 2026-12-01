@@ -1,0 +1,118 @@
+{
+  "slug": "colony-bankcorp",
+  "bankName": "Colony Bank",
+  "shortName": "Colony",
+  "auditDate": "October 2026",
+  "demoSlug": "colony-bankcorp",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$3.6B"
+    },
+    {
+      "label": "Locations",
+      "value": "33 (GA, FL)"
+    },
+    {
+      "label": "Online loan applications",
+      "value": "4 of 6"
+    },
+    {
+      "label": "Digital banking",
+      "value": "Fiserv"
+    }
+  ],
+  "summary": "Colony Bank runs a modern Fiserv digital-banking stack for existing customers, but its self-serve front door for new lending is partial and fragmented. Mortgage and personal loans can be started online, yet each hands the borrower off to a different third-party domain with a different look. Auto, boat/RV/ATV, and home equity are marketing pages that end at 'see loan details' or a call to a lender, and business/SBA lending routes to a specialty team with no digital intake. Across a 33-office footprint spanning Georgia, Alabama, and north Florida, that means high-intent demand scatters across vendor portals or stalls at a phone call. The platform to do better is already in place; what is missing is one branded, verify-as-you-go intake. Update, November 2026: Colony completed its acquisition of First Reliance Bancshares on November 1, 2026, creating a bank of about $5 billion across Alabama, Florida, Georgia and South Carolina.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "Mortgage intake is split: mortgage.colonybank.com runs on Maxwell, while loan-officer 'Apply Now' links go to colonybank.mymortgage-online.com, an ICE Encompass Consumer Connect portal.",
+      "status": "weak"
+    },
+    {
+      "channel": "Personal loans",
+      "detail": "Online application, but on yet another vendor domain (colonybank.loanwebcenter.com), breaking brand continuity",
+      "status": "weak"
+    },
+    {
+      "channel": "Auto / Boat / RV / ATV",
+      "detail": "Auto and boat/RV/ATV pages have 'Apply Now' buttons that hand off to colonybank.loanwebcenter.com, a Finastra Mortgagebot portal, the same third-party portal as personal loans.",
+      "status": "weak"
+    },
+    {
+      "channel": "Home equity / HELOC",
+      "detail": "Product page exists but has no online application; routes to contacting a lender",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / SBA / USDA",
+      "detail": "Routed to the Small Business Specialty Lending team; no digital intake",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "'Open an Account' goes to apply.colony.bank, an online account opening flow on the Prelim platform.",
+      "status": "weak"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Fiserv digital banking at digitalbanking.colony.bank, modern web + mobile apps",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Lending intake is split across four different platforms",
+      "severity": "friction",
+      "body": "A borrower who wants a mortgage lands on mortgage.colonybank.com; one who wants a personal loan lands on colonybank.loanwebcenter.com; everything else routes to a phone call. At the highest-intent moment, the customer leaves Colony's brand for a generic vendor screen, and there is no single place that knows the borrower across products."
+    },
+    {
+      "title": "The fastest, highest-volume consumer products have no apply button",
+      "severity": "gap",
+      "body": "Auto, boat/RV/ATV, and home equity are the quick-decision products a community bank wins on, yet each is a marketing page that ends at 'see loan details' or contact a lender. Demand that arrives at 9pm on a phone has nowhere to go, which is exactly where abandonment happens."
+    },
+    {
+      "title": "You already own the platform to fix this",
+      "severity": "note",
+      "body": "Colony runs Fiserv for digital banking (online banking is, Fiserv's platform). A white-label intake that syncs verified applications straight into the Fiserv core is an incremental addition to a stack you already run, not a rip-and-replace. The gap is intake and verification, not infrastructure."
+    },
+    {
+      "title": "Complex Southeast borrowers get verified the slow way",
+      "severity": "friction",
+      "body": "With intake split across vendor portals and phone calls, identity, income, employment, and property are collected after the fact. For Colony's agricultural and small-business borrowers (FSA payments, crop insurance, multi-entity income, SBA/USDA files) that means manual document chase and VOE calls per file, which scales linearly with the growth Colony is pursuing."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "Mortgage, personal, auto/boat and deposits (4 of 6), across four vendors, on separate domains",
+      "withRaven": "Every product, one front door"
+    },
+    {
+      "dimension": "Brand experience",
+      "today": "Hands off to multiple third-party domains",
+      "withRaven": "Colony branding end to end"
+    },
+    {
+      "dimension": "Borrower effort",
+      "today": "Long forms + document uploads per vendor",
+      "withRaven": "Name, email, and a secure connect"
+    },
+    {
+      "dimension": "Identity / income / property",
+      "today": "Collected manually after the fact",
+      "withRaven": "Verified automatically in ~90 seconds"
+    },
+    {
+      "dimension": "Rate visibility",
+      "today": "None until a lender follows up",
+      "withRaven": "Optional instant estimate from your rate card"
+    },
+    {
+      "dimension": "Into the core system",
+      "today": "Re-keyed by staff",
+      "withRaven": "Synced to Fiserv automatically"
+    }
+  ],
+  "sources": "colony.bank (/personal/lending, /about-us, /digital-banking/online-banking); mortgage.colonybank.com and colonybank.loanwebcenter.com application hand-offs; digitalbanking.colony.bank on the secureinternetbank.com root domain (Fiserv online banking platform); 2026 Colony Bank logo and theme CSS for brand colors (#840029 crimson, #e9bc55 gold, #25333e slate-navy); FDIC BankFind cert #22257; Colony Bankcorp (NYSE: CBAN) investor relations. Reviewed October 2026."
+}
