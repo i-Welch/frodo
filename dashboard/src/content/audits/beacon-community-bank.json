@@ -1,0 +1,113 @@
+{
+  "slug": "beacon-community-bank",
+  "bankName": "Beacon Community Bank",
+  "shortName": "Beacon Community",
+  "auditDate": "October 2026",
+  "demoSlug": "beacon-community-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$982M"
+    },
+    {
+      "label": "Branches",
+      "value": "6 Lowcountry locations"
+    },
+    {
+      "label": "Online loan products",
+      "value": "0 of 6"
+    },
+    {
+      "label": "Core / digital banking",
+      "value": "Jack Henry (Banno)"
+    }
+  ],
+  "summary": "Update, October 2026: Beacon merged with Coastal Carolina National Bank on October 1, 2026, and the combined bank takes the name Beacon Bank, N.A. in March 2027. The figures below are as of June 2026, before the merger. Beacon Community Bank is a $982M Lowcountry-focused community bank built on a straightforward promise: local decisions, personal service, face-to-face relationships. That philosophy is consistent from the homepage down to the loans section, where every product — mortgage, HELOC, personal and auto loans, business lines, and SBA financing — ends at the same CTA: 'Please contact a branch manager or visit one of our convenient locations.' There is no online loan application of any kind on beacon.bank, not even an off-brand vendor portal. Digital banking is handled well via a Jack Henry Banno mobile app, but the lending intake layer is entirely phone-and-branch, meaning the bank has no way to capture a Lowcountry borrower who shops after 5pm or on a weekend. The bank now operates as Beacon Community Bank, a division of Coastal Carolina National Bank, and its systems convert to CCNB's in early 2027, so the platform details below may change.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "Marketing page with loan officer bios and two calculators (payment and qualifier); no apply button. CTA: 'Contact a mortgage lender today!.' Borrower must call (843) 936-5100 or visit a branch.",
+      "status": "missing"
+    },
+    {
+      "channel": "HELOC / Home equity",
+      "detail": "Product page with HELOC and term loan options plus two calculators; no apply button. CTA: 'Please contact a branch manager or visit one of our convenient locations to decide how a Home Equity can help you.' Rates available only on inquiry.",
+      "status": "missing"
+    },
+    {
+      "channel": "Personal / auto / boat / RV loans",
+      "detail": "Four product categories listed (unsecured, CD-secured, auto/light truck, boat/RV); no apply button anywhere. CTA: 'Please contact a branch manager or visit one of our convenient locations to discuss your financing needs.'",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / commercial lending",
+      "detail": "Equipment loans, CRE, business lines, and SBA all marketed with no digital intake. SBA page explicitly tells borrowers to 'contact one of our Bankers for the latest Program information, forms and templates.'",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account / checking",
+      "detail": "Four checking products described; no online account-opening button. New customers must call or visit. No off-brand portal, but also no self-serve path of any kind.",
+      "status": "missing"
+    },
+    {
+      "channel": "Digital / mobile banking",
+      "detail": "Banno-powered mobile app (Beacon Community Mobile) on iOS and Google Play; full feature set: transfers, bill pay, mobile deposit, card controls, bank-to-bank transfers. Solid for existing customers.",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Zero online loan intake across every product line",
+      "severity": "gap",
+      "body": "Beacon Community Bank has no online loan application for any product. Mortgage, HELOC, personal loans, auto, boat/RV, business lines, and SBA all end at a phone number or a 'contact a banker' link. The bank does not use a third-party vendor portal as a bridge — there simply is no digital path. A borrower who wants to start a loan at 9pm on a Saturday has nowhere to go. At roughly 1,450 loan originations per year across consumer, mortgage, and commercial channels, every borrower currently requires a human touchpoint to begin."
+    },
+    {
+      "title": "The Banno stack is ready; the intake layer is the gap",
+      "severity": "note",
+      "body": "Beacon already runs Jack Henry with a Banno-built mobile app and digital banking. The infrastructure for a connected lending experience is in place. What is missing is the front-end intake: a borrower-facing application layer that collects identity, income, and property data before the first loan officer conversation. This is an incremental addition to a stack Beacon already operates — not a rip-and-replace — and Jack Henry's ecosystem includes pre-built sync paths for verified application data."
+    },
+    {
+      "title": "After-hours demand goes uncaptured in a growing market",
+      "severity": "gap",
+      "body": "Charleston is one of the fastest-growing MSAs in the Southeast. New residents, relocating professionals, and first-time homebuyers routinely shop for mortgages and personal loans outside business hours. Beacon's phone-first model means every borrower who searches on a weeknight or weekend hits a dead end. A verified digital intake captures that demand, queues it for the morning pipeline, and hands the loan officer a complete file rather than a blank lead — without changing how Beacon makes credit decisions."
+    },
+    {
+      "title": "No rate transparency until a lender calls back",
+      "severity": "friction",
+      "body": "The mortgage page links to calculators but publishes no rates; the HELOC page notes variable rates without a figure; all other products have no rate signal at all. A competing bank or credit union with published rates and an online application wins the information-gathering shopper before Beacon even gets a call. Even a soft 'rates starting at' teaser alongside a 'get started' intake form would change the competitive dynamic for in-market borrowers."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "0 of 6 — every product requires a phone call or branch visit",
+      "withRaven": "All 6 products available as a single, branded digital intake"
+    },
+    {
+      "dimension": "After-hours borrower capture",
+      "today": "No path — evenings and weekends generate zero leads",
+      "withRaven": "Verified applications captured 24/7, queued for the morning pipeline"
+    },
+    {
+      "dimension": "Time to first verified file",
+      "today": "Days: call back, document request, manual chase",
+      "withRaven": "~90 seconds: identity, income, employment, and property verified at intake"
+    },
+    {
+      "dimension": "Rate visibility",
+      "today": "None published — borrower must call to learn any rate",
+      "withRaven": "Optional instant estimate from your rate card, shown in-flow"
+    },
+    {
+      "dimension": "Loan officer workload",
+      "today": "Every borrower interaction starts from zero; officer collects all data manually",
+      "withRaven": "Officer receives a complete, verified package — ready to underwrite"
+    },
+    {
+      "dimension": "Core system sync",
+      "today": "Manual re-keying into Jack Henry after a phone intake",
+      "withRaven": "Verified application data synced directly into Jack Henry"
+    }
+  ],
+  "sources": "beacon.bank (/, /personal/lending/vehicles-and-personal-loans, /personal/lending/home-equity, /personal/lending/digital-banking, /personal/banking/checking, /business/lending/sba, /connect/who-we-are, /community/our-story), onlinebanking.beacon.bank (Jack Henry Banno digital banking portal), FDIC BankFind cert #59106. Site footer confirms 'Created by Banno, a Jack Henry & Associates company.' Tagline 'We'll give you every reason to love your bank for the very first time.' from the live who-we-are page. Bank founded 2017, opened 2018 as South Carolina's first new bank in nearly a decade; 6 Lowcountry branches confirmed via bankbranchlocator.com and Yelp listings (June 2026). 76 employees per DepositAccounts (December 2025). Brand colors inferred from site aesthetic and naming (lighthouse/beacon nautical motif); exact hex codes not exposed in rendered content. Reviewed October 2026."
+}

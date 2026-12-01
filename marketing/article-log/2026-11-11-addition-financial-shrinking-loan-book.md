@@ -1,0 +1,1 @@
+| 2026-11-11 | 6 Credit union deep dive | addition-financial-shrinking-loan-book | Addition Financial Credit Union, Lake Mary, FL (NCUA charter 68702), one year after the Envision CU merger; Sept 30, 2026 call report |

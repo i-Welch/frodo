@@ -1,0 +1,1 @@
+| 2026-11-18 | 6 Credit union deep dive | community-first-51-million-georgia-bank | Community First Credit Union of Florida, Jacksonville, FL (NCUA charter 67290): First Southern Bank acquisition closed Oct 2, 2026 |

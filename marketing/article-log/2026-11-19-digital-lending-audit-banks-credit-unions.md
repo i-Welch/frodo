@@ -1,0 +1,1 @@
+| 2026-11-19 | 1 Institutional research drop | digital-lending-audit-banks-credit-unions | Digital lending audit data: 32 Southeast banks and credit unions (bank-audits.json currentJourney grades, fingerprinted Oct 2026, 6 re-checked Nov 18) |

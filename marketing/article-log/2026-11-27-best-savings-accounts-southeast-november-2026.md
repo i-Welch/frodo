@@ -1,0 +1,1 @@
+| 2026-11-27 | 9 Product scorecard | best-savings-accounts-southeast-november-2026 | Savings scorecard launch: 39 accounts (fintechs, big five, 24 SC/NC/GA/FL locals) from /scorecards/savings, verified 2026-11-26 |

@@ -1,0 +1,113 @@
+{
+  "slug": "first-palmetto-bank",
+  "bankName": "First Palmetto Bank",
+  "shortName": "First Palmetto",
+  "auditDate": "October 2026",
+  "demoSlug": "first-palmetto-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$1.10B"
+    },
+    {
+      "label": "Branches",
+      "value": "22 across SC"
+    },
+    {
+      "label": "Online loan products",
+      "value": "0 of 7"
+    },
+    {
+      "label": "Founded",
+      "value": "1904 (est. 122 years)"
+    }
+  ],
+  "summary": "First Palmetto Bank has zero online loan applications across its entire product line. Every mortgage product (traditional, balloon, ARM, HELOC, construction-to-permanent, bridge, second mortgage), every personal loan, every vehicle loan, and every business loan ends at the same three options: call 1.888.413.BANK, submit a contact form, or visit one of 22 branches. The mortgage section offers a lead-capture information request form at /mortgage-information-form, but this is not an application: it collects a name and question and routes to a banker. With $1.10B in assets, 22 locations spanning four SC regions, and Newsweek Best Small Bank recognition three years running (2021-2023), the bank has strong market presence; what it lacks is any after-hours digital capture. A borrower who finds First Palmetto at 9 PM on a Saturday has nowhere to go.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage (all 7 types)",
+      "detail": "No online application. Every mortgage product page (traditional, balloon, ARM, HELOC, bridge, construction-to-permanent, second mortgage) has a single CTA: 'I'd like more information' routing to a lead-capture form at /mortgage-information-form. No application is taken online.",
+      "status": "missing"
+    },
+    {
+      "channel": "Personal loans",
+      "detail": "HELOC, second mortgage, bridge, lot loans, collateralized, and unsecured loans are all listed with no apply button. CTAs are 'Contact Us,' 'Visit an Office,' or 'Give us a call.' Zero after-hours capture on the bank's highest-volume consumer products.",
+      "status": "missing"
+    },
+    {
+      "channel": "Vehicle loans",
+      "detail": "Auto and recreational vehicle loans are marketed but have no digital application. The page directs to 'Contact Us' or 'Visit an Office.' A borrower shopping on a Saturday evening has no path forward.",
+      "status": "missing"
+    },
+    {
+      "channel": "Business loans",
+      "detail": "Commercial real estate, lines of credit, term loans, construction, and letters of credit all route to 'Find a Banker' or 'Call 1.888.413.BANK.' No digital intake exists for any business lending product.",
+      "status": "missing"
+    },
+    {
+      "channel": "Online and mobile banking",
+      "detail": "Existing customers access accounts via firstpalmetto.onlinebank.com (personal) and web13.secureinternetbank.com (commercial). Mobile app is available on iOS and Android. Zelle, mobile deposit, and ACH/wire services are offered. This channel works for existing customers.",
+      "status": "ok"
+    },
+    {
+      "channel": "Mortgage lead form",
+      "detail": "A contact/information request form at /mortgage-information-form exists, but it is a lead form, not a loan application. It captures interest and routes to a mortgage banker. No income, asset, or employment data is collected. No decision or next step is provided to the borrower.",
+      "status": "weak"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Not one loan product has an online application",
+      "severity": "gap",
+      "body": "Across seven mortgage types, personal loans, vehicle loans, and five business loan categories, First Palmetto has no digital application path. A borrower can read about every product on a well-maintained, mobile-friendly site, then hit a dead end: 'call us' or 'visit a branch.' For a bank serving four SC regions from the Upstate to the Coast, that dead end is also a competitor acquisition moment. Any credit union or fintech that offers a 3 AM apply button wins by default."
+    },
+    {
+      "title": "The 'mortgage information form' creates a false sense of progress",
+      "severity": "friction",
+      "body": "The mortgage section's primary CTA says 'I'd like more information' and routes to a lead-capture form. A borrower who clicks this expecting to begin an application instead fills out a contact form and waits for a banker to call back during business hours. The gap between borrower expectation (start my application) and actual outcome (I'm on a callback list) is where high-intent borrowers shop the competition. With 511 estimated mortgage originations per year, even a 5% improvement in captured demand is meaningful."
+    },
+    {
+      "title": "The bank's community positioning creates a differentiation opportunity, not a liability",
+      "severity": "note",
+      "body": "First Palmetto's identity is built on 122 years of South Carolina relationships, a network of regional mortgage bankers covering Midlands, Upstate, and the Coast, and Newsweek's Best Small Bank recognition three years running. This positioning is entirely compatible with a branded digital intake that hands a complete, verified file to a local mortgage banker rather than replacing that banker. The story writes itself: 'Start in 3 minutes, close with someone who knows your market.'"
+    },
+    {
+      "title": "Commercial banking uses a separate vendor domain that splits the customer experience",
+      "severity": "friction",
+      "body": "Business customers access online banking via web13.secureinternetbank.com, a generic domain that shares infrastructure with many other community banks. Personal and small business customers use firstpalmetto.onlinebank.com. Neither is a trust-building URL on a first encounter. A business borrower who finds the bank online, gets pointed to web13.secureinternetbank.com for commercial banking, and sees no digital path for their loan has three reasons to look elsewhere before they pick up the phone."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "0 of 7 loan categories",
+      "withRaven": "Every product, one branded front door on firstpalmetto.com"
+    },
+    {
+      "dimension": "Mortgage borrower experience",
+      "today": "Lead form, then wait for a callback during business hours",
+      "withRaven": "Verified application handed to a local mortgage banker, ready to close"
+    },
+    {
+      "dimension": "After-hours demand capture",
+      "today": "Zero — call 1.888.413.BANK or visit a branch",
+      "withRaven": "Captured, identity verified, income pulled, queued for 8 AM pipeline"
+    },
+    {
+      "dimension": "Income and employment verification",
+      "today": "Manual document request after first banker contact",
+      "withRaven": "Automated at intake via Truework and Plaid, 90-second turnaround"
+    },
+    {
+      "dimension": "Brand experience",
+      "today": "Vendor domains for commercial banking; no application at all for lending",
+      "withRaven": "First Palmetto branding from first click through verified file delivery"
+    },
+    {
+      "dimension": "Into the core system",
+      "today": "Bankers re-key data from lead forms and phone notes",
+      "withRaven": "Verified data synced to the bank's core automatically, no re-keying"
+    }
+  ],
+  "sources": "firstpalmetto.com (/, /mortgage, /mortgage/borrow/traditional-mortgages, /mortgage-information-form, /mortgage/bankers, /personal/borrow/personal-loans, /personal/borrow/vehicle-loans, /business/loans, /locations, /about, sitemap.xml), firstpalmetto.onlinebank.com (personal online banking portal), web13.secureinternetbank.com (commercial banking portal — Fiserv-hosted online banking (secureinternetbank.com); core not confirmed. Tagline 'Serving South Carolina since 1904' from live homepage. Core inferred as Jack Henry from EBC_EBC1151 portal path and secureinternetbank.com domain pattern (moderate confidence). Reviewed October 2026."
+}

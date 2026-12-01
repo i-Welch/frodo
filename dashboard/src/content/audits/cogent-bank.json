@@ -1,0 +1,93 @@
+{
+  "slug": "cogent-bank",
+  "bankName": "Cogent Bank",
+  "shortName": "Cogent",
+  "auditDate": "October 2026",
+  "demoSlug": "cogent-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "$2.45B"
+    },
+    {
+      "label": "Branches",
+      "value": "11 (Central & South Florida)"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 5 (mortgage)"
+    },
+    {
+      "label": "ROE",
+      "value": "23.54%"
+    }
+  ],
+  "summary": "Cogent Bank runs a Specialty Lending Group that doubled loan commitments from $100M to $200M in 2021 and makes SBA loans through a team of named specialists. Mortgage is the one product with a real online application, reached through each loan officer's \"Apply Here\" link to an ICE Encompass portal. Specialty lending, SBA, personal, and business lending all end at a phone call or a named specialist's contact info, and the site's account-opening form is a scheduling request, not a self-serve application.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "Each mortgage loan officer's profile has an \"Apply Here\" link to an ICE Encompass Consumer Connect application at edocs.cogentbank.net; the main mortgage page itself directs to phone or branch",
+      "status": "ok"
+    },
+    {
+      "channel": "Specialty / SBA lending",
+      "detail": "SBA page lists four named specialists with direct contact info; primary CTA is \"Contact Us Now\"",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / commercial lending",
+      "detail": "CRE, business lines of credit, and term loans listed with no online application; branch/phone contact only",
+      "status": "missing"
+    },
+    {
+      "channel": "Personal / consumer loans",
+      "detail": "Listed under personal banking with no apply-now or online form found",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "A web form exists, but it's an appointment-request form: name, contact info, and a preferred time. A rep contacts you within one business day, no identity verification or funding step online",
+      "status": "weak"
+    }
+  ],
+  "findings": [
+    {
+      "title": "A fast-growing specialty lender with no fast digital front door",
+      "severity": "gap",
+      "body": "The Specialty Lending Group's growth depends on speed to compete for $1M-$15M deals. Every one of those deals starts with a phone call today. Automated identity, income, and asset verification lets underwriters spend time on the specialty-credit analysis that differentiates the deal, instead of the document chase before it."
+    },
+    {
+      "title": "SBA deals go to whoever closes fastest",
+      "severity": "gap",
+      "body": "SBA brokers route deals to whichever lender can close quickest. Cogent's SBA page lists four named specialists and a phone number; there is no application to start a file before that first call happens."
+    },
+    {
+      "title": "The account-opening form isn't actually an application",
+      "severity": "friction",
+      "body": "The \"Open a New Personal Account\" page collects contact info and an appointment preference, then promises a callback within one business day. There is no identity verification or funding step online, for either personal or business accounts."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "1 of 5 (mortgage, via loan-officer links)",
+      "withRaven": "Every product, one front door"
+    },
+    {
+      "dimension": "Account opening",
+      "today": "Appointment-request form, callback next business day",
+      "withRaven": "Self-serve, verified in ~90 seconds"
+    },
+    {
+      "dimension": "SBA / specialty deal intake",
+      "today": "Phone call to a named specialist",
+      "withRaven": "Online start, verified identity and financials before the call"
+    },
+    {
+      "dimension": "After-hours demand",
+      "today": "No path until the next business day",
+      "withRaven": "Captured, verified, and queued immediately"
+    }
+  ],
+  "sources": "cogentbank.com (personal/, business/, sba-lending/, open-a-new-personal-account/, reviewed August 2026, rechecked October 2026); FDIC BankFind cert #34908. Digital banking login observed at a white-label \"Flex\" domain; core vendor not positively identified."
+}

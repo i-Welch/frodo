@@ -1,0 +1,113 @@
+{
+  "slug": "united-bank",
+  "bankName": "United Bank",
+  "shortName": "United Bank",
+  "auditDate": "October 2026",
+  "demoSlug": "united-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$34.2B"
+    },
+    {
+      "label": "States",
+      "value": "WV, VA, OH, MD, PA, NC, SC, GA"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 6 (mortgage, via loan officer pages)"
+    },
+    {
+      "label": "Parent",
+      "value": "United Bankshares (UBSI)"
+    }
+  ],
+  "summary": "United Bank is the primary banking subsidiary of United Bankshares, a $34.2 billion Mid-Atlantic regional expanding aggressively into the Southeast. Its mortgage application starts from individual loan officer pages and hands off to SimpleNexus, with no automated verification visible: borrowers submit and then wait for manual document collection to begin. Personal and auto lending have no online application, HELOC has no standalone application path, and commercial is entirely relationship-based. The bank's Charlotte, NC office targets a market where Bank of America, Truist, and Wells Fargo set the digital baseline.",
+  "currentJourney": [
+    {
+      "channel": "Mortgage",
+      "detail": "The mortgage page offers 'Find a Mortgage Loan Officer'; 'Apply Now' links on individual loan officer pages go to a SimpleNexus (nCino) application. No automated income or property verification is visible.",
+      "status": "weak"
+    },
+    {
+      "channel": "Personal / Consumer",
+      "detail": "No online application or form. The personal and auto loans page says to contact a local office, call 800.327.9862 or send an email; auto loan paperwork can be completed at participating dealers.",
+      "status": "missing"
+    },
+    {
+      "channel": "HELOC / Home Equity",
+      "detail": "No standalone online application path; requires calling or visiting a branch",
+      "status": "missing"
+    },
+    {
+      "channel": "Business / Commercial",
+      "detail": "Relationship banking model; all commercial intake begins with a relationship manager",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Online account opening available, on a third-party host (b051900395.account-open.online-banking-services.com) rather than the bank's own domain.",
+      "status": "weak"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Online and mobile banking fully functional",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "Apply button without verification is a half-built front door",
+      "severity": "gap",
+      "body": "United Bank has an online mortgage application, which is better than most community banks, but the verification step that follows is still manual: a document request email, a VOE call, a days-long wait. The application is a lead form with extra steps. RAVEN replaces that follow-up cycle by verifying income, identity, employment, and assets in 90 seconds at the point of submission, so the loan officer receives a complete, verified file rather than a list of documents to chase."
+    },
+    {
+      "title": "HELOC and commercial are phone-only for a $34.2B bank",
+      "severity": "gap",
+      "body": "With $34.2 billion in assets across eight states, United Bank's HELOC and commercial lending products have no digital intake path. In the Charlotte MSA, where the bank is actively growing, borrowers comparing home equity options will find Truist and Bank of America with digital applications and instant decisions. A regional bank competing in Charlotte without a HELOC apply button is not competing for the transaction-first borrower at all."
+    },
+    {
+      "title": "Charlotte expansion is the digital strategy inflection point",
+      "severity": "note",
+      "body": "United Bank's move into Charlotte, NC is its highest-profile bet on Southeast growth. Charlotte is one of the fastest-growing large metros in the country, and United competes there with Bank of America and Truist, both headquartered in the city, and Wells Fargo's large East Coast operation. In that market, a borrower expects to start a loan online."
+    },
+    {
+      "title": "Seven-state footprint needs one intake standard",
+      "severity": "friction",
+      "body": "United Bankshares operates across WV, VA, OH, MD, PA, NC, SC, and GA, eight states with different in-migration patterns, income profiles, and borrower expectations. A bank-branded white-label intake layer that handles all income types, syncs to the existing FIS core, and delivers a consistent borrower experience across markets is the infrastructure that scales with the bank's geographic ambition rather than with its branch headcount."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Mortgage verification",
+      "today": "Apply button followed by manual document chase",
+      "withRaven": "Identity, income, and property verified at submission; file ready for underwriting"
+    },
+    {
+      "dimension": "HELOC intake",
+      "today": "No online path; phone or branch required",
+      "withRaven": "Apply online with equity and income verified in minutes"
+    },
+    {
+      "dimension": "Products you can start online",
+      "today": "2 of 6 (mortgage and personal, partial)",
+      "withRaven": "Every product, one branded front door on bankwithunited.com"
+    },
+    {
+      "dimension": "Charlotte acquisition",
+      "today": "Digital-first borrowers find phone-only intake",
+      "withRaven": "Compete with BofA and Truist on digital experience at first touch"
+    },
+    {
+      "dimension": "Core sync",
+      "today": "Manual re-keying into FIS after application",
+      "withRaven": "Verified file delivered to FIS via API, no double entry"
+    },
+    {
+      "dimension": "After-hours capture",
+      "today": "HELOC and commercial go to voicemail",
+      "withRaven": "Borrower verified and file queued regardless of time"
+    }
+  ],
+  "sources": "bankwithunited.com (homepage, /mortgage, /personal-banking, /business-banking, /about), FDIC BankFind cert #22858, United Bankshares 10-K (FY2025), HMDA 2024 public data, MBA Quarterly Mortgage Bankers Performance Report (2025). Reviewed June 2026."
+}

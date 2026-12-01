@@ -1,0 +1,1 @@
+| 2026-11-24 | 1 Institutional research drop | huawei-cloud-scraper-bank-security | First-party traffic data: Huawei Cloud scraper (AS136907, AS55990) on reportraven.tech, Nov 1-24, 2026 (Vercel observability), tied to bank bot/ATO threats |

@@ -1,0 +1,118 @@
+{
+  "slug": "coastal-states-bank",
+  "bankName": "Coastal States Bank",
+  "shortName": "Coastal States",
+  "auditDate": "October 2026",
+  "demoSlug": "coastal-states-bank",
+  "stats": [
+    {
+      "label": "Total assets",
+      "value": "~$2.42B"
+    },
+    {
+      "label": "Beaufort County deposit share",
+      "value": "#1 (17.9%)"
+    },
+    {
+      "label": "Online loan products",
+      "value": "1 of 6 (mortgage, off-domain)"
+    },
+    {
+      "label": "Digital banking",
+      "value": "Fiserv"
+    }
+  ],
+  "summary": "Coastal States Bank runs two businesses on one balance sheet: the #1 deposit franchise in Beaufort County (plus Savannah and Atlanta) and a set of national specialty lending lines (Marine & RV, SBA / Government Guaranteed, Senior Housing, Mortgage Banker Finance). It just listed its holding company, CoastalSouth Bancshares, on the NYSE (COSO). Yet only one loan product, mortgage, has an online application, and it runs on a third-party domain through per-loan-officer links. Account opening is online (openlocal.coastalstatesbank.com), but marine borrowers are told to call a support line, and home equity and commercial lending end at inquiry forms. The Fiserv digital-banking stack for existing customers is already in place; what is missing is a single, branded, verify-as-you-go intake for the lending side.",
+  "currentJourney": [
+    {
+      "channel": "Marine & RV (national specialty)",
+      "detail": "No application. The site routes prospects to a Recreational Loan Support team by phone ((678) 396-4620) and email, mostly servicing existing borrowers",
+      "status": "missing"
+    },
+    {
+      "channel": "Residential mortgage",
+      "detail": "Per-loan-officer 'Apply for a Mortgage with [name]' buttons hand off to applications on consumer.decisionassist.com, a third-party domain. A 'Speak to a Lending Expert' inquiry form is also on the page.",
+      "status": "weak"
+    },
+    {
+      "channel": "Home equity / HELOC",
+      "detail": "Listed with a 12-month intro-rate offer (5.75% fixed APR on lines up to $500K). No apply button; a 'Get Approved' button opens an on-page lead form. No application or verification.",
+      "status": "missing"
+    },
+    {
+      "channel": "SBA / Government Guaranteed",
+      "detail": "National line marketed to businesses; intake is 'contact a specialist,' no digital pre-qualification",
+      "status": "missing"
+    },
+    {
+      "channel": "Commercial / 48-Hour Small Business",
+      "detail": "Markets a fast decision, but the front end is an on-page inquiry form (revenue, loan amount, purpose), followed by a banker conversation. Not an application.",
+      "status": "missing"
+    },
+    {
+      "channel": "Deposit account opening",
+      "detail": "Online account opening at openlocal.coastalstatesbank.com, a separate vendor subdomain off the main brand",
+      "status": "weak"
+    },
+    {
+      "channel": "Existing-customer banking",
+      "detail": "Fiserv online/mobile banking, with Zelle and mobile deposit",
+      "status": "ok"
+    }
+  ],
+  "findings": [
+    {
+      "title": "A national specialty lender with no online apply",
+      "severity": "gap",
+      "body": "Marine, RV, SBA, and senior-housing lending are pitched to customers across the country, but a prospect who finds the site at 9pm has nowhere to apply. The marine page routes to a phone line and email built for servicing existing loans. For a national channel, that is the single biggest leak: out-of-market demand arrives digital-first and leaves the same way."
+    },
+    {
+      "title": "Account opening is online; lending is not",
+      "severity": "gap",
+      "body": "Coastal States already proved it can open a deposit account online (openlocal.coastalstatesbank.com). The harder-dollar products, where verification actually matters, have no equivalent. The capability gap is not technical willingness; it is that lending intake never got the same digital front door deposits did."
+    },
+    {
+      "title": "You already run the platform to fix this",
+      "severity": "note",
+      "body": "Coastal States is on Fiserv for digital banking (the login portal resolves to Fiserv's shared platform). A white-label intake that verifies the borrower and syncs the application into the Fiserv core is an incremental addition to a stack the bank already runs, not a rip-and-replace. The gap is intake and verification, not infrastructure."
+    },
+    {
+      "title": "Specialty files are the slowest, and they are all manual",
+      "severity": "friction",
+      "body": "Marine, SBA, and senior-housing files carry the heaviest verification loads in banking: collateral and vessel ownership, business financials, guarantor and beneficial-owner identity. Today all of that is collected after a phone call, the slow way, through document requests and follow-ups. With a fresh NYSE listing, every recovered verification hour lands on the efficiency ratio public investors now watch."
+    }
+  ],
+  "comparison": [
+    {
+      "dimension": "Products you can start online",
+      "today": "Mortgage only, off-domain (1 of 6)",
+      "withRaven": "Every product, one front door"
+    },
+    {
+      "dimension": "National specialty demand",
+      "today": "'Call our support team'",
+      "withRaven": "Captured, verified, and queued 24/7"
+    },
+    {
+      "dimension": "Borrower effort",
+      "today": "Phone call + document chase",
+      "withRaven": "Name, email, and a secure connect"
+    },
+    {
+      "dimension": "Identity / income / collateral",
+      "today": "Collected manually after the fact",
+      "withRaven": "Verified automatically in ~90 seconds"
+    },
+    {
+      "dimension": "Rate visibility",
+      "today": "None until a banker follows up",
+      "withRaven": "Optional instant estimate from your rate card"
+    },
+    {
+      "dimension": "Into the core system",
+      "today": "Re-keyed by staff",
+      "withRaven": "Synced to Fiserv automatically"
+    }
+  ],
+  "sources": "coastalstatesbank.com (home, /personal, /marine-and-rv-lending-support, /personal/digital-banking/online-mobile-banking, openlocal.coastalstatesbank.com); CoastalSouth Bancshares (NYSE: COSO) investor materials; FDIC BankFind cert #57756; FDIC Summary of Deposits (June 2025). Core inferred as Fiserv from the online-banking login domain. Brand navy #0a3b5c and teal accent #2bb3c0 approximated from the site palette. Reviewed June 2026."
+}
