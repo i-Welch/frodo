@@ -1,0 +1,1 @@
+| 2026-12-02 | 6 Credit union deep dive | civic-credit-union-secu-exit | Civic Federal Credit Union, Raleigh, NC (NCUA charter 24003, formerly Local Government FCU): Sept 30, 2026 call report (certified Oct 30) self-classifies undercapitalized at 5.81%, 18 months after leaving SECU's back office. First North Carolina credit union in the series |

@@ -1,0 +1,1 @@
+| 2026-11-26 | expand | savings | Added 16 local rows (13 credit unions, 3 banks) to reach 10 per state; Capital One rate verified (3.20%); 19 checked institutions listed as no published rate; article community-banks-no-published-savings-rate |
