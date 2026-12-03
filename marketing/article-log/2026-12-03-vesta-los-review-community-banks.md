@@ -1,0 +1,1 @@
+| 2026-12-03 | 5 Macro news commentary | vesta-los-review-community-banks | Vesta mortgage LOS (vendor review, search-gap topic "Vesta LOS review"), anchored on nbkc bank (FDIC cert 35014, Leawood, KS) 2025 HMDA volume vs. five SC community banks |
