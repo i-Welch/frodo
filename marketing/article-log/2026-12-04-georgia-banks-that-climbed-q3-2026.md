@@ -1,0 +1,1 @@
+| 2026-12-04 | 7 State of the market | georgia-banks-that-climbed-q3-2026 | State rankings read: Georgia, Q3 2026 (Sept 30, 2026 FDIC call reports, 123 banks; 104 community banks >= $100M compared with full-year 2023) |
