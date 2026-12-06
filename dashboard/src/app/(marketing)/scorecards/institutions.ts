@@ -101,7 +101,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:26881",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "varo",
@@ -125,7 +125,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:59190",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "current",
@@ -173,7 +173,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:57803",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "marcus",
@@ -197,7 +197,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:33124",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "capital-one",
@@ -221,7 +221,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:4297",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "wealthfront",
@@ -262,14 +262,14 @@ export const INSTITUTIONS: Institution[] = [
     "supportLevel": "unknown",
     "membership": null,
     "branches": {
-      "SC": 46,
+      "SC": 47,
       "NC": 67,
-      "GA": 118,
+      "GA": 119,
       "FL": 440
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:628",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "bank-of-america",
@@ -289,11 +289,11 @@ export const INSTITUTIONS: Institution[] = [
       "SC": 60,
       "NC": 109,
       "GA": 130,
-      "FL": 413
+      "FL": 412
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:3510",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "wells-fargo",
@@ -311,13 +311,13 @@ export const INSTITUTIONS: Institution[] = [
     "membership": null,
     "branches": {
       "SC": 102,
-      "NC": 215,
-      "GA": 176,
+      "NC": 214,
+      "GA": 175,
       "FL": 455
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:3511",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "citi",
@@ -341,7 +341,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:7213",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "us-bank",
@@ -365,7 +365,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:6548",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "anderson-brothers-bank",
@@ -389,7 +389,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:9923",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "conway-national-bank",
@@ -413,7 +413,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:2102",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "bank-of-travelers-rest",
@@ -437,7 +437,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:16389",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "south-carolina-federal-credit-union",
@@ -484,8 +484,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://srpfcu.org/locations/",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "Counted the Branch Locations section: SC Allendale, Barnwell, Burnettown, Edgefield, Graniteville, Laurens Street, North Augusta, Pine Log, Richland Avenue, Rutland Drive, Silver Bluff Road, Walnut Lane, Williston; GA Augusta West Parkway, Broad Street, Davis Road, Grovetown, North Belair Road, Peach Orchard Road, Thomson, Tobacco Road. The Mobile Branch, ATM-only sites and stand-alone virtual tellers are not counted.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "safe-federal-credit-union",
@@ -508,8 +508,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://www.safefed.org/branches-atms",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "The branch page renders no list, so counted the locator data at https://www.safefed.org/json/locations-prox?service=731: 20 entries, all SC, minus the Sumter Administrative Office and Operations Building = 18, matching the page's '18 branches'. The Columbia (St Andrews Rd) entry's image file name contains the word Closure; the data does not say the branch is closed, so it is still counted.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "live-oak-bank",
@@ -533,7 +533,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:58665",
     "branchesNote": "Online only: Live Oak takes consumer deposits online, and the one FDIC office in NC is its Wilmington headquarters, not a retail branch.",
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "north-state-bank",
@@ -557,7 +557,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:35519",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "piedmont-federal-bank",
@@ -581,7 +581,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:27619",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "coastal-credit-union",
@@ -628,8 +628,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://www.truliantfcu.org/locations",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "2026-12-06: counted from the 45 location links on Truliant's locations page, excluding 6 city hub pages that only list sub-branches (Asheboro, Burlington, Charlotte, Greensboro, High Point, Winston Salem in NC) and 1 hub in SC (Greenville). States checked on branch pages where not printed: Easley is 5660 Calhoun Memorial Hwy, Easley, SC; Lexington is 170 Lowes Blvd, Lexington, NC. The Hanes Mall Blvd Corporate Office listing has lobby and drive-thru hours, so it is counted as a branch. 2 Virginia branches (Radford, Wytheville) not counted. Unchanged from last count.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "allegacy-financial",
@@ -652,8 +652,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://allegacy.org/locations",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "2026-12-06: counted 20 financial centers on Allegacy's locations page, all in North Carolina; none marked ATM-only. Shared branches and network ATMs not counted. Unchanged.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "united-bank-zebulon",
@@ -677,7 +677,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:172",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "primesouth-bank",
@@ -701,7 +701,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:5694",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "american-pride-bank",
@@ -725,7 +725,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:58584",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "delta-community-credit-union",
@@ -744,12 +744,12 @@ export const INSTITUTIONS: Institution[] = [
     "branches": {
       "SC": 0,
       "NC": 0,
-      "GA": 31,
+      "GA": 32,
       "FL": 0
     },
     "branchesSource": "https://www.deltacommunitycu.com/home/atm-and-branch-locations.html",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "Counted every branch entry on the credit union's own locator: 30 Georgia retail branches (incl. airport Concourse A and two Kroger in-store) plus Technical Operations Center and General Offices; Conference Center (administrative office) excluded; KY, UT and TX branches not counted. Read twice today with the same result.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "robins-financial-credit-union",
@@ -773,7 +773,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://www.robinsfcu.org/locations-list",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "georgias-own-credit-union",
@@ -796,8 +796,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://www.georgiasown.org/locations",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "Counted every entry under 'Georgia's Own Branches' on the credit union's own locations page (30, all GA), including the self-service-only Engagement Center and the North Fulton Commercial Center. None marked coming soon or closed.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "seacoast-bank",
@@ -817,11 +817,11 @@ export const INSTITUTIONS: Institution[] = [
       "SC": 0,
       "NC": 0,
       "GA": 1,
-      "FL": 117
+      "FL": 116
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:131",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "amerant-bank",
@@ -845,7 +845,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:22953",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "ocean-bank",
@@ -869,7 +869,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:24156",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "suncoast-credit-union",
@@ -939,9 +939,9 @@ export const INSTITUTIONS: Institution[] = [
       "GA": 0,
       "FL": 69
     },
-    "branchesSource": "https://www.midflorida.com/locations",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesSource": "https://www.midflorida.com/sitemap.xml",
+    "branchesNote": "The /locations page renders its list client-side and says 'over 65 branches throughout Florida'. The site's sitemap lists 89 pages under /locations/, all Florida; excluded 18 ATM-only pages (13 with 'atm' in the name, Bartow Ford, Polk County School Board, Okeechobee Agricultural Center and World Equestrian Center, each checked and labeled ATM, plus the Publix shared-branching page), the Southern Counties Corporate Office (mortgage center and corporate office) and the Lakeland Tower Annex (drive-thru only), leaving 69 branches. Two non-'branch' slugs spot-checked (Gainesville Oaks, Sarasota Downtown) are full branches with lobby hours.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "founders-federal-credit-union",
@@ -988,8 +988,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://www.allsouth.org/locations/",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "Counted the 21 named branch locations (Ballentine, Batesburg, Beltline, Broad Street, Camden, Cayce, Dutch Plaza, Elmwood, Garners Ferry Road, Irmo, Kennerly Crossing, Killian Road, Lexington, Newberry, Northeast, Orangeburg, Parklane, Platt Springs, Saluda, Sumter, Winnsboro), all SC. ATM-only sites are not counted, including Celia Saxon in Columbia, which is listed only as an ATM.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "palmetto-citizens-federal-credit-union",
@@ -1012,8 +1012,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://www.palmettocitizens.org/locations/",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "Counted the 19 branches listed: 15 SC (Blythewood, Downtown, Lexington, Stadium, Bush River, Forest Acres, Millwood, West Columbia, Camden, Garners Ferry, Northeast, Whitmire, Clemson Road, Irmo, Red Bank) and 4 GA (Waynesboro, Gibson, Hephzibah, Sardis). The PO Box mailing address is not counted.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "sharonview-federal-credit-union",
@@ -1036,8 +1036,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://www.sharonview.org/about/locations",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "Counted the 15 branches listed: 5 SC (Florence, Simpsonville, Spartanburg, Wade Hampton in Greer, Greenville West End) and 10 NC (Bladen County, Carmel, Fayetteville, Gaston County, Park Road, Salisbury, Shelby, Steele Creek, University, Wilmington). CO-OP shared branches and the member experience center are not counted.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "state-employees-credit-union",
@@ -1060,8 +1060,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://locations.ncsecu.org/",
-    "branchesNote": "Locator lists 275 SECU locations, all in North Carolina; the join page also states 275 branch locations.",
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "2026-12-06: locator states '275 State Employees' Credit Union Locations in North Carolina' and lists no other states; the join page also states 275 branch locations. Unchanged.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "civic-federal-credit-union",
@@ -1084,8 +1084,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://www.civicfcu.org/locations/branches",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "2026-12-06: counted 11 branches on Civic's branch page (Ahoskie, Asheville, Charlotte, Durham, Greensboro, Greenville, Hickory, Lumberton, Murphy, Raleigh, Wilmington), all NC. CO-OP shared branches and retail cash locations not counted. Unchanged.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "self-help-credit-union",
@@ -1132,8 +1132,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://www.skylacu.com/locations/",
-    "branchesNote": "Excludes the Goodwill ATM-only location and the Skyla Wealth office.",
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "2026-12-06: counted full branches on Skyla's locations page: 16 in NC and 1 in SC (Rock Hill). Excludes the headquarters office, the Goodwill ATM-only location, third-party ATM sites and the Skyla Wealth office in Pasadena, CA. Unchanged.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "georgia-united-credit-union",
@@ -1156,8 +1156,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://gucu.org/about-us/locations",
-    "branchesNote": "14 open Georgia branches listed; Pooler and Port Wentworth are listed as coming soon and are not counted.",
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "16 branch entries on the credit union's own locator, all GA; Pooler and Port Wentworth are marked Coming Soon and not counted. Corporate Office (Duluth) and three ATM-only sites excluded.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "lge-community-credit-union",
@@ -1180,8 +1180,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://www.lgeccu.org/locations/branch-locations.html",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "17 branch entries on the credit union's own locator (Acworth, Austell, Calhoun, Canton, Cartersville, Dallas, East Cobb, Hiram, Kennesaw, Marietta, Rome, Roswell, Sandy Springs, Smyrna, Towne Lake, West Cobb, Woodstock), all in Georgia; none marked coming soon or closed.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "banksouth",
@@ -1205,7 +1205,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:16418",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "center-parc-credit-union",
@@ -1228,8 +1228,8 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 0
     },
     "branchesSource": "https://www.mycenterparc.com/about-us/locations",
-    "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "9 branch entries on the credit union's own locator (Headquarters, Bibb County, East Metro Flagship, Floyd County, Main Office, Muscogee County, NDC, North Metro, Savannah Flagship), all in Georgia; none marked coming soon or closed.",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "first-federal-bank-lake-city",
@@ -1253,7 +1253,7 @@ export const INSTITUTIONS: Institution[] = [
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:31313",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "crews-bank-and-trust",
@@ -1273,11 +1273,11 @@ export const INSTITUTIONS: Institution[] = [
       "SC": 0,
       "NC": 0,
       "GA": 0,
-      "FL": 20
+      "FL": 21
     },
     "branchesSource": "https://api.fdic.gov/banks/locations?filters=CERT:8021",
     "branchesNote": null,
-    "branchesAsOf": "2026-11-26"
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "fairwinds-credit-union",
@@ -1299,9 +1299,9 @@ export const INSTITUTIONS: Institution[] = [
       "GA": 0,
       "FL": 30
     },
-    "branchesSource": "https://www.fairwinds.org/locations",
-    "branchesNote": "30 Florida locations in the locator data, including the Universal Studios location, which the locator marks as restricted access.",
-    "branchesAsOf": "2026-11-26"
+    "branchesSource": "https://www.fairwinds.org/sitemap.xml",
+    "branchesNote": "The /locations locator renders client-side, so its own sitemap was used: 30 individual pages under fairwinds.org/locations/, all Central Florida cities (including Universal Studios, which the locator previously marked restricted access, plus UCF and Full Sail).",
+    "branchesAsOf": "2026-12-06"
   },
   {
     "slug": "campus-usa-credit-union",
@@ -1324,7 +1324,7 @@ export const INSTITUTIONS: Institution[] = [
       "FL": 23
     },
     "branchesSource": "https://campuscu.com/atmslocations/",
-    "branchesNote": "The locations page states 23 locations; the page's structured location data names 22 service centers, all in Florida.",
-    "branchesAsOf": "2026-11-26"
+    "branchesNote": "The locations page states '23 locations throughout Alachua, Columbia, Leon, Marion and Sumter counties' (all Florida). The individual location list renders client-side and could not be itemized today; the site's sitemap has 21 location-named review pages, which is not a complete list. The stated total is used, as on 2026-11-26.",
+    "branchesAsOf": "2026-12-06"
   }
 ];
