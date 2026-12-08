@@ -12,4 +12,5 @@ export const FDIC_CERTS: Record<string, number> = {
   'Southern Bank': 16288,
   'First City Bank': 16281,
   'OakNorth Bank, N.A.': 59305,
+  'Highlands Community Bank (Georgia Skyline Bank)': 57420,
 };
