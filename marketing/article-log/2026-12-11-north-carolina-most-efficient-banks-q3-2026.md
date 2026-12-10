@@ -1,0 +1,1 @@
+| 2026-12-11 | 7 State of the market | north-carolina-most-efficient-banks-q3-2026 | State rankings read: North Carolina, Q3 2026 (Sept 30, 2026 FDIC call reports, 38 banks; 21 community banks >= $100M, compared with full-year 2023) |
