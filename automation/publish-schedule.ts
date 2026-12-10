@@ -6,9 +6,10 @@
 // earlier in the day (a stacked PR, or one master was merged into), so it
 // still goes out the same day instead of slipping a weekday.
 const PUBLISH_WINDOW = { startHour: 10, endHour: 16 };
-// LinkedIn: one post per run, spaced out, during the business day when
-// bankers are reading. Queued posts wait for the next open slot.
-const POST_GAP_HOURS = 4;
+// LinkedIn: three posts a week, one each on Tuesday, Wednesday and Thursday
+// (the days new articles publish), from 10am ET when bankers are reading.
+// Queued posts wait for the next posting day, newest launch post first.
+const POST_DAYS = [2, 3, 4]; // Tue, Wed, Thu (0 = Sunday)
 const POST_WINDOW = { startHour: 10, endHour: 17 };
 
 function easternTime(now: Date): Date {
@@ -30,9 +31,9 @@ export function publishWindowOpen(now: Date): string | undefined {
 /** Why a queued LinkedIn post can't go out right now, or undefined when it can. */
 export function postingSlotOpen(now: Date, lastPosted: Date | undefined): string | undefined {
   const et = easternTime(now);
-  if (isWeekend(et)) return 'weekend';
+  if (!POST_DAYS.includes(et.getDay())) return 'not a posting day (Tue, Wed, Thu)';
   if (et.getHours() < POST_WINDOW.startHour || et.getHours() >= POST_WINDOW.endHour) return 'outside business hours';
-  if (lastPosted && now.getTime() - lastPosted.getTime() < POST_GAP_HOURS * 3_600_000) return 'posted recently';
+  if (lastPosted && easternDate(lastPosted) === easternDate(now)) return 'posted today';
   return undefined;
 }
 

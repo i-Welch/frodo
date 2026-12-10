@@ -37,10 +37,17 @@ describe('postingSlotOpen', () => {
     expect(postingSlotOpen(new Date('2026-11-04T15:05:00Z'), undefined)).toBeUndefined();
   });
 
-  it('spaces posts four hours apart', () => {
-    const last = new Date('2026-11-04T15:05:00Z');
-    expect(postingSlotOpen(new Date('2026-11-04T18:05:00Z'), last)).toBe('posted recently');
-    expect(postingSlotOpen(new Date('2026-11-04T19:05:00Z'), last)).toBeUndefined();
+  it('posts once a day', () => {
+    const last = new Date('2026-11-04T15:05:00Z'); // Wed 10:05am ET
+    expect(postingSlotOpen(new Date('2026-11-04T21:05:00Z'), last)).toBe('posted today');
+    expect(postingSlotOpen(new Date('2026-11-05T15:05:00Z'), last)).toBeUndefined(); // Thu
+  });
+
+  it('posts only on Tuesday, Wednesday and Thursday', () => {
+    expect(postingSlotOpen(new Date('2026-11-02T15:05:00Z'), undefined)).toBe('not a posting day (Tue, Wed, Thu)'); // Mon
+    expect(postingSlotOpen(new Date('2026-11-03T15:05:00Z'), undefined)).toBeUndefined(); // Tue
+    expect(postingSlotOpen(new Date('2026-11-06T15:05:00Z'), undefined)).toBe('not a posting day (Tue, Wed, Thu)'); // Fri
+    expect(postingSlotOpen(new Date('2026-11-07T15:05:00Z'), undefined)).toBe('not a posting day (Tue, Wed, Thu)'); // Sat
   });
 });
 
