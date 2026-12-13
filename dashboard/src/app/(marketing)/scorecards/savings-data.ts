@@ -5,14 +5,14 @@
 
 import type { ProductRow, SavingsFacts, UnpublishedRate } from './types';
 
-export const SAVINGS_UPDATED = '2026-12-06';
+export const SAVINGS_UPDATED = '2026-12-13';
 
 export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
   {
     "institution": "x-money",
     "name": "X Money account",
     "url": "https://money.x.com/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 4.0,
       "conditionalApy": 6.0,
@@ -56,21 +56,23 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
         "what": "X Payments LLC licensee address (Palo Alto, CA)"
       }
     ],
-    "notes": []
+    "notes": [
+      "2026-12-13: home page and FAQ re-read. Up to 6.00% APY accurate as of 12/1/2026, 4.00% for all other users, $150,000 cap on the 6.00% from Dec 1 2026, $1,000 qualifying deposits in a trailing 34-day period, no monthly account fee listed, rollout to select US users. Both pages now also say that from December 1, 2026 all users get out-of-network ATM fees reimbursed up to $4 per transaction for up to 2 transactions per calendar month."
+    ]
   },
   {
     "institution": "robinhood",
     "name": "High-Yield Cash Program (brokerage cash sweep, Robinhood Gold)",
     "url": "https://robinhood.com/us/en/gold/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": null,
-      "conditionalApy": 3.6,
+      "conditionalApy": 3.75,
       "condition": "with Robinhood Gold, $5/month",
       "conditionMonthlyCost": 5,
       "noRateWithoutCondition": true,
-      "apyNote": "3.60% APY for Gold members as of Sept 17, 2026; no cap, no minimum. Robinhood says the program 'allows Robinhood Gold subscribers ($5 monthly subscription) to earn interest'; no rate for non-Gold self-directed accounts is published. The first $10,000 stays as a free credit balance at the broker (SIPC) and still earns the rate; amounts above are swept to FDIC program banks. No FDIC dollar limit for this sweep is stated on the pages read. Robinhood Banking (Coastal Community Bank) also pays 3.60% APY on savings but requires Gold and is by request access; it advertises up to $50 million FDIC coverage via sweep.",
-      "rateAsOf": "2026-09-17",
+      "apyNote": "3.75% APY for Gold members as of Dec 10, 2026; no cap, no minimum. New Gold subscribers earn 4.25% APY for their first 60 days (which need not be consecutive), then 3.75%. Robinhood says the program 'allows Robinhood Gold subscribers ($5 monthly subscription) to earn interest'; no rate for non-Gold self-directed accounts is published. The first $10,000 stays as a free credit balance at the broker (SIPC) and still earns the rate; amounts above are swept to FDIC program banks. No FDIC dollar limit for this sweep is stated on the pages read. Robinhood Banking (Coastal Community Bank) also pays 3.75% APY on savings (accurate as of 12/10/2026) but requires Gold and is by request access; it advertises up to $50 million FDIC coverage via sweep.",
+      "rateAsOf": "2026-12-10",
       "monthlyFee": 0,
       "waive": "none-needed",
       "waiveBalance": null,
@@ -91,7 +93,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "sources": [
       {
         "url": "https://robinhood.com/us/en/gold/",
-        "what": "3.6% APY on brokerage cash for Gold, $5/month, transfer timing and 1.5% instant fee, HQ address"
+        "what": "3.75% APY on brokerage cash for Gold, $5/month, transfer timing and 1.5% instant fee, HQ address"
       },
       {
         "url": "https://robinhood.com/us/en/support/articles/high-yield-cash-program/",
@@ -99,22 +101,25 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       },
       {
         "url": "https://robinhood.com/us/en/support/articles/cash-program-interest-rate/",
-        "what": "3.60% for Gold members as of Sept 17, 2026; no non-Gold rate stated"
+        "what": "3.75% for Gold members as of Dec 10, 2026; no non-Gold rate stated"
       },
       {
         "url": "https://robinhood.com/us/en/banking/",
-        "what": "Robinhood Banking: 3.60% APY as of 9/17/2026, Gold required, request access, up to $50M FDIC sweep, 24/7 support"
+        "what": "Robinhood Banking: 3.75% APY as of 12/10/2026, Gold required, request access, up to $50M FDIC sweep, 24/7 support"
       }
     ],
     "notes": [
-      "2026-11-29: an image on the Gold page has alt text reading '3.25% APY'. The dated rate page (3.60% for Gold members as of Sept 17, 2026), the Gold page text ('Earn 3.6% APY') and the Banking page (3.60% as of 9/17/2026) all agree on 3.60%, so 3.60% is kept."
+      "2026-11-29: an image on the Gold page has alt text reading '3.25% APY'. The dated rate page (3.60% for Gold members as of Sept 17, 2026), the Gold page text ('Earn 3.6% APY') and the Banking page (3.60% as of 9/17/2026) all agree on 3.60%, so 3.60% is kept.",
+      "2026-12-13: Gold rate rose from 3.60% (as of Sept 17, 2026) to 3.75% as of Dec 10, 2026 on the dated rate page, the High-Yield Cash Program article and the Gold page; the Banking page also shows 3.75% accurate as of 12/10/2026.",
+      "2026-12-13: the Gold page image alt text still reads '3.25% APY'; the page body text and both dated pages say 3.75%, so 3.75% is used.",
+      "2026-12-13: the rate page says accounts managed by Robinhood Strategies also earn 3.75% on eligible swept cash regardless of Gold status; this does not apply to the self-directed account scored here, so noRateWithoutCondition stays true."
     ]
   },
   {
     "institution": "chime",
     "name": "Chime Savings Account",
     "url": "https://www.chime.com/savings-account/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 1.0,
       "conditionalApy": 4.0,
@@ -160,7 +165,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "sofi",
     "name": "SoFi Savings (SoFi Checking and Savings)",
     "url": "https://www.sofi.com/banking/savings-account/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.8,
       "conditionalApy": 3.3,
@@ -214,7 +219,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "varo",
     "name": "Varo Savings Account",
     "url": "https://www.varomoney.com/savings-account/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 1.0,
       "conditionalApy": 2.38,
@@ -271,14 +276,14 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "current",
     "name": "Savings Pods",
     "url": "https://current.com/save/",
-    "asOf": "2026-11-29",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.15,
       "conditionalApy": 2.4,
       "condition": "with at least one eligible payroll deposit of $200+ in a 35-day period",
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "At $10,000: the 0.25% base and 4.00% boosted rates apply only to the first $2,000 in each of up to three pods ($6,000), so 0.15% and 2.40% blended. Current pays a 'bonus rate', not a bank APY. Both the 0.25% base and 4.00% boosted rate apply only to the first $2,000 in each of up to three pods ($6,000 total); the rest earns 0.00%, so a $10,000 balance earns a blended rate well below 0.25% (about 0.15% if $6,000 sits in pods). Disclosed rate effective August 1, 2023. Bonuses are paid daily. Monthly fee of 0 is from the fee schedule in the May 29, 2025 agreement, which names an earlier partner bank.",
+      "apyNote": "At $10,000: the 0.25% base and 4.00% boosted rates apply only to the first $2,000 in each of up to three pods ($6,000), so 0.15% and 2.40% blended. Current pays a 'bonus rate', not a bank APY; the rest of the balance earns 0.00%, so a $10,000 balance earns a blended rate well below 0.25% (about 0.15% if $6,000 sits in pods). Disclosed rate effective August 1, 2023. Bonuses are paid daily. Monthly fee of 0 is from the fee schedule in the Current - Cross River Deposit Account Agreement last updated July 29, 2026, which lists no monthly fee (a $5.00 inactivity fee applies only after 12 consecutive months without activity).",
       "rateAsOf": "2023-08-01",
       "monthlyFee": 0,
       "waive": "none-needed",
@@ -291,7 +296,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "withdrawalLimit": "No limit (no restrictions on moving money in or out of a pod)",
       "externalTransfers": false,
       "instantTransfers": null,
-      "transferNotes": "All transfers to and from Savings Pods go through the main Current account. External transfer speeds and limits were not stated on the pages read. Cash loads ($3.50 fee) go to the main account.",
+      "transferNotes": "All transfers to and from Savings Pods go through the main Current account, with no limits on the frequency or dollar amount of those transfers. ACH transfers out to another bank account you own are up to $5,000 per day; transfers in initiated in the app may take up to five business days. Cash loads ($3.50 fee at participating partners) go to the main account.",
       "atmAccess": false,
       "subAccounts": true,
       "jointAccounts": false,
@@ -325,26 +330,33 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       {
         "url": "https://cdn.current.com/choice_account_agreement.pdf",
         "what": "Deposit Account Agreement last updated May 29, 2025 (names Choice Financial Group, an earlier partner): no joint ownership, pod transfers via main account, fee schedule with no monthly fee, New York, NY address"
+      },
+      {
+        "url": "https://cdn.current.com/agreements/crb_account_agreement_07_29_2026.pdf",
+        "what": "Current - Cross River Deposit Account Agreement last updated July 29, 2026 (target of current.com/docs/crb_account_agreement/): single owner only, no joint ownership; Savings Pods not interest bearing at the bank, up to three pods, no limits on transfers between account and pods, pod transfers only through the main account; fee schedule with no monthly fee, $3.50 cash deposit fee, $3.50 out-of-network ATM fee; ACH out up to $5,000 per day"
       }
     ],
     "notes": [
       "2026-11-29: the two support.current.com help articles returned 403. The facts they backed were confirmed today on other Current pages: the Boost terms (last updated November 3, 2026) say Boost is not an annual percentage yield product, the disclaimer says bonuses are credited daily, and the May 29, 2025 deposit agreement says there are no limits on the frequency or dollar amount of transfers between the account and Savings Pods.",
-      "The FAQ on current.com/save describes the 4.00% condition as direct deposits of $200 or more a month; the rate disclosure on the same page, the disclaimer page and the Boost terms all say at least one Eligible Payroll Deposit of $200 in a 35-day period. The condition follows the disclosure."
+      "The FAQ on current.com/save describes the 4.00% condition as direct deposits of $200 or more a month; the rate disclosure on the same page, the disclaimer page and the Boost terms all say at least one Eligible Payroll Deposit of $200 in a 35-day period. The condition follows the disclosure.",
+      "2026-12-13: current.com/save, the Savings Pods disclaimer, the Boost terms (last updated November 3, 2026) and the home page all still show 0.25% base and 4.00% boosted on the first $2,000 per pod (three pods, $6,000), the rest at 0.00%, effective August 1, 2023, with at least one Eligible Payroll Deposit of $200 in a 35-day period.",
+      "2026-12-13: Current's deposit agreement is now the Cross River version last updated July 29, 2026. It replaces cdn.current.com/choice_account_agreement.pdf (May 29, 2025, Choice Financial Group) as the source for the fee schedule, joint ownership and pod transfer rules; the facts are unchanged (no monthly fee, no joint ownership, unlimited pod transfers through the main account). apyNote is replaced only to cite the new agreement for the monthly fee.",
+      "2026-12-13: the What are Savings Pods help article still returns 403; the facts it backed are in the new agreement."
     ]
   },
   {
     "institution": "ally-bank",
     "name": "Ally Savings Account",
     "url": "https://www.ally.com/bank/online-savings-account/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 3.2,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "3.20% APY accurate as of 11/30/2026, same rate in all balance tiers (under $5,000, $5,000 to $24,999.99, $25,000+). Variable. HQ is Ally Bank's FDIC main office.",
-      "rateAsOf": "2026-11-30",
+      "apyNote": "3.20% APY accurate as of 12/10/2026, same rate in all balance tiers (under $5,000, $5,000 to $24,999.99, $25,000+). Variable. HQ is Ally Bank's FDIC main office.",
+      "rateAsOf": "2026-12-10",
       "monthlyFee": 0,
       "waive": "none-needed",
       "waiveBalance": null,
@@ -382,15 +394,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "marcus",
     "name": "Marcus Online Savings Account",
     "url": "https://www.marcus.com/us/en/savings/high-yield-savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
-      "apy": 3.5,
+      "apy": 3.75,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "3.50% APY as of December 6, 2026, variable. Referral promo: a 1.00% APY boost for 3 months for referrer and new customer (up to 5 referrals). Maximum balance limits apply (amount not stated on page). Deposits issued by Goldman Sachs Bank USA, Salt Lake City Branch; HQ is the bank's FDIC main office.",
-      "rateAsOf": "2026-12-06",
+      "apyNote": "3.75% APY as of December 13, 2026, variable. Referral promo: a 1.00% APY boost for 3 months for referrer and new customer (up to 5 referrals). Maximum balance limits apply (amount not stated on page). Deposits issued by Goldman Sachs Bank USA, Salt Lake City Branch; HQ is the bank's FDIC main office.",
+      "rateAsOf": "2026-12-13",
       "monthlyFee": 0,
       "waive": "none-needed",
       "waiveBalance": null,
@@ -418,21 +430,24 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
         "what": "FDIC BankFind main office: New York, NY"
       }
     ],
-    "notes": []
+    "notes": [
+      "2026-12-13: marcus.com returned 403 to WebFetch on both the high-yield savings page and the savings hub; rate and fees not re-read.",
+      "2026-12-13: product page (read with curl; it blocks the fetch tool) says 'our current high-yield rate of 3.75% APY', 'Annual percentage yield as of December 13, 2026', 'No fees. No minimum deposit.'"
+    ]
   },
   {
     "institution": "capital-one",
     "name": "360 Performance Savings",
     "url": "https://www.capitalone.com/bank/savings-accounts/online-performance-savings-account/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
-      "apy": 3.2,
+      "apy": 3.35,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "3.20% APY on all balances (not tiered: every balance tier in the feed, from $0 to $100,000+, carries the same 3.20% APY and 3.154% interest rate), so $10,000 earns 3.20%. Read on 2026-12-06 from Capital One's own deposit-products rate feed, the endpoint the product page's scripts call to fill the rate client-side (POST https://api.capitalone.com/deposits/products/~/search with body {\"include\":[\"RATES\"],\"isRenewableRate\":true} and header Accept: application/json;v=4). Product code 3800 (360 Performance Savings, shortName PSA, matching the page's ${rates:psa:rateType=Standard Rate...} placeholder), rateType 'Standard Rate', rateStatus 'Active'. The feed gives rateEffectiveDate 2026-10-21; the product page labels the rate as variable and effective as of the current date, so rateAsOf is the date the feed was read. Rate is variable.",
-      "rateAsOf": "2026-12-06",
+      "apyNote": "3.35% APY on all balances (not tiered: every balance tier in the feed, from $0 to $100,000+, carries the same 3.35% APY and 3.2996% interest rate), so $10,000 earns 3.35%. Read on 2026-12-13 from Capital One's own deposit-products rate feed, the endpoint the product page's scripts call to fill the rate client-side (POST https://api.capitalone.com/deposits/products/~/search with body {\"include\":[\"RATES\"],\"isRenewableRate\":true} and header Accept: application/json;v=4). Product code 3800 (360 Performance Savings, shortName PSA, matching the page's ${rates:psa:rateType=Standard Rate...} placeholder), rateType 'Standard Rate', rateStatus 'Active'. The feed gives rateEffectiveDate 2026-12-10, used as rateAsOf. Rate is variable.",
+      "rateAsOf": "2026-12-10",
       "monthlyFee": 0,
       "waive": "none-needed",
       "waiveBalance": null,
@@ -477,22 +492,24 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       }
     ],
     "notes": [
-      "2026-11-29: the APY still renders as 'NaN' on the 360 Performance Savings product page, its features page, the savings hub, the open-an-account comparison page, capitalone.com/360savings and the account disclosure (dated 11/17/2026). A guessed rates endpoint on api.capitalone.com returned 403, and the page's rate feed could not be located because the fetch tool does not expose the page's network calls. APY stays null. The product pages still give the rate as variable, effective 11/25/2026, on all balances."
+      "2026-11-29: the APY still renders as 'NaN' on the 360 Performance Savings product page, its features page, the savings hub, the open-an-account comparison page, capitalone.com/360savings and the account disclosure (dated 11/17/2026). A guessed rates endpoint on api.capitalone.com returned 403, and the page's rate feed could not be located because the fetch tool does not expose the page's network calls. APY stays null. The product pages still give the rate as variable, effective 11/25/2026, on all balances.",
+      "2026-12-13: fees and features re-read on the product page and the account disclosure (dated 11/17/2026): $0 monthly fee, no minimum to open or keep, same rate on all balances, multiple savings accounts for goals, withdrawals online or at a branch but not at an ATM, 6-transfer limit stated but 'currently not enforcing', joint ownership allowed, Capital One ATM cash deposits generally up to $5,000 at a time, external ACH dollar limits not published. The APY still renders as NaN on both pages; the product page says rates are variable and effective as of 12/9/2026.",
+      "2026-12-13: rate read from the rates feed the product page calls (POST api.capitalone.com/deposits/products/~/search, product code 3800, 360 Performance Savings): 3.35% APY at every balance tier, rate effective 2026-12-10. The rendered page still shows NaN."
     ]
   },
   {
     "institution": "wealthfront",
     "name": "Wealthfront Cash Account",
     "url": "https://www.wealthfront.com/cash",
-    "asOf": "2026-11-26",
+    "asOf": "2026-12-13",
     "facts": {
-      "apy": 3.55,
-      "conditionalApy": 3.8,
+      "apy": 3.8,
+      "conditionalApy": 4.05,
       "condition": "with $1,000+/mo direct deposit (or $2,500 recurring deposits) and a funded Wealthfront investing account",
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "Base 3.55% APY as of 11/13/2026 on the entire balance. Ongoing +0.25% for clients who invest and deposit monthly. New clients also get a 0.65% boost for 3 months on up to $150,000; headline 'up to 4.45%' combines all three. Cash Account is a brokerage cash sweep, not a bank account; balances are SIPC-protected while in transit to program banks.",
-      "rateAsOf": "2026-11-13",
+      "apyNote": "Base 3.80% APY as of 12/11/2026 on the entire balance ('The APY rates and other information listed are as of December 11, 2026'). Ongoing +0.25% boost for clients who invest and deposit monthly (a monthly direct deposit of $1,000, or recurring deposits of $2,500 into any account), so 4.05% when qualified. New clients also get a 0.65% boost for 3 months on up to $150,000; the headline 'up to 4.70%' combines all three. Cash Account is a brokerage cash sweep, not a bank account; per the Cash Sweep Program Disclosure (revised February 10, 2026), cash is SIPC-protected while held at Wealthfront Brokerage and in transit to program banks, and eligible for FDIC pass-through insurance once at a program bank.",
+      "rateAsOf": "2026-12-11",
       "monthlyFee": 0,
       "waive": "none-needed",
       "waiveBalance": null,
@@ -530,27 +547,38 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       {
         "url": "https://www.wealthfront.com/static/documents/form_adv_part_2.pdf",
         "what": "HQ: 261 Hamilton Avenue, Palo Alto, CA"
+      },
+      {
+        "url": "https://www.wealthfront.com/static/documents/cash_sweep_program_disclosure.pdf",
+        "what": "Cash Sweep Program Disclosure revised February 10, 2026: SIPC protection while at the broker and in transit, FDIC pass-through at program banks, up to $8 million with 32 program banks, funds may be held up to 60 days, early direct deposit up to two days"
+      },
+      {
+        "url": "https://www.wealthfront.com/legal/disclosure",
+        "what": "Cash Account APY requires no minimums, SIPC $250,000 cash limit at the broker, $8M / $16M joint FDIC pass-through, instant withdrawals via RTP or FedNow subject to daily caps"
       }
     ],
     "notes": [
       "2026-11-29: the three support.wealthfront.com help articles returned 403. The $1 minimum, the rule that withdrawals above $250,000 are split over several business days, and the SIPC wording in apyNote are kept from 2026-11-26.",
       "2026-11-29: wealthfront.com/cash says withdrawals to accounts outside the RTP or FedNow networks usually take one business day; transferNotes keeps the help-center wording (1 to 2 business days) until that article can be reread.",
-      "2026-12-06: the Cash page was re-read (3.55% base APY as of 11/13/2026, +0.25% ongoing boost, $0 account fees, instant withdrawals, ATM access, joint accounts). The help center returned 403, so the $1 minimum, the $250,000 withdrawal split rule and the SIPC wording carry over from 2026-11-26."
+      "2026-12-06: the Cash page was re-read (3.55% base APY as of 11/13/2026, +0.25% ongoing boost, $0 account fees, instant withdrawals, ATM access, joint accounts). The help center returned 403, so the $1 minimum, the $250,000 withdrawal split rule and the SIPC wording carry over from 2026-11-26.",
+      "2026-12-13: base APY rose from 3.55% (as of 11/13/2026) to 3.80% as of 12/11/2026 on wealthfront.com/cash; the +0.25% ongoing boost and the 0.65% new-client boost are unchanged, so the qualified rate rises from 3.80% to 4.05% and the headline from 4.45% to 4.70%.",
+      "2026-12-13: the support.wealthfront.com help center still returns 403. The $1 minimum and the rule that withdrawals above $250,000 are split over several business days carry over from 2026-11-26; neither appears on the Cash page, the legal disclosure or the sweep disclosure (the legal disclosure says the APY 'requires no minimums'). The SIPC wording is now confirmed in the sweep disclosure.",
+      "2026-12-13: the Cash page now lists 19,000+ free ATMs and reimbursement of two out-of-network ATM fees per month, up to $7.50 each, at US ATMs; Joint Cash Account with $16 million FDIC eligibility confirmed."
     ]
   },
   {
     "institution": "chase",
     "name": "Chase Savings",
     "url": "https://www.chase.com/personal/savings/savings-account",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.01,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "From Chase's North Carolina consumer rate sheet (rdnc1.pdf), rates in effect as of December 4, 2026. It is the only NC sheet in Chase's rate sheet index (start date 12/04/2026), so it covers ZIP 28202 (Charlotte). Chase Savings pays 0.01% APY at every balance tier. Chase Premier Savings pays the same 0.01% standard rate (0.02% relationship rate only with a linked Premier Plus, Sapphire, Private Client or J.P. Morgan checking account) and charges $25 a month unless the balance is $15,000+, so it is not better for a $10,000 emergency fund.",
-      "rateAsOf": "2026-12-04",
+      "apyNote": "From Chase's North Carolina consumer rate sheet (rdnc1.pdf), rates in effect as of Friday, December 11, 2026. It is the only NC sheet in Chase's rate sheet index (start date 12/11/2026), so it covers ZIP 28202 (Charlotte). Chase Savings pays 0.01% APY at every balance tier. Chase Premier Savings pays the same 0.01% standard rate (0.02% relationship rate only with a linked Premier Plus, Sapphire, Private Client or J.P. Morgan checking account) and charges $25 a month unless the balance is $15,000+, so it is not better for a $10,000 emergency fund.",
+      "rateAsOf": "2026-12-11",
       "monthlyFee": 5,
       "waive": "balance",
       "waiveBalance": 300,
@@ -603,22 +631,23 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "Chase's customer service page lists the phone number but no hours.",
       "ATM access: the fee disclosure lists a debit card as not available on Chase Savings but says an ATM card is available.",
       "subAccounts not verified on an official page.",
-      "2026-12-06: the NC rate sheet (rdnc1.pdf, rates in effect as of Friday, December 4, 2026) was read by direct download: Chase Savings pays 0.01% APY at every balance tier, including $10,000 to $24,999. The fee, waivers and no minimum to open were re-read on the product page. The Additional Banking Services and Fees and Deposit Account Agreement PDFs were not re-read."
+      "2026-12-06: the NC rate sheet (rdnc1.pdf, rates in effect as of Friday, December 4, 2026) was read by direct download: Chase Savings pays 0.01% APY at every balance tier, including $10,000 to $24,999. The fee, waivers and no minimum to open were re-read on the product page. The Additional Banking Services and Fees and Deposit Account Agreement PDFs were not re-read.",
+      "2026-12-13: the NC rate sheet (rdnc1.pdf, rates in effect as of Friday, December 11, 2026; rate sheet index start date 12/11/2026) was read: Chase Savings pays 0.01% APY at every tier, including $10,000 to $24,999. The product page and the Additional Banking Services and Fees (effective 11/15/2026) were re-read: $5 fee, the five waivers, no minimum to open, Zelle, Online Bill Pay, check writing and debit card not available (ATM card available), no fee for Overdraft Protection transfers, and savings transfers and withdrawals allowed regardless of number. The fee document also says new and converted accounts are not charged the Monthly Service Fee for at least the first two statement periods. The Deposit Account Agreement PDF was not re-read, so joint accounts and the external transfer wording carry over."
     ]
   },
   {
     "institution": "bank-of-america",
     "name": "Bank of America Advantage Savings",
     "url": "https://www.bankofamerica.com/deposits/savings/savings-accounts/",
-    "asOf": "2026-11-29",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.04,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "From Bank of America's Western North Carolina online rate sheet, effective November 27, 2026. The rate sheet defines Western North Carolina to include Mecklenburg County, which contains ZIP 28202 (Charlotte). Advantage Savings pays 0.04% APY at every balance tier. The rate sheet lists no Preferred Rewards or BofA Rewards rate booster for consumer Advantage Savings (boosters appear only for Business Advantage Savings), so conditionalApy is null.",
-      "rateAsOf": "2026-11-27",
+      "apyNote": "From Bank of America's Western North Carolina online rate sheet, effective December 10, 2026. The rate sheet defines Western North Carolina to include Mecklenburg County, which contains ZIP 28202 (Charlotte). Advantage Savings pays 0.04% APY at every balance tier. The rate sheet lists no Preferred Rewards or BofA Rewards rate booster for consumer Advantage Savings (boosters appear only for Business Advantage Savings), so conditionalApy is null.",
+      "rateAsOf": "2026-12-10",
       "monthlyFee": 8,
       "waive": "balance",
       "waiveBalance": 500,
@@ -668,22 +697,23 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "No paper checks on this account (fee schedule).",
       "The rates page ZIP lookup widget did not load on 2026-11-29; the Western North Carolina assignment rests on the rate sheet's county list, which includes Mecklenburg County.",
       "subAccounts not verified on an official page.",
-      "2026-12-06: the Western North Carolina rate sheet (DigitalDeposit_NC_NC_Western.pdf) is an encrypted, compressed PDF that WebFetch could not read, and the rates page again showed 'Unable to load widget' (with ?zipCode=28202 it pointed to the California sheet), so apy 0.04% and rateAsOf 2026-11-27 are kept. The Personal Schedule of Fees and Deposit Agreement links also served unreadable PDFs. Fee, six-month new-account waiver, the four ongoing waivers and Balance Connect were re-read on the product page."
+      "2026-12-06: the Western North Carolina rate sheet (DigitalDeposit_NC_NC_Western.pdf) is an encrypted, compressed PDF that WebFetch could not read, and the rates page again showed 'Unable to load widget' (with ?zipCode=28202 it pointed to the California sheet), so apy 0.04% and rateAsOf 2026-11-27 are kept. The Personal Schedule of Fees and Deposit Agreement links also served unreadable PDFs. Fee, six-month new-account waiver, the four ongoing waivers and Balance Connect were re-read on the product page.",
+      "2026-12-13: the Western North Carolina rate sheet (DigitalDeposit_NC_NC_Western.pdf, effective December 10, 2026) was read from the downloaded file: Advantage Savings 0.04% APY at every tier from under $10,000 to $10,000,000+, and the county list still includes Mecklenburg. The Personal Schedule of Fees (effective November 13, 2026) was read: $8 fee, six-month waiver for new accounts, the four ongoing waivers ($500 minimum daily balance, Advantage Relationship Banking, BofA Rewards Preferred Plus or higher, owner under 25), $100 minimum to open, no paper checks, Decline All Overdraft Setting with no Overdraft Item Fees, and Balance Connect backup only. No withdrawal limit or excess-withdrawal fee is listed. The schedule says the non-Bank of America ATM fee in the U.S. rises from $2.50 to $3.00 on February 19, 2027. The rates page ZIP widget again defaulted to the California sheet. The Deposit Agreement was not re-read."
     ]
   },
   {
     "institution": "wells-fargo",
     "name": "Wells Fargo Platinum Savings",
     "url": "https://www.wellsfargo.com/savings-cds/platinum/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.01,
       "conditionalApy": 0.05,
       "condition": "linked to a Premier Checking account (0.02% APY if linked to Prime Checking)",
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "Rates for ZIP 28202, which Wells Fargo maps to its Charlotte metropolitan area market (Cabarrus, Cleveland, Gaston, Iredell, Mecklenburg, Rowan, Stanly and Union counties), effective 12/05/2026 to 12/11/2026, read from the rates service behind wellsfargo.com/savings-cds/rates (a POST with the headers the page script sends; the rendered page showed rates as unavailable). Platinum Savings standard rate is 0.01% APY at all balances. A 4.00% APY promotion for new Wells Fargo savings customers (APY accurate as of 12/3/2026) requires depositing $25,000 within 30 days of opening and keeping a $25,000 minimum daily balance, so it is excluded. Way2Save Savings also pays 0.01% APY in this market; Platinum was chosen because it adds relationship rates and unlimited withdrawals, and its fee is waived at the $10,000 balance used here.",
-      "rateAsOf": "2026-12-05",
+      "apyNote": "Rates for ZIP 28202, which Wells Fargo maps to its Charlotte metropolitan area market (Cabarrus, Cleveland, Gaston, Iredell, Mecklenburg, Rowan, Stanly and Union counties), effective 12/12/2026 to 12/18/2026, read from the rates service behind wellsfargo.com/savings-cds/rates (a POST with the headers the page script sends; the rendered page showed rates as unavailable). Platinum Savings standard rate is 0.01% APY at all balances. A 4.00% APY promotion for new Wells Fargo savings customers (APY accurate as of 12/3/2026) requires depositing $25,000 within 30 days of opening and keeping a $25,000 minimum daily balance, so it is excluded. Way2Save Savings also pays 0.01% APY in this market; Platinum was chosen because it adds relationship rates and unlimited withdrawals, and its fee is waived at the $10,000 balance used here.",
+      "rateAsOf": "2026-12-12",
       "monthlyFee": 12,
       "waive": "balance",
       "waiveBalance": 3500,
@@ -737,7 +767,9 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "Platinum Savings allows check writing (fee schedule).",
       "subAccounts not verified on an official page.",
       "2026-11-29: fee, waivers, $25 minimum, unlimited withdrawals, ATM card access, Overdraft Protection with no transfer fee, joint accounts and external transfers were re-read on the product page, the Consumer Account Fee and Information Schedule (effective July 28, 2026), the Deposit Account Agreement (in use 7/28/2026) and the transfers page.",
-      "2026-12-06: the rates page again rendered 'Rates are unavailable at this time', but its rates service answered a POST for ZIP 28202 (market NC02) with the headers the page's script sends: Platinum Savings (sub-product 436) standard rate 0.01% at all balances from $0, $25 minimum to open, effective 12/05/2026 to 12/11/2026. The new-customer promotion is now 4.00% APY at $25,000+ (APY accurate as of 12/3/2026), still excluded. The $12 fee, $3,500 waiver, $25 minimum, unlimited withdrawals, ATM card, overdraft protection, joint accounts, check writing and external transfers were re-read on the product and transfers pages. The fee schedule PDF (CNS2013) was not re-read, so the linked-checking and employee waivers and the 64-day new-account rule carry over from 2026-11-29."
+      "2026-12-06: the rates page again rendered 'Rates are unavailable at this time', but its rates service answered a POST for ZIP 28202 (market NC02) with the headers the page's script sends: Platinum Savings (sub-product 436) standard rate 0.01% at all balances from $0, $25 minimum to open, effective 12/05/2026 to 12/11/2026. The new-customer promotion is now 4.00% APY at $25,000+ (APY accurate as of 12/3/2026), still excluded. The $12 fee, $3,500 waiver, $25 minimum, unlimited withdrawals, ATM card, overdraft protection, joint accounts, check writing and external transfers were re-read on the product and transfers pages. The fee schedule PDF (CNS2013) was not re-read, so the linked-checking and employee waivers and the 64-day new-account rule carry over from 2026-11-29.",
+      "2026-12-13: the rates page (wellsfargo.com/savings-cds/rates, defaulting to CA 94105) showed '-' for the standard and relationship Platinum Savings rates (rates unavailable), so the 0.01% standard rate was not re-read; only the new-customer promotion is visible (4.00% APY at $25,000+, APY accurate as of 12/3/2026, still excluded). The product page was re-read: $12 fee, $3,500 minimum daily balance waiver, $25 minimum, unlimited withdrawals, ATM card, optional Overdraft Protection, joint accounts and check writing. The Consumer Account Fee and Information Schedule (CNS2013, effective July 28, 2026) was re-read: Platinum Savings $12 fee waived with a $3,500 minimum daily balance or a current Wells Fargo employee or qualified retiree owner; Prime and Premier Checking waive monthly service fees on linked savings; fees are waived for fee periods ending within the first 64 days; no fee for Overdraft Protection transfers from linked savings (transfers are the exact amount or a minimum of $25).",
+      "2026-12-13: rates service for ZIP 28202 (Charlotte metro market), effective 12/12/2026 to 12/18/2026: Platinum Savings standard 0.01% APY, relationship rate 0.05% linked to Premier Checking and 0.02% linked to Prime Checking."
     ]
   },
   {
@@ -791,7 +823,8 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "Premium Boost needs a Citi Relationship Tier (Citi Priority: $30,000 to $199,999.99 in combined balances), an open Regular Checking account and Citi Savings account, opt-in, and monthly activity; at a $10,000 balance alone a new customer earns the standard rate.",
       "subAccounts not verified on an official page.",
       "2026-11-29: the savings rates page rendered no rate figures (it showed 'APY is accurate as of 11/29/2026' with no values), and a direct request to its rates service (gcgapi/prod/public/v1/bank/rates/retrieve) returned HTTP 401; apy, conditionalApy and rateAsOf are kept from 2026-11-25. Fee, waivers, no minimum, unlimited withdrawals, ATM card, Zelle, ACH and real-time transfers, Safety Check ($100 increments, no transfer fee) and joint accounts were re-read on the product page and the deposit agreement.",
-      "2026-12-06: the savings rates page (?zipcode=28202) and product page again showed 'APY is accurate as of 12/06/2026' with no rate figures, and the rates service (gcgapi/prod/public/v1/bank/rates/retrieve?zipCode=28202) returned HTTP 401; apy, conditionalApy and rateAsOf are still kept from 2026-11-25. Fee, waivers, no minimum, Premium Boost requirements, 65,000+ fee-free ATMs, Zelle, real-time transfers, multiple withdrawals and joint accounts were re-read on the product page. The deposit agreement PDF was unreadable today, so Safety Check and the region and withdrawal wording were not rechecked."
+      "2026-12-06: the savings rates page (?zipcode=28202) and product page again showed 'APY is accurate as of 12/06/2026' with no rate figures, and the rates service (gcgapi/prod/public/v1/bank/rates/retrieve?zipCode=28202) returned HTTP 401; apy, conditionalApy and rateAsOf are still kept from 2026-11-25. Fee, waivers, no minimum, Premium Boost requirements, 65,000+ fee-free ATMs, Zelle, real-time transfers, multiple withdrawals and joint accounts were re-read on the product page. The deposit agreement PDF was unreadable today, so Safety Check and the region and withdrawal wording were not rechecked.",
+      "2026-12-13: the savings rates page (?zipcode=28202), the product page and the current-interest-rates overview showed 'APY is accurate as of 12/13/2026' with no rate figures, and the rates service (gcgapi/prod/public/v1/bank/rates/retrieve?zipCode=28202) returned HTTP 401; apy, conditionalApy and rateAsOf are still kept from 2026-11-25. A web search summary said the rates page lists a 0.05% standard APY as of 12/13/2026, but that figure was not visible on the page as fetched, so it is not counted. The product page was re-read: $4.50 fee waived with a Relationship Tier, a $500+ average monthly balance or a Citi Regular or Access Checking account; no minimum deposit; multiple withdrawals; 65,000+ fee-free ATMs; Zelle, real-time and ACH transfers; joint accounts. The Consumer Deposit Account Agreement PDF could not be decoded by WebFetch, so the UTMA waiver, Safety Check, region and withdrawal wording were not rechecked."
     ]
   },
   {
@@ -859,14 +892,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "subAccounts not verified on an official page.",
       "2026-11-29: the Bank Smartly Savings rate page showed 'temporarily having trouble displaying our current rates' and the product page calculator showed 'The Service is down'; the rates service (zafinRateApi) needs a POST request that could not be made (a GET returned HTTP 405). apy, conditionalApy, condition and rateAsOf are kept from 2026-11-25. Fee, waivers, $25 minimum, rate bump eligibility, Zelle, Overdraft Protection, ATM, joint and withdrawal facts were re-read in the Consumer Pricing Information, the deposit agreement and the product page.",
       "A variant rate page (savings-account-interest-rates-var-1.html) states a 'Standard interest rate of 0.01% APY' with no ZIP or date shown; this conflicts with the 0.05% standard rate last read for ZIP 28202 and should be rechecked when the rates service is readable. On 2026-12-06 the same page also listed bonus offers ending March 31, 2026, so its static text appears out of date.",
-      "2026-12-06: the Bank Smartly Savings rate page again showed 'We're temporarily having trouble displaying our current rates' with unfilled ZIP and date placeholders, and the product page calculator showed 'The Service is down'; apy, conditionalApy, condition and rateAsOf are still kept from 2026-11-25. The Consumer Pricing Information PDF was unreadable today. Fee, waivers, $25 minimum, rate bump eligibility, joint accounts, no-fee overdraft protection transfers and U.S. Bank ATM access were re-read on the product page, rate page and savings overview."
+      "2026-12-06: the Bank Smartly Savings rate page again showed 'We're temporarily having trouble displaying our current rates' with unfilled ZIP and date placeholders, and the product page calculator showed 'The Service is down'; apy, conditionalApy, condition and rateAsOf are still kept from 2026-11-25. The Consumer Pricing Information PDF was unreadable today. Fee, waivers, $25 minimum, rate bump eligibility, joint accounts, no-fee overdraft protection transfers and U.S. Bank ATM access were re-read on the product page, rate page and savings overview.",
+      "2026-12-13: the Bank Smartly Savings rate page again showed 'We're temporarily having trouble displaying our current rates' with 'currentdate' and 'currentZipCode' placeholders, and the product page calculator showed 'The Service is down'; apy, conditionalApy, condition and rateAsOf are still kept from 2026-11-25. A web search summary said the rate page showed a 0.05% standard rate and 3.50% at $25,000+ effective December 12, 2026, but for ZIP 55402 (Minneapolis), not 28202, and it was not visible on the page as fetched, so it is not used. The variant page (savings-account-interest-rates-var-1.html) still states a 0.01% standard APY next to bonus offers that ended March 31, 2026. The Consumer Pricing Information (effective August 10, 2026) was re-read: $5 fee waived for an owner on Smartly Checking, Safe Debit or a Smartly Visa Signature Card, or an account holder 17 or younger; $25 minimum; single interest tier; the rate bump needs one of those products and varies with Combined Qualifying Balance; $3.00 non-U.S. Bank ATM transaction fee; Zelle works with eligible checking or savings accounts; no Overdraft Protection transfer fee from linked deposit accounts; no withdrawal limit or excess-withdrawal fee listed. The product page also confirmed joint accounts and up to 3.50% APY with an eligible product (no ZIP or date shown)."
     ]
   },
   {
     "institution": "anderson-brothers-bank",
     "name": "Regular Savings Account",
     "url": "https://www.abbank.com/personal/accounts/savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.25,
       "conditionalApy": null,
@@ -920,15 +954,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "conway-national-bank",
     "name": "Passbook Savings Account",
     "url": "https://conwaynationalbank.com/personal/personal-savings/passbook-savings-account/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.35,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "Single rate, 0.35% rate and 0.35% APY on the deposit rates page, RATES EFFECTIVE: December 2, 2026. Product page says the rate may change quarterly. This is the bank's only general-purpose savings account.",
-      "rateAsOf": "2026-12-02",
+      "apyNote": "Single rate, 0.35% rate and 0.35% APY on the deposit rates page, RATES EFFECTIVE: December 9, 2026. Product page says the rate may change quarterly. This is the bank's only general-purpose savings account.",
+      "rateAsOf": "2026-12-09",
       "monthlyFee": 0.33,
       "waive": "easy",
       "waiveBalance": null,
@@ -982,15 +1016,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "bank-of-travelers-rest",
     "name": "Personal Savings",
     "url": "https://www.bankoftravelersrest.com/savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.15,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "Single tier ($25 and over), 0.15% rate and 0.15% APY; rates page says the APY is accurate as of October 20, 2026.",
-      "rateAsOf": "2026-10-20",
+      "apyNote": "Single tier ($25 and over), 0.15% rate and 0.15% APY; rates page says the APY is accurate as of December 10, 2026.",
+      "rateAsOf": "2026-12-10",
       "monthlyFee": 5,
       "waive": "balance",
       "waiveBalance": 200,
@@ -1090,14 +1124,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     ],
     "notes": [
       "2026-11-29: every scfederal.org page tried (rates page, Share Savings product page, fee schedule, online banking, Zelle, and the sitemap, with and without www) returned HTTP 403 to automated fetches; no facts could be re-read today, so all facts are kept from 2026-11-26.",
-      "2026-12-06: the rates page, Share Savings product page and branch locator again returned HTTP 403 to automated fetches; all facts are kept from 2026-11-26."
+      "2026-12-06: the rates page, Share Savings product page and branch locator again returned HTTP 403 to automated fetches; all facts are kept from 2026-11-26.",
+      "2026-12-13: the rates page returned HTTP 403 to automated fetches; all facts are kept from 2026-11-26."
     ]
   },
   {
     "institution": "srp-federal-credit-union",
     "name": "Member Boost Savings Account",
     "url": "https://srpfcu.org/bank/accounts/member-boost-savings-account/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 1.5,
       "conditionalApy": null,
@@ -1235,21 +1270,23 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
         "what": "External account transfers and Pay-a-Person"
       }
     ],
-    "notes": []
+    "notes": [
+      "2026-12-13: the rates page still shows Flexible Savings 0.15% APY with no date; the Deposit Rate Schedule PDF and fee schedule PDF downloaded but could not be read as text, so the as-of date and the statement mail fee were not re-confirmed."
+    ]
   },
   {
     "institution": "live-oak-bank",
     "name": "Personal High-Yield Savings",
     "url": "https://www.liveoak.bank/personal-savings/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 4.0,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "Single rate for all balances (4.00% APY, 3.92% interest rate). Rate data embedded in the page shows a rate effective date of 11/16/2026; the visible 'rates as of' field did not render in the page text.",
-      "rateAsOf": "2026-11-16",
+      "apyNote": "Single rate for all balances (4.00% APY, 3.92% interest rate). Rate data embedded in the page shows a rate effective date of 12/7/2026; the visible 'rates as of' field did not render in the page text.",
+      "rateAsOf": "2026-12-07",
       "monthlyFee": 0,
       "waive": "none-needed",
       "waiveBalance": null,
@@ -1286,14 +1323,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "jointAccounts left null: the savings page and support FAQ do not say whether joint ownership is offered on savings (the CD FAQ allows a co-owner, but that was not confirmed for savings).",
       "subAccounts left null: not addressed on the pages read.",
       "atmAccess false: the page says the savings account does not include checks or a debit card.",
-      "2026-12-06: the product page, read by direct download, embeds personal_apy 4.00 and a rate effective date of 11/16/2026; fee and transfer terms re-read the same day."
+      "2026-12-06: the product page, read by direct download, embeds personal_apy 4.00 and a rate effective date of 11/16/2026; fee and transfer terms re-read the same day.",
+      "2026-12-13: the product page loaded through WebFetch and shows 4.00% APY, $0 monthly maintenance fee, no minimum to open ($0.01 to earn interest), no limit on the number of transfers and a $250,000 per transfer day cap. The rate effective date field was blank in the rendered page text, so the 11/16/2026 effective date could not be re-read; the page is listed as blocked so the embedded date can be read by direct download."
     ]
   },
   {
     "institution": "north-state-bank",
     "name": "High Yield Savings",
     "url": "https://www.northstatebank.com/personal/spend-and-save/savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": null,
       "conditionalApy": 1.0,
@@ -1341,14 +1379,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "apy is null because the High Yield Savings rate requires an existing checking account or $15,000+ loan, and North State does not publish a rate for its standard Everyday Savings account. 2026-11-29: re-checked the savings page and the High Yield Savings product page; Everyday Savings still shows terms ($100 to open, $4 fee waived at $100, 2 free withdrawals) but no rate or APY. No rate sheet or truth-in-savings PDF is linked from either page, and a site search found none.",
       "2026-12-06: both pages re-read; Everyday Savings still shows no rate or APY, and no rate sheet or disclosure is linked. High Yield Savings tiers unchanged with a new rate date of December 1, 2026.",
       "No fee schedule or truth-in-savings PDF was linked from the savings page; terms come from the savings page itself.",
-      "atmAccess, subAccounts and jointAccounts not stated on the pages read."
+      "atmAccess, subAccounts and jointAccounts not stated on the pages read.",
+      "2026-12-13: savings page and High Yield Savings product page re-read. Everyday Savings still shows terms ($100 to open, $4 fee waived at $100 minimum daily balance, 2 free withdrawals then $3) but no rate or APY, and no rate sheet or disclosure PDF is linked. High Yield Savings unchanged: 1.00% APY up to $10,000, 0.45% above, as of December 1, 2026; $500 to open, $6 fee waived at $500, 2 free withdrawals then $3; requires active checking or a $15,000+ loan."
     ]
   },
   {
     "institution": "piedmont-federal-bank",
     "name": "Statement Savings",
     "url": "https://www.piedmontfederal.bank/personal/savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.05,
       "conditionalApy": null,
@@ -1405,7 +1444,8 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "The rates page lists a 'Companion Deposit Account' at 2.25% APY ($2,500 minimum), but the site sitemap files it under Certificates of Deposit and no product page could be found, so it was not used.",
       "PFStart/PFGo Savings (0.20% APY up to $2,500) is a youth account and was excluded.",
       "2026-11-29: the Retail Fee Schedule PDF is an image with no text layer, but it was read visually today. It lists 'Excessive Activity Fee (Over limit of 6) (Savings and Money Market accounts) $10.00 per item'. The schedule does not state the period for the limit of 6, so withdrawalsPerMonth stays not stated.",
-      "atmAccess, subAccounts and jointAccounts not stated on the pages read."
+      "atmAccess, subAccounts and jointAccounts not stated on the pages read.",
+      "2026-12-13: rates page still shows Statement Savings 0.05% rate / 0.05% APY, $100 minimum opening balance, $0.01 daily balance to obtain the APY, and a 'Month Day Year' placeholder instead of a rates-as-of date. Savings page still gives $100 to open and the $2 fee waived with a $100 average daily balance (comparison card footnote also lists $2,500 in deposits or 25 debit purchases and 'Otherwise, $20 Monthly Fee'; the Statement Savings footnote says 'Otherwise, $2 Monthly Maintenance Fee'). Fee schedule PDF not re-read today."
     ]
   },
   {
@@ -1481,14 +1521,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "The Truth-in-Savings PDF rate schedule template lists five High Yield Savings balance tiers with blank rates; the live product and rates pages show two tiers. The web pages were used.",
       "atmAccess null: the High Yield Savings FAQ lists digital banking, transfers and branches as ways to access funds; ATM access to this account is not stated.",
       "subAccounts null: not stated whether more than one High Yield Savings account can be opened.",
-      "2026-11-29: the High Yield Savings product page, the checking and savings rates page and the savings overview page all returned HTTP 403, so the 3.00% / 0.10% APY tiers, $0 fee and withdrawal terms could not be re-read today; rate facts kept from 2026-11-26. The Truth-in-Savings disclosure ($25 minimum opening deposit, no minimum balance to avoid a service fee, tier applies to the full balance, no transaction limit beyond a deposit within 6 months) and the Personal Fee Schedule effective January 1, 2026 (no excess-withdrawal fee; $5/month inactive fee after 6 months, not charged at $250 or more) were re-read and are unchanged."
+      "2026-11-29: the High Yield Savings product page, the checking and savings rates page and the savings overview page all returned HTTP 403, so the 3.00% / 0.10% APY tiers, $0 fee and withdrawal terms could not be re-read today; rate facts kept from 2026-11-26. The Truth-in-Savings disclosure ($25 minimum opening deposit, no minimum balance to avoid a service fee, tier applies to the full balance, no transaction limit beyond a deposit within 6 months) and the Personal Fee Schedule effective January 1, 2026 (no excess-withdrawal fee; $5/month inactive fee after 6 months, not charged at $250 or more) were re-read and are unchanged.",
+      "2026-12-13: the High Yield Savings product page and the checking and savings rates page both returned HTTP 403 to automated fetches, so the 3.00% / 0.10% APY tiers, $0 fee and withdrawal terms could not be re-read; facts kept from 2026-11-26."
     ]
   },
   {
     "institution": "truliant-federal-credit-union",
     "name": "High Yield Rewards Savings",
     "url": "https://www.truliantfcu.org/bank/high-yield-rewards-savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.1,
       "conditionalApy": 3.4,
@@ -1568,7 +1609,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "allegacy-financial",
     "name": "Daily Access Savings",
     "url": "https://allegacy.org/personal/savings/daily-access",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.1,
       "conditionalApy": null,
@@ -1636,14 +1677,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "Judgment call: AllHealth Wellness Savings pays 0.10% to 1.05% APY depending on monthly visits to YMCA of Northwest North Carolina or the Kaplan Center (12 visits for 1.05%; one account per household). It is technically the highest-yielding savings account but is a wellness incentive, not a general emergency-fund account, so Daily Access Savings was used. Swap if you prefer the strict rule (apy 0.10, conditionalApy 1.05).",
       "The savings overview page says 'unlimited withdrawals' for Daily Access Savings, but the fee schedule charges $5 per transaction over six per month for Savings and Money Market accounts. The fee schedule was used.",
       "The product page says there is no monthly maintenance fee but separately describes a $3 single service fee when the balance is under $100; the fee schedule lists it as $3.00 per month.",
-      "atmAccess, subAccounts and jointAccounts not stated on the pages read."
+      "atmAccess, subAccounts and jointAccounts not stated on the pages read.",
+      "2026-12-13: product and rates pages still show 0.10% APY at every tier as of 02.17.26, with the conflicting '0.30% APY applies to all balance tiers' footnote. The fee schedule web page still lists the $3.00 single service fee, $5.00 per transaction over six per month and $3.00 same-day external transfer; the fee schedule PDF (2026.08.28) is compressed and could not be read as text today."
     ]
   },
   {
     "institution": "united-bank-zebulon",
     "name": "Regular Savings",
     "url": "https://www.accessunited.com/personal/bank/savings-accounts",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.5,
       "conditionalApy": 0.6,
@@ -1704,7 +1746,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "primesouth-bank",
     "name": "Prime Savings",
     "url": "https://www.primesouth.com/Personal/Personal-Savings/Prime-Savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.01,
       "conditionalApy": 0.5,
@@ -1765,7 +1807,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "american-pride-bank",
     "name": "High Yield Savings",
     "url": "https://www.americanpride.bank/personal/savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 4.0,
       "conditionalApy": null,
@@ -1826,7 +1868,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "delta-community-credit-union",
     "name": "Personal Savings Account",
     "url": "https://www.deltacommunitycu.com/personal/banking/savings/savings-accounts.html",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.25,
       "conditionalApy": null,
@@ -1897,7 +1939,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "robins-financial-credit-union",
     "name": "Savings Account",
     "url": "https://www.robinsfcu.org/savings-accounts",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.35,
       "conditionalApy": null,
@@ -1970,7 +2012,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "georgias-own-credit-union",
     "name": "Primary Savings",
     "url": "https://www.georgiasown.org/savings/primary-savings",
-    "asOf": "2026-11-26",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.1,
       "conditionalApy": null,
@@ -2028,20 +2070,25 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       {
         "url": "https://www.georgiasown.org/locations",
         "what": "Branch list used for branch counts"
+      },
+      {
+        "url": "https://www.georgiasown.org/pdf/disclosures/tis_fee_schedule.pdf",
+        "what": "Consumer Truth-in-Savings Fee Schedule (version 1.01.25): $5.00 per item savings excess withdrawal fee above six per month, $5.00 mailed statement fee, $5.00 monthly inactive fee (savings inactive after 12 months with no transactions and balance below $250), external account to account transfers free"
       }
     ],
     "notes": [
       "GA count of 30 is every entry under 'Georgia's Own Branches', including the self-service-only Engagement Center and the North Fulton Commercial Center.",
       "Joint accounts, sub-accounts and ATM access to savings are not stated on the pages read.",
       "2026-11-29: the rates page's rate and Service Fees tables did not render in the fetch tool and no fee schedule PDF was found, so the $5 excess withdrawal fee is kept from 2026-11-26. The Truth-in-Savings Disclosure read today confirms the tiers, the 6 per month limit and that a per-item fee from the separate fee schedule applies above it.",
-      "2026-12-06: the Truth-in-Savings Disclosure (October 1 to December 31, 2026) again confirms the tiers, the $5 minimum and the 6 per month limit. The rates page's rate and Service Fees tables still did not render and no Truth-in-Savings Fee Schedule was found (georgiasown.org/disclosures returns 404), so the $5 excess withdrawal fee was not re-seen today."
+      "2026-12-06: the Truth-in-Savings Disclosure (October 1 to December 31, 2026) again confirms the tiers, the $5 minimum and the 6 per month limit. The rates page's rate and Service Fees tables still did not render and no Truth-in-Savings Fee Schedule was found (georgiasown.org/disclosures returns 404), so the $5 excess withdrawal fee was not re-seen today.",
+      "2026-12-13: the Consumer Truth-in-Savings Fee Schedule PDF (georgiasown.org/pdf/disclosures/tis_fee_schedule.pdf, version 1.01.25) was found and read; it confirms the $5.00 per item excess withdrawal fee above six per month and the $5.00 mailed statement fee. The Truth-in-Savings Disclosure (October 1 to December 31, 2026) again shows 0.10% / 0.10% APY for $5.01 to $49,999.99. The rates page tables still do not render in the fetch tool. The disclosure's rate period ends December 31, 2026, so a new quarterly disclosure is expected for January."
     ]
   },
   {
     "institution": "seacoast-bank",
     "name": "Seacoast Premier Savings",
     "url": "https://www.seacoastbank.com/switch600",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.5,
       "conditionalApy": null,
@@ -2103,7 +2150,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "amerant-bank",
     "name": "Savings",
     "url": "https://www.amerantbank.com/personal/personal-savings/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.05,
       "conditionalApy": null,
@@ -2115,7 +2162,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "monthlyFee": 5,
       "waive": "balance",
       "waiveBalance": 300,
-      "feeWaiver": "Average balance of $300 per statement cycle, or keep $1 in an Amerant Checking, Interest Checking or Money Market account on the last business day of the statement cycle, or keep a $35,000 combined monthly average balance in Amerant deposit or investment accounts",
+      "feeWaiver": "Average balance of $300 per statement cycle, or keep $1 in an Amerant Checking, Interest Checking or Money Market account on the last business day of the statement cycle",
       "minOpen": 50,
       "minBalanceForApy": 50,
       "withdrawalsPerMonth": 6,
@@ -2155,13 +2202,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
         "what": "Customer service hours"
       }
     ],
-    "notes": []
+    "notes": [
+      "2026-12-13: on the personal savings comparison table, the 'Other Ways to Avoid Monthly Service Fees' row has two cells under the two fee-bearing columns (Savings, then Relationship Money Market): the $1 in checking or money market option comes first and the '$35,000 combined monthly average balance in Amerant deposit and/or investment accounts' option second, so the $35,000 option reads as belonging to Relationship Money Market. The Savings product page lists only the $300 average balance and the $1 checking or money market balance waivers, so the $35,000 option was dropped from feeWaiver."
+    ]
   },
   {
     "institution": "ocean-bank",
     "name": "Ocean Personal Savings",
     "url": "https://www.oceanbank.com/personal/personal-banking/savings.html",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.1,
       "conditionalApy": null,
@@ -2207,7 +2256,8 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     ],
     "notes": [
       "The Deposit Account Rates sheet (APYs accurate as of 10/6/2025) labels its 0.20% row ($100,000.00 and above) 'Ocean Personal Savings for Young Savers'; this row treats it as the upper Personal Savings tier. A $10,000 balance earns 0.10% either way.",
-      "2026-12-06: the Schedule of Fees effective December 1, 2026 lists Ocean Personal Savings for Young Savers as its own account for holders 17 and younger (no minimum to open, no monthly fee), so it is not confirmed that adult Personal Savings balances of $100,000 and above earn 0.20%. The rate sheet is still dated 10/6/2025."
+      "2026-12-06: the Schedule of Fees effective December 1, 2026 lists Ocean Personal Savings for Young Savers as its own account for holders 17 and younger (no minimum to open, no monthly fee), so it is not confirmed that adult Personal Savings balances of $100,000 and above earn 0.20%. The rate sheet is still dated 10/6/2025.",
+      "2026-12-13: the Deposit Account Rates sheet still says 'APYs are accurate as of 10/6/2025' (0.10% on $0 to $99,999.99; 0.20% row labeled for Young Savers). The Schedule of Fees effective December 1, 2026 (rev 10.9.26) still lists Personal Savings at $250 to open, $5 fee waived with a $250 average daily balance, $5 per excessive transaction over six per month."
     ]
   },
   {
@@ -2276,7 +2326,8 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     ],
     "notes": [
       "2026-11-29: the High Yield Savings product page, read by direct HTTP request, still shows 4.50% APY on the first $500, no monthly fees, $0 to open and the $2,000 monthly deposit rule; the other suncoast.com pages (Savings overview, Rates and Fees, Membership Eligibility, Contact Us, Digital Banking) returned HTTP 403. The High Yield Truth-in-Savings disclosure (last dividend declaration 03-04-25 rev 11-25-25) and the Share Rate Schedule (last dividend declaration 09/02/2025) were read and match the row: 4.50% APY on $0 to $500 and 0.25% dividend rate above when qualified, 0.25% APY when not, an open High Yield Checking account plus $2,000 aggregated monthly deposits with internal transfers excluded, no account limitations, Regular Share 0.25% APY with a $5 par share. The 'APY accurate as of 03/18/2024' page date, external transfers, Pay a Person and joint accounts were not seen today and are kept from 2026-11-26.",
-      "2026-12-06: the High Yield Truth-in-Savings disclosure (last dividend declaration 03-04-25 rev 11-25-25) was read again and still matches the row. suncoast.com pages (Membership Eligibility, sitemap) returned HTTP 403 to automated fetches; the product page was not re-read, so the no-monthly-fee and $0 opening facts were not seen today."
+      "2026-12-06: the High Yield Truth-in-Savings disclosure (last dividend declaration 03-04-25 rev 11-25-25) was read again and still matches the row. suncoast.com pages (Membership Eligibility, sitemap) returned HTTP 403 to automated fetches; the product page was not re-read, so the no-monthly-fee and $0 opening facts were not seen today.",
+      "2026-12-13: the High Yield Truth-in-Savings disclosure (last dividend declaration 03-04-25 rev 11-25-25) still shows 4.40% dividend rate / 4.50% APY on $0 to $500 and 0.25% above when qualified, 0.25% / 0.25% when not, an open High Yield Checking account plus $2,000 aggregated monthly deposits (internal transfers excluded), no minimum opening deposit or service-fee balance listed, and no account limitations. The High Yield Savings product page returned HTTP 403, so the no-monthly-fee and $0 opening facts were not seen on the product page today."
     ]
   },
   {
@@ -2338,14 +2389,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "notes": [
       "2026-11-29: the savings product page, the rates hub and the contact page redirected to a bot check (validate.perfdrive.com), and the Savings, IRA and HSA rates page loaded without its rate table. The 0.05% APY, the $50 minimum to earn dividends and the external transfers FAQ were not seen today and are kept from 2026-11-26. The rates page's Truth-in-Savings disclosure still shows 'Effective Date 1/22/2026'.",
       "2026-11-29: the Fee Schedule (effective February 1, 2026) lists Primary Savings with a $5 minimum deposit, no savings maintenance or excess withdrawal fee, and free Person to Person (P2P) payments. The Membership Agreement and Disclosures (July 1, 2025) offers joint accounts, limits savings to six transfers and withdrawals per month (reclassification or closure if exceeded, no fee), and says the Visa Debit Card can withdraw from savings at ATMs, so atmAccess is now true.",
-      "2026-12-06: the savings product page again redirected to a bot check (validate.perfdrive.com) and the Savings, IRA and HSA rates page again loaded without its rate table (Truth-in-Savings 'Effective Date 1/22/2026' still shown). The Fee Schedule (effective February 1, 2026) still lists a $5 minimum deposit in Primary Savings, no savings fees and free P2P. The 0.05% APY is kept from 2026-11-26."
+      "2026-12-06: the savings product page again redirected to a bot check (validate.perfdrive.com) and the Savings, IRA and HSA rates page again loaded without its rate table (Truth-in-Savings 'Effective Date 1/22/2026' still shown). The Fee Schedule (effective February 1, 2026) still lists a $5 minimum deposit in Primary Savings, no savings fees and free P2P. The 0.05% APY is kept from 2026-11-26.",
+      "2026-12-13: the savings product page redirected to a bot check (validate.perfdrive.com) and the Savings, IRA and HSA rates page loaded without its rate table (Truth-in-Savings 'Effective Date 1/22/2026' still shown). The Fee Schedule (effective February 1, 2026) still lists a $5 minimum deposit in Primary Savings, no savings maintenance or excess withdrawal fee, and free Person to Person (P2P) payments. The 0.05% APY is kept from 2026-11-26."
     ]
   },
   {
     "institution": "midflorida-credit-union",
     "name": "High Five Savings",
     "url": "https://www.midflorida.com/personal/savings/high-five-savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.99,
       "conditionalApy": null,
@@ -2406,22 +2458,23 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       }
     ],
     "notes": [
-      "2026-12-06: the Account Rates page's 'Rates effective' date matched the date of each read (11/29/2026 on 2026-11-29, 12/06/2026 on 2026-12-06), so rateAsOf uses the product page's 'APY accurate as of December 1, 2026'."
+      "2026-12-06: the Account Rates page's 'Rates effective' date matched the date of each read (11/29/2026 on 2026-11-29, 12/06/2026 on 2026-12-06), so rateAsOf uses the product page's 'APY accurate as of December 1, 2026'.",
+      "2026-12-13: the Account Rates page again showed 'Rates effective 12/13/2026', the date of the read, with the same High Five rates (4.889% / 5.00% to $2,000, 0.010% above)."
     ]
   },
   {
     "institution": "founders-federal-credit-union",
     "name": "Regular Savings Account",
     "url": "https://www.foundersfcu.com/savings-accounts",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.1,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "Single rate, 0.10% dividend rate and 0.10% APY on the dividend rates page, Rates Effective December 4, 2026. Dividends compound and credit monthly. Loyalty Select pays 4.07% APY but cannot take member deposits (it is funded only by Founders loyalty programs, with Edge Up round-ups capped at $100 a month), so it is excluded. Money Market Plus is a money market and is excluded.",
-      "rateAsOf": "2026-12-04",
+      "apyNote": "Single rate, 0.10% dividend rate and 0.10% APY on the dividend rates page, Rates Effective December 11, 2026. Dividends compound and credit monthly. Loyalty Select pays 4.07% APY but cannot take member deposits (it is funded only by Founders loyalty programs, with Edge Up round-ups capped at $100 a month), so it is excluded. Money Market Plus is a money market and is excluded.",
+      "rateAsOf": "2026-12-11",
       "monthlyFee": 0,
       "waive": "none-needed",
       "waiveBalance": null,
@@ -2482,14 +2535,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "The Regular Savings Account is the primary share account that establishes membership; the product page says it requires a credit evaluation.",
       "Withdrawal limits and any excess withdrawal fee for savings are not stated on the pages read.",
       "Cash deposits are inferred from the branch offices offering teller service (the contact page names Rock Hill Center as the one site without teller service); no page states cash deposits to savings directly.",
-      "Membership is taken from the field of membership in Founders' federal charter, as reported in RAVEN's Founders deep dive (/blog/founders-credit-union-mill-town); foundersfcu.com's membership pages refused automated reads on 2026-11-26."
+      "Membership is taken from the field of membership in Founders' federal charter, as reported in RAVEN's Founders deep dive (/blog/founders-credit-union-mill-town); foundersfcu.com's membership pages refused automated reads on 2026-11-26.",
+      "2026-12-13: the dividend rates page, savings product page and truth-in-savings schedule returned HTTP 403 to automated fetches; all facts are kept from 2026-12-06."
     ]
   },
   {
     "institution": "allsouth-federal-credit-union",
     "name": "Membership Savings",
     "url": "https://www.allsouth.org/membership-savings/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.2,
       "conditionalApy": null,
@@ -2573,7 +2627,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "palmetto-citizens-federal-credit-union",
     "name": "Prime Share (Savings)",
     "url": "https://www.palmettocitizens.org/personal/savings/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.25,
       "conditionalApy": null,
@@ -2635,15 +2689,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "sharonview-federal-credit-union",
     "name": "High-Yield Savings Account",
     "url": "https://www.sharonview.org/banking/savings/high-yield-savings-account",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.05,
       "conditionalApy": 3.2,
       "condition": "Each calendar month, keep a $100 average daily balance and receive at least $100 in aggregate ACH deposits into the account",
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "3.15% dividend rate and 3.20% APY on average daily balances from $100 to $100,000 when the monthly requirements are met; 0.05% APY if they are not. A $10,000 balance sits in the $100 to $100,000 tier, so no blending is needed. The rates page says APYs are current as of November 18, 2026; the product page says accurate as of August 1, 2026, with the same rates. The Regular Share pays 0.05% APY with no condition.",
-      "rateAsOf": "2026-11-18",
+      "apyNote": "3.15% dividend rate and 3.20% APY on average daily balances from $100 to $100,000 when the monthly requirements are met; 0.05% APY if they are not. A $10,000 balance sits in the $100 to $100,000 tier, so no blending is needed. The rates page says dividend rates and APYs are accurate as of December 1, 2026 (its footnote still says APY current as of November 18, 2026); the product page says accurate as of August 1, 2026, with the same rates. The Regular Share pays 0.05% APY with no condition.",
+      "rateAsOf": "2026-12-01",
       "monthlyFee": 0,
       "waive": "none-needed",
       "waiveBalance": null,
@@ -2701,7 +2755,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "state-employees-credit-union",
     "name": "Share Account",
     "url": "https://www.ncsecu.org/accounts/savings/share.html",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.25,
       "conditionalApy": null,
@@ -2790,7 +2844,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "civic-federal-credit-union",
     "name": "Select Savings Account",
     "url": "https://www.civicfcu.org/bank/savings/select-savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.25,
       "conditionalApy": null,
@@ -2974,14 +3028,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "supportLevel unknown: the join page says the member service center is available 24/7, but the only 24/7 service described elsewhere is automated audio banking; live-agent hours are not stated.",
       "Club Account (0.30%) and Youth Savings (0.30%) pay the same rate; Money Market, IRA savings and certificates are excluded by the method.",
       "The site blocks automated fetches; pages were read in a browser.",
-      "subAccounts not stated on the pages read."
+      "subAccounts not stated on the pages read.",
+      "2026-12-13: the account rates page returned HTTP 403 to automated fetches (the site blocks automated access), so the 0.30% APY and terms could not be re-read; facts kept from 2026-11-26."
     ]
   },
   {
     "institution": "skyla-credit-union",
     "name": "Purpose Savings",
     "url": "https://www.skylacu.com/bank/savings/purpose",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.1,
       "conditionalApy": 4.1,
@@ -3054,14 +3109,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "subAccounts false: only one Purpose Savings account per primary member; savings goals can be tracked in Digital Banking.",
       "jointAccounts not stated for this account on the pages read.",
       "Brand name is Skyla Credit Union; the insured savings page says Skyla is federally chartered.",
-      "2026-12-06: the product page headline shows 4.00% APY for the $1,000.01 to $10,000 tier, while its fine print, the rates page and the Truth-in-Savings disclosure (effective 12.01.2026) show 3.928% APR with a 4.10% to 5.00% APY range for that tier. The blended 4.10% figure is unchanged."
+      "2026-12-06: the product page headline shows 4.00% APY for the $1,000.01 to $10,000 tier, while its fine print, the rates page and the Truth-in-Savings disclosure (effective 12.01.2026) show 3.928% APR with a 4.10% to 5.00% APY range for that tier. The blended 4.10% figure is unchanged.",
+      "2026-12-13: rates page still shows Purpose Savings tiers 4.889% / 5.00% APY to $1,000, 3.928% APR with 4.10% to 5.00% APY on $1,000.01 to $10,000, 0.10% above $10,000, non-qualifying 0.10%, rates as of 12/01/2026; the account limitations column shows '-' for Purpose Savings. Product page unchanged ($25 monthly deposit plus eStatements, $25 to open, no monthly fee, $2 paper statement fee, 6 free foreign ATM withdrawals, one account per primary member). The Truth-in-Savings PDF could not be read as text today."
     ]
   },
   {
     "institution": "georgia-united-credit-union",
     "name": "High Earning Savings",
     "url": "https://gucu.org/bank/savings/high-earning-savings-account",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 1.75,
       "conditionalApy": 3.15,
@@ -3134,14 +3190,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "The $100 net deposit requirement is treated as a condition, so the no-condition 1.75% is used as apy and 3.15% as conditionalApy. The product page notes that withdrawals can reduce the month's net deposit total.",
       "The fee schedule lists a $5.00 monthly inactive account fee between 6 and 12 months of inactivity and a dormant fee after 60 months, with combined fees capped at $60.00 for the life of the membership.",
       "atmAccess null: the FAQ says members can withdraw at network ATMs, but ATM access to this specific account is not stated.",
-      "subAccounts null: not stated whether more than one High Earning Savings account can be opened."
+      "subAccounts null: not stated whether more than one High Earning Savings account can be opened.",
+      "2026-12-13: rates page and product page now list balances of $25,000 or more at a 3.11% dividend rate (3.15% APY) alongside the qualified rate for balances under $25,000; this does not change the $10,000 figures (1.75% APY without qualifying deposits, 3.15% APY with $100 or more in monthly net deposits). Both pages still show a 'Rates current as of' / 'Rates effective as of' label with no date."
     ]
   },
   {
     "institution": "lge-community-credit-union",
     "name": "Savings",
     "url": "https://www.lgeccu.org/bank/personal-accounts/savings-and-certificates.html",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.25,
       "conditionalApy": null,
@@ -3219,7 +3276,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "banksouth",
     "name": "Added Advantage Savings",
     "url": "https://banksouth.com/checking-savings-account-rates",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.7,
       "conditionalApy": 2.22,
@@ -3284,7 +3341,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "center-parc-credit-union",
     "name": "Kasasa Saver",
     "url": "https://www.mycenterparc.com/personal/savings/kasasa-saver/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.05,
       "conditionalApy": 4.0,
@@ -3353,7 +3410,7 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "first-federal-bank-lake-city",
     "name": "Statement Savings",
     "url": "https://www.ffbf.com/personal/savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.01,
       "conditionalApy": 0.16,
@@ -3417,15 +3474,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
     "institution": "crews-bank-and-trust",
     "name": "Personal Savings",
     "url": "https://crews.bank/personal/banking/savings",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.07,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "Deposit rate sheet, Effective: 10/05/26: Personal Savings pays 0.04% rate and APY at $200.00 to $2,499.99, 0.07% rate and APY at $2,500.00 to $49,999.99, 2.55% rate (2.58% APY) at $50,000.00 to $499,999.99 and 2.85% rate (2.89% APY) at $500,000.00 or higher. A $10,000 balance falls in the 0.07% tier. The sheet says its rates apply to accounts located in Central and Southwest Florida.",
-      "rateAsOf": "2026-10-05",
+      "apyNote": "Deposit rate sheet, Effective: 12/10/26: Personal Savings pays 0.04% rate and APY at $200.00 to $2,499.99, 0.07% rate and APY at $2,500.00 to $49,999.99, 2.70% rate (2.74% APY) at $50,000.00 to $499,999.99 and 3.05% rate (3.10% APY) at $500,000.00 or higher. A $10,000 balance falls in the 0.07% tier. The sheet says its rates apply to accounts located in Central and Southwest Florida.",
+      "rateAsOf": "2026-12-10",
       "monthlyFee": 5,
       "waive": "balance",
       "waiveBalance": 200,
@@ -3482,14 +3539,15 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "The rate sheet lists tier ranges but does not say whether a tier rate applies to the whole balance. If 0.04% applied to the first $2,499.99 and 0.07% only to the rest, a $10,000 balance would earn about 0.06%.",
       "Withdrawal limits for Personal Savings are not stated on the pages read.",
       "atmAccess, subAccounts and jointAccounts are not stated on the pages read.",
-      "Personal Money Market (0.75% APY at $2,500 to $24,999.99) and the HSA (3.05% APY) were excluded as a money market and a health savings account."
+      "Personal Money Market (0.75% APY at $2,500 to $24,999.99) and the HSA (3.05% APY) were excluded as a money market and a health savings account.",
+      "2026-12-13: a new deposit rate sheet (Effective: 12/10/26) replaced the 10/05/26 sheet. The $10,000 tier is unchanged at 0.07%; the $50,000 to $499,999.99 tier rose from 2.55% (2.58% APY) to 2.70% (2.74% APY) and the $500,000 and higher tier changed from 2.85% (2.89% APY) to 3.05% (3.10% APY). The product page still shows no minimum opening deposit, the $5 charge avoided with a $200 minimum daily balance, the $3 charge avoided with Online Statements, and interest on balances of $200 or more."
     ]
   },
   {
     "institution": "fairwinds-credit-union",
     "name": "Emergency Savings",
     "url": "https://www.fairwinds.org/personal/savings-accounts/emergency-savings-account",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.59,
       "conditionalApy": 3.1,
@@ -3572,22 +3630,23 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "Signature Savings (2.15% at $10,000) requires Signature Checking; Investor Savings (3.10%) requires $25,000 in LPL investments; My First Home Savings (3.57%) is a 12-month certificate. All were excluded.",
       "subAccounts false: Emergency Savings is limited to one per member.",
       "atmAccess null: ATM access to this savings account is not stated.",
-      "Member Services is labeled 24/7 on the contact page; the page does not say whether live agents, rather than the virtual assistant, answer at all hours."
+      "Member Services is labeled 24/7 on the contact page; the page does not say whether live agents, rather than the virtual assistant, answer at all hours.",
+      "2026-12-13: the Emergency Savings product page showed placeholders where the APYs should be; the Truth-in-Savings disclosure (Last Dividend Declaration Date 11/23/2026) and the rates page (5.00% APY up to $1,000, Freedom 0.10%, Save Smart 3.10% up to $100,000, 'Last updated 12/13/2026', the date of the read) were used for the rate."
     ]
   },
   {
     "institution": "campus-usa-credit-union",
     "name": "Savings",
     "url": "https://campuscu.com/personal/banking/savings/",
-    "asOf": "2026-12-06",
+    "asOf": "2026-12-13",
     "facts": {
       "apy": 0.1,
       "conditionalApy": null,
       "condition": null,
       "conditionMonthlyCost": 0,
       "noRateWithoutCondition": false,
-      "apyNote": "Savings rate table: $5.00 to $1,999 earns 0.00%; $2,000 to $24,999 earns a 0.10% dividend rate and 0.10% APY; higher tiers pay 0.15% to 0.25%. A $10,000 balance falls in the 0.10% tier. Rates page: Effective as of 12/1/2026. On 2026-11-26 the same savings tiers showed for every market area on the rates page (Gainesville, Ocala, Lake City, Tallahassee, Crawfordville, The Villages, Leesburg and Outside Market Area); on 2026-12-06 the Gainesville table was read.",
-      "rateAsOf": "2026-12-01",
+      "apyNote": "Savings rate table: $5.00 to $1,999 earns 0.00%; $2,000 to $24,999 earns a 0.10% dividend rate and 0.10% APY; higher tiers pay 0.15% to 0.25%. A $10,000 balance falls in the 0.10% tier. Rates page: Effective as of 12/8/2026 (Gainesville table read on 2026-12-13). On 2026-11-26 the same savings tiers showed for every market area on the rates page (Gainesville, Ocala, Lake City, Tallahassee, Crawfordville, The Villages, Leesburg and Outside Market Area).",
+      "rateAsOf": "2026-12-08",
       "monthlyFee": 8,
       "waive": "balance",
       "waiveBalance": 250,
@@ -3640,13 +3699,12 @@ export const SAVINGS_ROWS: ProductRow<SavingsFacts>[] = [
       "No truth-in-savings disclosure was found on the site, so the method for applying tier rates is not stated. If 0.10% applied only to the portion above $2,000, a $10,000 balance would earn 0.08%.",
       "excessWithdrawalFee null: the disclosure says excess transfers may be subject to a fee but the fee schedule lists no amount. The fee schedule separately lists $7.50 for each withdrawal check after the first.",
       "Holiday and Vacation Club accounts (1.00%) pay out once a year on a fixed date and CAMPUS Kids (1.00%) is for ages 17 and under, so they were excluded; Money Market Checking was excluded as a money market.",
-      "subAccounts and jointAccounts are not stated for this account on the pages read."
+      "subAccounts and jointAccounts are not stated for this account on the pages read.",
+      "2026-12-13: the rates page effective date moved from 12/1/2026 to 12/8/2026 with the same savings tiers. The fee schedule (effective 01/2025) still lists the $8 monthly savings fee below a $250 cumulative average daily balance with the same age, loan and Free Checking waivers, and $7.50 per withdrawal check after the first."
     ]
   }
 ];
 
-// Institutions checked whose own pages publish no savings rate, so they cannot
-// be scored. Shown on the scorecard pages; re-checked with every expansion.
 export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
   {
     "name": "Southern First Bank",
@@ -3654,8 +3712,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "SC",
     "fdicCert": 35295,
     "url": "https://www.southernfirst.com/personal/savings",
-    "checked": "2026-11-26",
-    "note": "Its savings page and site publish no savings rate. FIRST Savings lists no APY, and the site says to call 877-679-9646 for rates. The site map has no rate page or rate disclosure."
+    "checked": "2026-12-13",
+    "note": "Savings page lists FIRST Savings with only Competitive Rates and Call us at 877-679-9646 for more info; no rate or APY and no rates page link. Homepage shows only a Rates: phone label; /rates returns 404."
   },
   {
     "name": "Coastal States Bank",
@@ -3663,8 +3721,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "SC",
     "fdicCert": 57756,
     "url": "https://www.coastalstatesbank.com/personal/personal-savings/savings-account",
-    "checked": "2026-11-26",
-    "note": "The Savings Account page and the online account opening page say only competitive interest rates. The site publishes rates only for CDs and money markets."
+    "checked": "2026-12-13",
+    "note": "Savings account page says only competitive interest rates, no rate or APY; no rates page link on the page or homepage; /rates returns 404."
   },
   {
     "name": "First Community Bank",
@@ -3672,8 +3730,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "SC",
     "fdicCert": 34047,
     "url": "https://www.firstcommunitybankers.com/personal/savings-cds",
-    "checked": "2026-11-26",
-    "note": "The site (now firstcommunitybankers.com) lists terms for Regular and Premium Savings but no interest rate or APY for any account, and it links no rate sheet."
+    "checked": "2026-12-13",
+    "note": "Savings and CDs page describes products in general terms (for example Personal Premium Savings earns a higher rate on balances $2,500+) with no rate or APY; no rates page link on the page or homepage; /rates returns 404."
   },
   {
     "name": "South Atlantic Bank",
@@ -3681,8 +3739,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "SC",
     "fdicCert": 58689,
     "url": "https://southatlantic.bank/personal/savings/personal-savings/",
-    "checked": "2026-11-26",
-    "note": "The Personal Savings page says only that the rate is competitive. The site publishes no rate page or rate disclosure."
+    "checked": "2026-12-13",
+    "note": "Personal Savings page says competitive rate of interest, all balances earn interest, compounded daily and credited monthly; no rate or APY and no rates page link on the page or homepage."
   },
   {
     "name": "Security Federal Bank",
@@ -3690,8 +3748,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "SC",
     "fdicCert": 31100,
     "url": "https://www.securityfederalbank.com/personal/savings/compare-savings-accounts",
-    "checked": "2026-11-26",
-    "note": "The savings comparison page says only that Regular savings offers competitive interest on balances of $100 or more. The site publishes a checking APY but no savings rate, and its site map has no rates page."
+    "checked": "2026-12-13",
+    "note": "Compare savings page says competitive interest (Regular earns on balances of $100 or more) with no rate or APY; homepage shows only a checking APY (up to 4.00% on Premium and High Yield Checking) and no rates page link."
   },
   {
     "name": "First Capital Bank",
@@ -3699,8 +3757,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "SC",
     "fdicCert": 34966,
     "url": "https://www.bankwithfirstcapital.com/savings/",
-    "checked": "2026-11-26",
-    "note": "The Personal Savings page compares Capital Savings and First Savings and says both earn interest, but it lists no rate or APY. The site links no rate sheet. The FDIC web address (bankwithfirstcapitalbank.com) redirects to a placeholder page; the bank's site is bankwithfirstcapital.com."
+    "checked": "2026-12-13",
+    "note": "Savings page comparison table only says Earns Interest: Yes for Capital Savings and First Savings; no rate or APY and no rates page link on the page or homepage."
   },
   {
     "name": "First Bank",
@@ -3717,8 +3775,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "NC",
     "fdicCert": 11507,
     "url": "https://www.fidelitybanknc.com/personal-banking/savings/personal-savings/",
-    "checked": "2026-11-26",
-    "note": "fidelitybanknc.com publishes no savings rate. The Personal Savings page gives fees and terms only, and the personal fee disclosure says current rate and yield information is available by contacting your local branch."
+    "checked": "2026-12-13",
+    "note": "2026-12-13: Personal Savings page says only 'Earns interest' and 'a competitive interest rate'; no rate or APY and no rates page linked (fidelitybanknc.com/rates/ returns 404)."
   },
   {
     "name": "Southern Bank and Trust Company",
@@ -3726,8 +3784,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "NC",
     "fdicCert": 15359,
     "url": "https://www.southernbank.com/personal/savings/",
-    "checked": "2026-11-26",
-    "note": "southernbank.com publishes no savings rate. The savings page lists features only, the site has no rates page, and the online account opening data shows the Regular Savings rate and APY as TBD."
+    "checked": "2026-12-13",
+    "note": "2026-12-13: savings page and the accounts overview page describe daily compounded interest and balance-based money market rates but show no rate or APY for any savings account; no rates page linked."
   },
   {
     "name": "HomeTrust Bank",
@@ -3735,8 +3793,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "NC",
     "fdicCert": 27677,
     "url": "https://htb.com/personal-banking/accounts/savings/",
-    "checked": "2026-11-26",
-    "note": "htb.com publishes no savings rate. The savings page describes Statement Savings and Super Savers with competitive market rates but no APY, and the site map has no deposit rates page."
+    "checked": "2026-12-13",
+    "note": "2026-12-13: savings page says Super Savers 'Earn interest at competitive market rates' with tiered interest, but publishes no rate or APY; no rates page linked (htb.com/rates/ returns 404)."
   },
   {
     "name": "Metro City Bank",
@@ -3744,8 +3802,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "GA",
     "fdicCert": 58181,
     "url": "https://www.metrocitybank.bank/personal/products/gold-diamond-and-premium-installment-savings",
-    "checked": "2026-11-26",
-    "note": "The personal savings page (Personal, Gold and Diamond Personal Savings) says only 'competitive interest' or 'enhanced rates' with no rate figures, and the site and sitemap have no rates page or rate disclosure."
+    "checked": "2026-12-13",
+    "note": "Page still gives no rate or APY: Personal Savings 'Earn competitive interest', Gold 'enhanced rates', Diamond 'special interest rates' tiered by balance, 'Rates are subject to change.' No rates page is linked; metrocitybank.bank/rates returns 404."
   },
   {
     "name": "Vallant Bank",
@@ -3753,8 +3811,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "GA",
     "fdicCert": 14065,
     "url": "https://vallant.bank/personal/savings-plans/simple-savings/",
-    "checked": "2026-11-26",
-    "note": "The Simple Savings and savings plans pages print no rate or APY, and no rates page was found on vallant.bank (the FAQ also gives no rate)."
+    "checked": "2026-12-13",
+    "note": "Simple Savings page still gives no rate: 'Interest compounds daily and is paid quarterly', earned on any balance. Other savings products say only 'competitive' or 'higher rates'. No rates page is linked; vallant.bank/rates/ returns 404."
   },
   {
     "name": "Colony Bank",
@@ -3762,8 +3820,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "GA",
     "fdicCert": 22257,
     "url": "https://colony.bank/personal/savings/regular-savings/",
-    "checked": "2026-11-26",
-    "note": "The Regular Savings page says it earns interest on the average daily balance but prints no rate (its comparison table lists interest as N/A), and no rates page was found on colony.bank."
+    "checked": "2026-12-13",
+    "note": "Regular Savings page still gives no rate: interest earned on average daily balance and credited quarterly; the comparison table lists Savings interest as 'N/A' and Money Market as 'Tiered'. No rates page is linked; colony.bank/rates/ returns 404."
   },
   {
     "name": "Queensborough National Bank & Trust",
@@ -3771,8 +3829,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "GA",
     "fdicCert": 2138,
     "url": "https://www.qnbtrust.bank/Personal/Accounts/Savings",
-    "checked": "2026-11-26",
-    "note": "The savings page (Q Savings, Q Young Savers, Q Money Market) prints no rate or APY, and no rates page was found on qnbtrust.bank."
+    "checked": "2026-12-13",
+    "note": "Savings page still gives no rate figures or dates: Q Young Savers and Q Savings pay interest quarterly, Q Money Market pays tiered rates monthly with no tiers listed. No rates page is linked; qnbtrust.bank/Rates returns 404."
   },
   {
     "name": "Associated Credit Union",
@@ -3780,8 +3838,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "GA",
     "fdicCert": null,
     "url": "https://www.acuonline.org/home/rates/personal/savings-iras",
-    "checked": "2026-11-26",
-    "note": "Its current-quarter savings rates read 'Not Yet Decided': the rates page lists the Q4 2026 (good through December 31, 2026) dividend rate and APY for every savings account that way. The only printed figures are Q3 2026 rates good through September 30, 2026."
+    "checked": "2026-12-13",
+    "note": "Rates page shows the third quarter 2026 Regular Share rates (0.250% / 0.25% APY for $50 to $49,999, good through September 30, 2026) and lists every fourth quarter 2026 rate, good through December 31, 2026, as 'Not Yet Decided'. No rate is published for the current quarter."
   },
   {
     "name": "Thomasville National Bank",
@@ -3789,8 +3847,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "GA",
     "fdicCert": 34068,
     "url": "https://tnbank.com/personal-banking/savings-accounts",
-    "checked": "2026-11-26",
-    "note": "The savings page lists the Personal Savings and Personal Gold Investment Money Market interest rate as 'variable' with no figure, and no rates page or rate disclosure was found on tnbank.com."
+    "checked": "2026-12-13",
+    "note": "Savings page still lists the interest rate for Personal Savings and the Personal Gold Investment Money Market as 'variable' with no figure or date. No rates page is linked; tnbank.com/rates returns 404."
   },
   {
     "name": "PeoplesSouth Bank",
@@ -3798,8 +3856,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "GA",
     "fdicCert": 21292,
     "url": "https://www.peoplessouth.com/products-and-services/checking-savings-and-time-deposits",
-    "checked": "2026-11-26",
-    "note": "The Personal Savings Account description gives minimums and fees but no rate or APY, and refers to a Truth-In-Savings disclosure that is not posted; no rates page was found on peoplessouth.com."
+    "checked": "2026-12-13",
+    "note": "Page still gives no rate: Personal Savings requires a $200 minimum daily balance 'to obtain the annual percentage yield' but no APY is stated; customers are told to ask a representative for the Truth-In-Savings Disclosure. No rates page is linked; peoplessouth.com/rates returns 404."
   },
   {
     "name": "Capital City Bank",
@@ -3807,8 +3865,8 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "FL",
     "fdicCert": 9622,
     "url": "https://www.ccbg.com/personal/savings",
-    "checked": "2026-11-26",
-    "note": "Its savings page and site describe Everyday Savings as having tiered interest rates but publish no rate or APY; no rate sheet is linked."
+    "checked": "2026-12-13",
+    "note": "The savings page still publishes no savings rate or APY: Everyday Savings says only 'Tiered higher-yield interest rates', and the money market products say 'competitive market rates' or 'tiered higher-yield money market rates'. No rate sheet is linked; www.ccbg.com/rates returns 404."
   },
   {
     "name": "The Bank of Tampa",
@@ -3816,7 +3874,7 @@ export const SAVINGS_UNPUBLISHED: UnpublishedRate[] = [
     "state": "FL",
     "fdicCert": 21031,
     "url": "https://www.bankoftampa.com/personal/personal-banking/",
-    "checked": "2026-11-26",
-    "note": "Its personal banking page says to speak with a personal banker for current rates on Minaret Savings; no savings rate is published."
+    "checked": "2026-12-13",
+    "note": "The personal banking page still publishes no rate. Minaret Savings is described as 'A tiered interest-bearing savings account' and each account says 'For current interest rates and other account information, please speak with a personal banker.' No rate page is linked; www.bankoftampa.com/rates/ returns 404."
   }
 ];

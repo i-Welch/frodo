@@ -6,7 +6,8 @@ import { rankedRows, rowsForView, scoreRow } from '../../src/app/(marketing)/sco
 import { scorecardFaqs } from '../../src/app/(marketing)/scorecards/faq';
 import { scorecardCsv } from '../../src/app/(marketing)/scorecards/csv';
 import { feeScore, rateScore, reachableApy } from '../../src/app/(marketing)/scorecards/savings';
-import { NATIONAL_KINDS, SCORECARD_STATES, type SavingsFacts } from '../../src/app/(marketing)/scorecards/types';
+import { costScore, everydayScore, interestPoints, overdraftScore } from '../../src/app/(marketing)/scorecards/checking';
+import { NATIONAL_KINDS, SCORECARD_STATES, type CheckingFacts, type SavingsFacts } from '../../src/app/(marketing)/scorecards/types';
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const today = new Date().toISOString().slice(0, 10);
@@ -169,5 +170,60 @@ describe('savings rubric', () => {
     expect(feeScore({ ...base, monthlyFee: 12, waive: 'balance', waiveBalance: 3500 })).toBe(5);
     expect(feeScore({ ...base, monthlyFee: 5, waive: 'not-waivable' })).toBe(2);
     expect(feeScore({ ...base, monthlyFee: null })).toBeNull();
+  });
+});
+
+describe('checking rubric', () => {
+  const base: CheckingFacts = {
+    monthlyFee: 0,
+    waive: 'none-needed',
+    waiveBalance: null,
+    waiveDirectDeposit: null,
+    feeWaiver: null,
+    minOpen: 0,
+    overdraftFee: 0,
+    nsfFee: 0,
+    overdraftBuffer: 0,
+    overdraftNote: '',
+    outOfNetworkAtmFee: 0,
+    atmRefund: 0,
+    freeAtms: 55_000,
+    atmNote: null,
+    apy: 0,
+    conditionalApy: null,
+    condition: null,
+    earlyDirectDeposit: true,
+    instantTransfers: true,
+    mobileCheckDeposit: true,
+    cashDeposit: true,
+    paperChecks: true,
+    jointAccounts: true,
+    transferNotes: null,
+  };
+
+  it('scores monthly cost by how hard the fee is to avoid', () => {
+    expect(costScore(base)).toBe(10);
+    expect(costScore({ ...base, monthlyFee: 15, waive: 'direct-deposit', waiveDirectDeposit: 500 })).toBe(8);
+    expect(costScore({ ...base, monthlyFee: 10, waive: 'balance', waiveBalance: 1_500 })).toBe(6.5);
+    expect(costScore({ ...base, monthlyFee: 12, waive: 'balance', waiveBalance: 10_000 })).toBe(3);
+    expect(costScore({ ...base, monthlyFee: 4.95, waive: 'not-waivable' })).toBe(4);
+    expect(costScore({ ...base, monthlyFee: 0, minOpen: 500 })).toBe(9);
+    expect(costScore({ ...base, monthlyFee: null })).toBeNull();
+  });
+
+  it('scores overdraft by the worst per-item fee, with credit for a free cushion', () => {
+    expect(overdraftScore(base)).toBe(8);
+    expect(overdraftScore({ ...base, overdraftBuffer: 200 })).toBe(10);
+    expect(overdraftScore({ ...base, overdraftFee: 34, nsfFee: 0, overdraftBuffer: 50 })).toBe(2.5);
+    expect(overdraftScore({ ...base, overdraftFee: 15, nsfFee: 30 })).toBe(2.5);
+    expect(overdraftScore({ ...base, overdraftFee: null })).toBeNull();
+  });
+
+  it('scores everyday use and interest from published facts only', () => {
+    expect(everydayScore({ ...base, atmRefund: 'unlimited' })).toBe(10);
+    expect(everydayScore({ ...base, freeAtms: null, outOfNetworkAtmFee: 3, earlyDirectDeposit: null })).toBe(1 + 0 + 2 + 1 + 1 + 0.5);
+    expect(interestPoints(base)).toBe(0);
+    expect(interestPoints({ ...base, apy: 0.01, conditionalApy: 4 })).toBe(2);
+    expect(interestPoints({ ...base, apy: null })).toBe(0.5);
   });
 });

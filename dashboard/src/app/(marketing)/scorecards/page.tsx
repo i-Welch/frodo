@@ -11,7 +11,7 @@ const URL = `${SITE}/scorecards`;
 export const metadata: Metadata = {
   title: 'Product Scorecards: Bank Accounts and Loans Compared, Scored and Ranked',
   description:
-    'Savings accounts from fintechs, the big five banks and Southeast community banks and credit unions, scored on rate, fees, money movement, in-person access and protections. Sourced, dated, no paid placement.',
+    'Savings and checking accounts from fintechs, the big five banks and Southeast community banks and credit unions, scored on rate or cost, fees, everyday use, in-person access and protections. Sourced, dated, no paid placement.',
   alternates: { canonical: URL },
   openGraph: {
     title: 'RAVEN Product Scorecards',

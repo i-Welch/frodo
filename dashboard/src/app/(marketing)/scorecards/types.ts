@@ -103,6 +103,46 @@ export interface SavingsFacts {
   cashDeposit: boolean | null;
 }
 
+export interface CheckingFacts {
+  /** Monthly maintenance fee, as a monthly figure (a quarterly fee is divided by three). Null if not published. */
+  monthlyFee: number | null;
+  /** How the fee is avoided: no fee at all, an easy step (eStatements, any deposit, a few debit purchases), a monthly direct deposit, a balance, another account. */
+  waive: 'none-needed' | 'easy' | 'direct-deposit' | 'balance' | 'linked-account' | 'not-waivable';
+  /** Minimum daily or average balance that waives the fee. */
+  waiveBalance: number | null;
+  /** Monthly direct deposit total that waives the fee. */
+  waiveDirectDeposit: number | null;
+  feeWaiver: string | null;
+  minOpen: number | null;
+  /** Fee per overdraft item paid; 0 when the institution charges none (or declines instead). Null if not published. */
+  overdraftFee: number | null;
+  /** Fee per item returned unpaid (NSF); 0 when none. Null if not published. */
+  nsfFee: number | null;
+  /** Dollars you can be overdrawn with no fee (SpotMe, a $50 cushion); 0 if none. */
+  overdraftBuffer: number | null;
+  overdraftNote: string;
+  /** What the institution itself charges at an out-of-network ATM, before the ATM owner's surcharge. */
+  outOfNetworkAtmFee: number | null;
+  /** Monthly refund of other ATM owners' surcharges in dollars, 'unlimited', or 0 for none. */
+  atmRefund: number | 'unlimited' | null;
+  /** Fee-free ATMs nationwide as the institution states them (own ATMs plus networks such as Allpoint, MoneyPass, CO-OP). */
+  freeAtms: number | null;
+  atmNote: string | null;
+  /** APY a $10,000 balance earns with no conditions (0 for a non-interest account). Null if not published. */
+  apy: number | null;
+  /** Best APY a $10,000 balance can earn by meeting a condition (Kasasa-style debit purchase rules). */
+  conditionalApy: number | null;
+  condition: string | null;
+  earlyDirectDeposit: boolean | null;
+  /** Zelle, a pay-a-person service, or instant (RTP/FedNow) transfers. */
+  instantTransfers: boolean | null;
+  mobileCheckDeposit: boolean | null;
+  cashDeposit: boolean | null;
+  paperChecks: boolean | null;
+  jointAccounts: boolean | null;
+  transferNotes: string | null;
+}
+
 export interface Criterion<F> {
   key: string;
   label: string;
@@ -137,6 +177,14 @@ export interface ProductType<F> {
   criteria: Criterion<F>[];
   /** Criteria that must be scored for a row to be ranked. */
   required: string[];
+  /** What the overall score combines, in plain words, for page descriptions and FAQs. */
+  criteriaSummary: string;
+  /** The criterion behind the "best for" callout and its FAQ (e.g. best rate with no strings). */
+  standout: { key: string; label: string; question: string; answer: (name: string, row: ProductRow<F>, score: number) => string };
+  /** One sentence on how the big five compare, given the top big-five row. */
+  bigBankNote: (row: ProductRow<F>) => string;
+  /** What checked-but-unscored institutions do not publish ("savings account rate"). */
+  unpublishedNoun: string;
   /** The fact shown first in tables (e.g. APY). */
   headline: { label: string; value: (row: ProductRow<F>) => string };
   /** Facts shown in each row's detail panel and the CSV. */
