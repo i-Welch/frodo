@@ -1,0 +1,1 @@
+| 2026-12-14 | 9 Product scorecard | best-checking-accounts-southeast-december-2026 | Checking account scorecard launch: 48 accounts (9 fintech and online, big five, 34 SC/NC/GA/FL local), verified 2026-12-13 |

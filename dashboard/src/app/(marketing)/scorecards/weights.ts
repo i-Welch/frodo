@@ -11,6 +11,13 @@ export const WEIGHTS: Record<string, Record<string, number>> = {
     access: 0.15,
     protections: 0.1,
   },
+  checking: {
+    cost: 0.3,
+    overdraft: 0.2,
+    everyday: 0.2,
+    access: 0.2,
+    protections: 0.1,
+  },
 };
 
 /** Savings: the APY that earns a full 10 on rate. Revisit when top no-strings rates move a lot. */

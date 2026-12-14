@@ -23,7 +23,7 @@ export function scorecardDescription(type: ProductType<any>, view: ScorecardView
   const rows = rankedRows(type, view);
   const ranked = rows.filter((r) => r.overall !== null);
   const where = view === 'all' ? 'SC, NC, GA and FL' : STATE_LABELS[view].name;
-  return `${ranked.length} ${type.label.toLowerCase()} from fintechs, the big five banks and local banks and credit unions in ${where}, scored on rate, fees, money movement, in-person access and protections. Every fact sourced and dated; verified ${type.updated}.`;
+  return `${ranked.length} ${type.label.toLowerCase()} from fintechs, the big five banks and local banks and credit unions in ${where}, scored on ${type.criteriaSummary}. Every fact sourced and dated; verified ${type.updated}.`;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -38,7 +38,7 @@ export function ScorecardPage({ type, view }: { type: ProductType<any>; view: Sc
 
   const leaders = [
     { label: 'Top score', row: ranked[0], detail: ranked[0] && `${ranked[0].overall!.toFixed(1)} / 10` },
-    { label: 'Best rate', row: bestOn(rows, 'rate'), detail: undefined as string | undefined },
+    { label: type.standout.label, row: bestOn(rows, type.standout.key), detail: undefined as string | undefined },
     {
       label: view === 'all' ? 'Best with branches' : `Best with a ${view} branch`,
       row: ranked.find((r) => (view === 'all' ? Object.values(r.inst.branches).some((n) => n > 0) : r.inst.branches[view] > 0)),
@@ -150,10 +150,10 @@ export function ScorecardPage({ type, view }: { type: ProductType<any>; view: Sc
 
         {unpublished.length > 0 && (
           <>
-            <h2 id="no-published-rate">Checked, no published rate</h2>
+            <h2 id="no-published-rate">Checked, no published {type.unpublishedNoun.replace(`${type.singular} `, '')}</h2>
             <p>
               These {view === 'all' ? '' : `${STATE_LABELS[view].name} `}institutions were checked for this scorecard, but their own
-              pages publish no {type.singular} rate, so they cannot be scored. Ask them for their current rate directly.
+              pages publish no {type.unpublishedNoun}, so they cannot be scored. Ask them for current terms directly.
             </p>
             <ul className="sc-unpublished">
               {unpublished.map((u) => (

@@ -37,7 +37,7 @@ export function scorecardFaqs(type: ProductType<any>, view: ScorecardView): Faq[
   if (top.length > 0) {
     faqs.push({
       q: `Where is the best ${type.singular} in ${where}?`,
-      a: `On RAVEN's ${type.label.toLowerCase()} scorecard (verified ${type.updated}), the highest-scoring ${type.singular}s for ${where} are ${list(top.map(named))}, out of ${ranked.length} ranked. Scores combine rate, fees, money movement, in-person access and protections.`,
+      a: `On RAVEN's ${type.label.toLowerCase()} scorecard (verified ${type.updated}), the highest-scoring ${type.singular}s for ${where} are ${list(top.map(named))}, out of ${ranked.length} ranked. Scores combine ${type.criteriaSummary}.`,
     });
   }
   const branch = withBranch(ranked, view)[0];
@@ -47,18 +47,18 @@ export function scorecardFaqs(type: ProductType<any>, view: ScorecardView): Faq[
       a: `${named(branch)}, a ${branch.inst.kind === 'credit-union' ? 'credit union' : branch.inst.kind === 'big-bank' ? 'big five bank' : 'bank'} with ${branchCount(view === 'all' ? Object.values(branch.inst.branches).reduce((a, b) => a + b, 0) : branch.inst.branches[view])} ${view === 'all' ? 'across SC, NC, GA and FL' : `in ${where}`}, is the top-scoring ${type.singular} you can also use in person.`,
     });
   }
-  const rate = bestOn(rows, 'rate');
-  if (rate) {
+  const standout = bestOn(rows, type.standout.key);
+  if (standout) {
     faqs.push({
-      q: `Which ${type.singular} pays the most with no strings attached?`,
-      a: `${rate.inst.name} scores highest on rate (${rate.scores.rate!.toFixed(1)} out of 10): ${type.headline.value(rate.row)} on a $10,000 balance with no direct deposit or subscription required, per its own rate page as checked on ${rate.row.asOf}.`,
+      q: type.standout.question,
+      a: type.standout.answer(standout.inst.name, standout.row, standout.scores[type.standout.key]!),
     });
   }
   const big = ranked.filter((r) => r.inst.kind === 'big-bank')[0];
   if (big) {
     faqs.push({
       q: `Which big bank has the best ${type.singular}?`,
-      a: `Among Chase, Bank of America, Wells Fargo, Citi and U.S. Bank, ${named(big)} scores highest in ${where}. The big five score well on in-person access but pay ${type.headline.value(big.row)} or less with no conditions, below most online banks.`,
+      a: `Among Chase, Bank of America, Wells Fargo, Citi and U.S. Bank, ${named(big)} scores highest in ${where}. ${type.bigBankNote(big.row)}`,
     });
   }
   const local = ranked.filter((r) => !NATIONAL_KINDS.includes(r.inst.kind))[0];
@@ -73,12 +73,12 @@ export function scorecardFaqs(type: ProductType<any>, view: ScorecardView): Faq[
     const one = unpublished.length === 1;
     faqs.push({
       q: `Why are some local banks and credit unions missing from the ${type.singular} scorecard?`,
-      a: `The scorecard ranks only rates published on an institution's own pages. ${list(unpublished.map((u) => u.name))} ${one ? 'was' : 'were'} checked and ${one ? 'publishes' : 'publish'} no ${type.singular} rate online, so ${one ? 'it is' : 'they are'} listed as checked but not scored. Ask ${one ? 'it' : 'them'} for a current rate directly.`,
+      a: `The scorecard ranks only facts published on an institution's own pages. ${list(unpublished.map((u) => u.name))} ${one ? 'was' : 'were'} checked and ${one ? 'publishes' : 'publish'} no ${type.unpublishedNoun} online, so ${one ? 'it is' : 'they are'} listed as checked but not scored. Ask ${one ? 'it' : 'them'} for current terms directly.`,
     });
   }
   faqs.push({
     q: 'How often is the scorecard updated?',
-    a: `Every row is re-checked against the institution's own pages weekly, and each row shows the date it was last verified. Rates that cannot be verified are marked not published rather than estimated, and those rows are not ranked until they are.`,
+    a: `Every row is re-checked against the institution's own pages weekly, and each row shows the date it was last verified. Facts that cannot be verified are marked not published rather than estimated, and a row missing a deciding fact is not ranked until it is published.`,
   });
   return faqs;
 }

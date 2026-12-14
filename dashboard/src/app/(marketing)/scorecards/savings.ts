@@ -51,6 +51,17 @@ export const SAVINGS: ProductType<SavingsFacts> = {
   updated: SAVINGS_UPDATED,
   rows: SAVINGS_ROWS,
   required: ['rate', 'fees'],
+  criteriaSummary: 'rate, fees, money movement, in-person access and protections',
+  standout: {
+    key: 'rate',
+    label: 'Best rate',
+    question: 'Which savings account pays the most with no strings attached?',
+    answer: (name, row, score) =>
+      `${name} scores highest on rate (${score.toFixed(1)} out of 10): ${pct(row.facts.apy ?? (row.facts.noRateWithoutCondition ? 0 : null))} on a $10,000 balance with no direct deposit or subscription required, per its own rate page as checked on ${row.asOf}.`,
+  },
+  bigBankNote: (row) =>
+    `The big five score well on in-person access but pay ${pct(row.facts.apy ?? (row.facts.noRateWithoutCondition ? 0 : null))} or less with no conditions, below most online banks.`,
+  unpublishedNoun: 'savings account rate',
   criteria: [
     {
       key: 'rate',
