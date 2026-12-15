@@ -1,0 +1,1 @@
+- [ ] Itaú Bank, National Association: Brazil's Itaú wins FDIC approval for a $507M single-office Miami private bank, with only the Fed left | type 8 | target query: "Itaú Bank, National Association" | why winnable: new bank, no existing coverage | added 2026-12-14
