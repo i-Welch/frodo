@@ -1,0 +1,1 @@
+| 2026-12-18 | 7 State of the market | florida-most-efficient-banks-q3-2026 | State rankings read: Florida, Q3 2026 (Sept 30, 2026 FDIC call reports, 81 banks; 58 community banks >= $100M, compared with full-year 2023) |
