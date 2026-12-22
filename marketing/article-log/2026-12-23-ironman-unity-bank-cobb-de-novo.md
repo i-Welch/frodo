@@ -1,0 +1,1 @@
+| 2026-12-23 | 8 De Novo Watch | ironman-unity-bank-cobb-de-novo | Ironman Unity Bank, N.A. (proposed), Marietta, GA (Cobb County): FDIC deposit insurance application received Dec 7, 2026, Georgia's only 2026 filing; Cobb has had no headquartered bank since Vinings Bank's charter closed Mar 31, 2023 (search-gap topic "Ironman Unity Bank") |
