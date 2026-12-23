@@ -236,6 +236,7 @@ export const DE_NOVO_BANKS: DeNovoBank[] = [
   {
     name: 'Ironman Unity Bank, N.A.',
     location: 'Marietta, GA (Cobb County)',
+    articleSlug: 'ironman-unity-bank-cobb-de-novo',
     status: 'application-pending',
     statusDetail:
       'FDIC deposit insurance application received Dec 7, 2026; pending on the FDIC list dated Dec 15, 2026. The only 2026 deposit insurance filing from Georgia on the FDIC list. Organizers have applied to open a national bank; the application was not immediately available (The Bank Slate, Dec 8, 2026). Capital and opening target not yet public. In 2023 the organizing group, Ironman Unity Resources Group, applied to buy Bank of Lumber City in Lumber City, GA; that bank was sold to another group and relaunched as First City Bank (see charter moves).',
