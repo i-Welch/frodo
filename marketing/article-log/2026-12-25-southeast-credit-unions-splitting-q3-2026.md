@@ -1,0 +1,1 @@
+| 2026-12-25 | 7 State of the market | southeast-credit-unions-splitting-q3-2026 | NCUA Q3 2026 data (released Dec 11): 278 SC/NC/GA/FL credit unions by size tier, Sept 30, 2026 vs Sept 30, 2025 5300 call reports, merger-adjusted (Launch, Piedmont Advantage, Envision, Coca-Cola CU, Prime Meridian Bank), vs 249 FDIC community banks in the same states |
