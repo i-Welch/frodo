@@ -110,7 +110,9 @@ describe.each(PRODUCT_TYPES.map((p) => [p.slug, p] as const))('%s scorecard', (_
   });
 
   it('lists checked-but-unpublished institutions with a source, outside the scored rows', () => {
-    const scored = new Set(INSTITUTIONS.map((i) => i.name.toLowerCase()));
+    // Per product: a bank with no published savings rate can still be scored on checking.
+    const inProduct = new Set(type.rows.map((r) => r.institution));
+    const scored = new Set(INSTITUTIONS.filter((i) => inProduct.has(i.slug)).map((i) => i.name.toLowerCase()));
     for (const u of type.unpublished) {
       expect(u.url, u.name).toMatch(/^https:\/\//);
       expect(u.checked, u.name).toMatch(DATE);
