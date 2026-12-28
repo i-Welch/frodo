@@ -1,0 +1,1 @@
+| 2026-12-28 | 9 Product scorecard | best-checking-accounts-north-carolina-december-2026 | North Carolina checking scorecard: 28 accounts (9 fintech and online, big five, 14 local), First Bank, HomeTrust and Fidelity added, verified 2026-12-27 |
