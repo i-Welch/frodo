@@ -4,7 +4,7 @@ title: Itaú Bank, N.A.: A $507M De Novo Out-Capitalizing Most of Miami
 description: Itaú Bank, National Association must open in Miami with at least $507M in capital, more equity than 13 of Miami-Dade's 20 banks hold. The FDIC approved it Dec. 9 and only the Fed is left. Bradesco paid about $500M for its Miami bank. Itaú is converting an Edge Act office instead.
 url: https://reportraven.tech/blog/itau-bank-miami-507-million-de-novo
 ---
-Itaú Bank, N.A. must open in Miami with at least $507 million in capital. Most Florida de novos open with $25 million to $45 million.
+Itaú Bank, N.A. must open in Miami with at least $507 million in capital. Florida's other new banks are working with $25 million to $45 million.
 
 That is more equity than 13 of the 20 banks headquartered in Miami-Dade County reported on September 30.
 
