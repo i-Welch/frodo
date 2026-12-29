@@ -181,6 +181,7 @@ export const DE_NOVO_BANKS: DeNovoBank[] = [
       'FDIC deposit insurance application received Mar 16, 2026. OCC preliminary conditional approval Aug 14, 2026 (Corporate Decision #1386). FDIC deposit insurance approved with conditions in an order dated Dec 9, 2026 (FDIC order, posted on the FDIC decisions page by Dec 16); Itaú announced the approval Dec 10, and Federal Reserve approval is still pending (Bloomberg Línea, Dec 10, 2026). The application is off the FDIC pending list dated Dec 15. The FDIC consent expires one year from the order unless insurance is effective by then. The bank will take over substantially all assets, liabilities, staff and operations of Banco Itaú International, Itaú\'s Miami Edge Act corporation, and will open no branches during the de novo period (FDIC order and statement). Itaú expects the bank to start operating in the first months of 2027 (Wisevoter, Dec 10, 2026). Single Miami location serving Brazil- and Latin America-linked high-net-worth clients.',
     capital: 'FDIC and OCC require at least $507M in initial paid-in capital, provided through a reorganization with Banco Itaú International, and an 8% leverage ratio for the first three years (FDIC order, Dec 9, 2026)',
     leadership: "Proposed U.S. CEO Percy Moreira, head of Itaú's international private bank",
+    articleSlug: 'itau-bank-miami-507-million-de-novo',
     asOf: '2026-12-21',
     statusChanged: '2026-12-14',
   },
