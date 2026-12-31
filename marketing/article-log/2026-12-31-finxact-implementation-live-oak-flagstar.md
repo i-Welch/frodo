@@ -1,0 +1,1 @@
+| 2026-12-31 | 5 Macro news commentary | finxact-implementation-live-oak-flagstar | Fiserv's Finxact core (vendor implementation piece, search-gap topic "Finxact implementation"): Live Oak (FDIC cert 58665), Flagstar (32541), Woodforest (23220), Primis (57968), Thread (9499) |
